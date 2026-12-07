@@ -9,7 +9,7 @@ import { Alert, View } from 'react-native';
 import { Button, Chip, Copy, Input, Row, Rule, Screen } from '../components/ui';
 import { usePao } from '../db/pao';
 import { backupLimit, decodeBackup, encodeBackup, preferenceRanges } from '../pao/backup';
-import { categories } from '../pao/suggestions';
+import { availableCategory, categories } from '../pao/suggestions';
 import { complete, type Preferences } from '../pao/types';
 
 const settings: Record<keyof typeof preferenceRanges, string> = {
@@ -31,7 +31,7 @@ export default function Settings() {
   const [draft, setDraft] = useState(() => Object.fromEntries(
     Object.keys(settings).map((key) => [key, String(data.preferences[key as keyof typeof settings])]),
   ));
-  const [category, setCategory] = useState(data.preferences.category);
+  const [category, setCategory] = useState(() => availableCategory(data.preferences.category));
   const [busy, setBusy] = useState(false);
   const action = useRef(false);
   const [message, setMessage] = useState('');
@@ -114,7 +114,7 @@ export default function Settings() {
         setCounter(incoming.installation);
         setDraft(Object.fromEntries(Object.keys(settings)
           .map((key) => [key, String(incoming.data.preferences[key as keyof typeof settings])])));
-        setCategory(incoming.data.preferences.category);
+        setCategory(availableCategory(incoming.data.preferences.category));
         setIncoming(undefined);
         setMessage('Sauvegarde restaurée. La copie de secours peut être partagée ci-dessous.');
       }) },

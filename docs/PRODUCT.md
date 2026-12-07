@@ -6,7 +6,7 @@ PAO 00–99 est un outil personnel Android en français. Il vise le rappel fluid
 
 La collection présente les 100 nombres de 00 à 99 et leur maîtrise. Chaque entrée a une personne, une action concrète, un objet et une note facultative. Chaque champ est modifiable. Signaler les doublons sans bloquer la sauvegarde. Commencer par 00–09 et permettre la création libre à tout moment.
 
-L’assistant propose un JSON français embarqué. Chercher plusieurs suggestions de qualité par nombre, issues de domaines variés et filtrables. Distinguer les suggestions intuitives et celles dont la phonétique a été vérifiée. Le système majeur est facultatif. Suivre les sons prononcés. Les voyelles et le h muet ne comptent pas.
+L’assistant propose des suggestions filtrables issues d’un JSON français embarqué. Chaque suggestion intuitive explique le lien entre le personnage et le nombre. Un nombre peut rester sans suggestion. Le système majeur est facultatif. Suivre les sons prononcés. Les voyelles et le h muet ne comptent pas.
 
 | Chiffre | Sons |
 | --- | --- |

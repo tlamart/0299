@@ -5,7 +5,7 @@ import { Button, Chip, Copy, Input, Row, Rule, Screen } from '../../components/u
 import { usePao } from '../../db/pao';
 import { duplicates, mastery, masteryLabels, saveEntry } from '../../pao/collection';
 import { introduce } from '../../pao/schedule';
-import { categories, sounds, suggestions } from '../../pao/suggestions';
+import { availableCategory, categories, sounds, suggestions } from '../../pao/suggestions';
 import { complete, fields, labels, type Association } from '../../pao/types';
 
 const blank: Association = { person: '', action: '', object: '', note: '' };
@@ -21,9 +21,10 @@ export default function AssociationRoute() {
 function Editor({ number, learn }: { number: string; learn: boolean }) {
   const { data, change } = usePao();
   const [entry, setEntry] = useState<Association>(() => data.entries[number] ?? blank);
-  const [filter, setFilter] = useState(data.preferences.category);
+  const [filter, setFilter] = useState(() => availableCategory(data.preferences.category));
   const [showFilters, setShowFilters] = useState(false);
-  const options = suggestions[number].filter((item) => !filter || item.category === filter);
+  const available = suggestions[number];
+  const options = available.filter((item) => !filter || item.category === filter);
 
   function save() {
     try {
@@ -54,16 +55,20 @@ function Editor({ number, learn }: { number: string; learn: boolean }) {
     <Rule />
     <Copy kind="heading">Trouver une idée</Copy>
     <Copy>Un proche, un personnage familier ou un métier peut servir de point de départ. Imagine un geste concret et un objet facile à voir.</Copy>
-    <Button variant="secondary" label={filter || 'Filtrer par univers'} onPress={() => setShowFilters(!showFilters)} />
+    {available.length > 0 && <Button variant="secondary" label={filter || 'Filtrer par univers'}
+      onPress={() => setShowFilters(!showFilters)} />}
     {showFilters && <Row>
       <Chip title="Tous" active={!filter} onPress={() => setFilter('')} />
       {categories.map((category) => <Chip key={category} title={category} active={filter === category}
         onPress={() => setFilter(category)} />)}
     </Row>}
-    {!options.length && <Copy kind="muted">Aucune suggestion dans cet univers pour {number}. Affiche tous les univers ou saisis ta propre idée.</Copy>}
+    {available.length === 0 && <Copy kind="muted">Aucune suggestion pour {number}. Tu peux saisir ta propre idée.</Copy>}
+    {available.length > 0 && options.length === 0 &&
+      <Copy kind="muted">Aucune suggestion dans cet univers pour {number}. Affiche tous les univers ou saisis ta propre idée.</Copy>}
     {options.map((option) => <View key={option.person} style={{ gap: 6 }}>
       <Copy kind="muted">{option.category} · {option.kind === 'major' ? `Système majeur ${option.pronunciation}` : 'Idée intuitive'}</Copy>
       <Copy kind="heading">{option.person}</Copy>
+      {option.kind === 'intuitive' && <Copy kind="muted">{option.explanation}</Copy>}
       <Copy>{option.action} {option.object}</Copy>
       <Row>{fields.map((field) => <Chip key={field} title={`Choisir · ${labels[field]}`}
         active={entry[field] === option[field]} onPress={() => setEntry({ ...entry, [field]: option[field] })} />)}</Row>

@@ -113,18 +113,25 @@ test('la sauvegarde versionnée restaure les données FSRS et refuse les donnée
   assert.throws(() => decodeBackup(encodeBackup(invalidCard, 0, now)), /sauvegarde/);
 });
 
-test('la banque française couvre les 100 nombres et les sons majeurs annoncés', () => {
+test('la banque française explique chaque idée intuitive et vérifie les sons du système majeur', () => {
   const bank = JSON.parse(readFileSync(new URL('../src/pao/suggestions.fr.json', import.meta.url), 'utf8'));
   const sounds = [['s','z'], ['t','d'], ['n','gn'], ['m'], ['r'], ['l'], ['ch','j','g doux'], ['k','q','g'], ['f','v'], ['p','b']];
+  assert.equal(Object.keys(bank).length, 100);
   for (let index = 0; index < 100; index++) {
     const number = String(index).padStart(2, '0');
-    assert.equal(bank[number].length, 4);
-    assert.equal(new Set(bank[number].map((item) => item.category)).size, 4);
-    for (const item of bank[number].filter((item) => item.kind === 'major')) {
+    assert.ok(Array.isArray(bank[number]), `${number} doit avoir une liste, même vide`);
+    for (const item of bank[number]) {
+      if (item.kind === 'intuitive') {
+        assert.ok(item.explanation?.trim(), `${number} · ${item.person} doit expliquer le lien avec le nombre`);
+        continue;
+      }
+      assert.equal(item.kind, 'major');
       const pair = item.pronunciation.split(' · ')[1].split('-');
       assert.deepEqual(pair.map((sound) => sounds.findIndex((group) => group.includes(sound))), [...number].map(Number));
     }
   }
+  assert.ok(bank['00'].every((item) => item.person !== 'Indiana Jones'));
+  assert.ok(bank['07'].some((item) => item.kind === 'intuitive' && item.person === 'Kylian Mbappé'));
 });
 
 test('la reconnaissance propose des réponses distinctes et un nombre de choix comparable', () => {
