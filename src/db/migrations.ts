@@ -1,0 +1,30 @@
+interface Database {
+  execSync(sql: string): void;
+  getFirstSync<T>(sql: string): T | null;
+}
+
+const migrations = [
+  `CREATE TABLE installation_check (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    value INTEGER NOT NULL DEFAULT 0 CHECK (value >= 0)
+  );
+  INSERT INTO installation_check (id) VALUES (1);`,
+];
+
+export function migrate(database: Database): void {
+  database.execSync('BEGIN IMMEDIATE');
+  try {
+    const version = database.getFirstSync<{ user_version: number }>('PRAGMA user_version')?.user_version;
+    if (version === undefined || version > migrations.length) {
+      throw new Error('Cette base nécessite une version plus récente de PAO.');
+    }
+    for (let index = version; index < migrations.length; index += 1) {
+      database.execSync(migrations[index]);
+      database.execSync(`PRAGMA user_version = ${index + 1}`);
+    }
+    database.execSync('COMMIT');
+  } catch (error) {
+    database.execSync('ROLLBACK');
+    throw error;
+  }
+}

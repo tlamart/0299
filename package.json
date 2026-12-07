@@ -1,0 +1,34 @@
+{
+  "name": "pao-0299",
+  "version": "0.1.0",
+  "main": "expo-router/entry",
+  "dependencies": {
+    "expo": "~58.1.1",
+    "expo-constants": "~58.0.16",
+    "expo-linking": "~58.0.17",
+    "expo-router": "~58.0.34",
+    "expo-sqlite": "~58.0.18",
+    "expo-status-bar": "~58.0.5",
+    "expo-system-ui": "~58.0.7",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.30.1"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "android:apk": "bash scripts/build-release-apk.sh",
+    "android:release": "bash scripts/publish-release.sh",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

@@ -1,0 +1,14 @@
+// The release APK is signed separately with Android's apksigner.
+gradle.beforeProject { project ->
+    if (project.path == ':app') {
+        def appBuildDirectory = project.providers.gradleProperty('paoAppBuildDirectory')
+        if (appBuildDirectory.isPresent()) {
+            project.layout.buildDirectory.set(project.file(appBuildDirectory.get()))
+        }
+        project.pluginManager.withPlugin('com.android.application') {
+            project.extensions.getByName('androidComponents').finalizeDsl { android ->
+                android.buildTypes.getByName('release').signingConfig = null
+            }
+        }
+    }
+}
