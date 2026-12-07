@@ -7,6 +7,7 @@ if [[ -z "${PAO_TOOLCHAIN_DIR:-}" ]]; then
     PAO_TOOLCHAIN_DIR="$pao_project_dir/.codex-android"
   fi
 fi
+PAO_TOOLCHAIN_DIR="$(realpath -m -- "$PAO_TOOLCHAIN_DIR")"
 export PAO_TOOLCHAIN_DIR
 export JAVA_HOME="$PAO_TOOLCHAIN_DIR/jdk"
 export ANDROID_HOME="$PAO_TOOLCHAIN_DIR/sdk"

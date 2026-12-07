@@ -1,13 +1,33 @@
 // The release APK is signed separately with Android's apksigner.
 gradle.beforeProject { project ->
-    if (project.path == ':app') {
-        def appBuildDirectory = project.providers.gradleProperty('paoAppBuildDirectory')
-        if (appBuildDirectory.isPresent()) {
-            project.layout.buildDirectory.set(project.file(appBuildDirectory.get()))
+    def temporaryBuild = project.providers.gradleProperty('paoTemporaryBuildRoot')
+    if (temporaryBuild.isPresent() && project.rootProject.name == 'PAO' && project.path != ':') {
+        def original = project.layout.buildDirectory.get().asFile.toPath()
+        def relocated = project.file("${temporaryBuild.get()}${project.path.replace(':', '/')}").toPath()
+        // React Native codegen also refers to the conventional android/build path.
+        if (!java.nio.file.Files.exists(original, java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+            java.nio.file.Files.createDirectories(relocated)
+            java.nio.file.Files.createSymbolicLink(original, relocated)
+            project.file("${temporaryBuild.get()}/.pao-build-links").append(original.toString() + '\n')
+            project.layout.buildDirectory.set(relocated.toFile())
         }
-        project.pluginManager.withPlugin('com.android.application') {
+    }
+
+    ['com.android.application', 'com.android.library'].each { plugin ->
+        project.pluginManager.withPlugin(plugin) {
             project.extensions.getByName('androidComponents').finalizeDsl { android ->
-                android.buildTypes.getByName('release').signingConfig = null
+                if (project.path == ':app') {
+                    android.buildTypes.getByName('release').signingConfig = null
+                }
+                if (temporaryBuild.isPresent() && android.externalNativeBuild.cmake.path != null) {
+                    android.externalNativeBuild.cmake.buildStagingDirectory =
+                        project.layout.buildDirectory.dir('cmake').get().asFile
+                    // Preserve release optimization while omitting large native debug sections.
+                    android.defaultConfig.externalNativeBuild.cmake.arguments(
+                        '-DCMAKE_C_FLAGS_RELWITHDEBINFO=-O2 -DNDEBUG',
+                        '-DCMAKE_CXX_FLAGS_RELWITHDEBINFO=-O2 -DNDEBUG'
+                    )
+                }
             }
         }
     }

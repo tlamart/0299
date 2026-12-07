@@ -22,14 +22,27 @@ remote_head="$(git ls-remote origin "refs/heads/$branch" | cut -f1)"
 [[ "$remote_head" == "$head" ]] || { echo 'Synchroniser ce commit sur GitHub avant la release.' >&2; exit 1; }
 
 releases="$(gh api --paginate "repos/$repo/releases" --jq '.[] | [.tag_name,.draft] | @tsv')"
+last_tag=''
+last_code=0
 while IFS=$'\t' read -r existing draft; do
   [[ -n "$existing" ]] || continue
   [[ "$existing" != "$tag" ]] || { echo 'La release existe déjà. Voir la reprise dans docs/RELEASE.md.' >&2; exit 1; }
   if [[ "$draft" == false && "$existing" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
-    (( code > 10#${BASH_REMATCH[1]} * 1000000 + 10#${BASH_REMATCH[2]} * 1000 + 10#${BASH_REMATCH[3]} )) ||
+    existing_code="$(( 10#${BASH_REMATCH[1]} * 1000000 + 10#${BASH_REMATCH[2]} * 1000 + 10#${BASH_REMATCH[3]} ))"
+    (( code > existing_code )) ||
       { echo 'Le versionCode doit dépasser toutes les versions déjà distribuées.' >&2; exit 1; }
+    if (( existing_code > last_code )); then
+      last_code="$existing_code"
+      last_tag="$existing"
+    fi
   fi
 done <<< "$releases"
+
+if [[ -n "$last_tag" ]]; then
+  previous_pin="$(gh api "repos/$repo/contents/scripts/release-cert.sha256?ref=$last_tag" --jq .content | base64 --decode)"
+  [[ -r scripts/release-cert.sha256 && "$(<scripts/release-cert.sha256)" == "$previous_pin" ]] ||
+    { echo 'Le certificat diffère de la dernière version distribuée.' >&2; exit 1; }
+fi
 
 npm run android:apk
 [[ -z "$(git status --porcelain)" && "$(git rev-parse HEAD)" == "$head" ]] ||

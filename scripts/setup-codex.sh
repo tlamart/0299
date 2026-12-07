@@ -2,7 +2,7 @@
 set -euo pipefail
 
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
-for command in curl git node npm python3 sha1sum sha256sum tar unzip; do
+for command in curl flock git node npm python3 sha1sum sha256sum tar unzip; do
   command -v "$command" >/dev/null || { printf 'Commande requise manquante · %s\n' "$command" >&2; exit 1; }
 done
 [[ "$(uname -s):$(uname -m)" == Linux:x86_64 ]] || { echo 'Cette préparation cible Linux x86_64.' >&2; exit 1; }
