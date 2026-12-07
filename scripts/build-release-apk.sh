@@ -22,9 +22,9 @@ else
 fi
 unset PAO_KEYSTORE_BASE64
 
-# Confirm the alias has a private key, then hash the exported public certificate.
-LC_ALL=C keytool -list -v -storetype PKCS12 -keystore "$keystore" -alias "$alias_name" -storepass:env PAO_KEYSTORE_PASSWORD |
-  awk '/^Entry type: PrivateKeyEntry$/ { found=1 } END { exit !found }'
+# Creating a disposable CSR proves the alias has a usable private key.
+keytool -certreq -storetype PKCS12 -keystore "$keystore" -alias "$alias_name" \
+  -storepass:env PAO_KEYSTORE_PASSWORD -file "$work_dir/check.csr" >&2
 fingerprint="$(keytool -exportcert -storetype PKCS12 -keystore "$keystore" -alias "$alias_name" -storepass:env PAO_KEYSTORE_PASSWORD | sha256sum | cut -d ' ' -f1)"
 if [[ "${1:-}" == --fingerprint && "$#" == 1 ]]; then
   printf '%s\n' "$fingerprint"
