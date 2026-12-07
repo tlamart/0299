@@ -4,7 +4,7 @@
 
 Ouvrir **Paramètres → Codex Cloud → Environnements** pour créer ou sélectionner une configuration qui inclut `tlamart/0299`, puis vérifier la branche et le remote de la copie de travail. Une nouvelle tâche peut recevoir une machine neuve. Exécuter `bash scripts/setup-codex.sh` depuis la racine du dépôt. Le script réutilise le JDK 17, le SDK et les dépendances npm déjà présents. Si l’installateur Android ouvre une invite de licence, l’accepter dans le terminal de préparation après lecture. Il installe les composants manquants et le Wrapper Gradle 9.4.1 se résout au premier build. Les prérequis système sont Linux x86_64, Node 24, npm, Git, curl, Python 3, flock, unzip et tar. GitHub CLI sert à publier.
 
-Le Cloud de départ disposait de 8 Gio de mémoire sous quota et d’environ 8 Go de disque. Avec peu de disque, réserver de l’espace pour les intermédiaires Gradle. Sur ce Cloud, `PAO_BUILD_TMPDIR=/dev/shm` déplace les intermédiaires Android vers un espace temporaire en mémoire et évite les gros symboles natifs de débogage. Utiliser un répertoire temporaire sur un volume plus grand si disponible. `ANDROID_ARCHITECTURES=arm64-v8a PAO_GRADLE_WORKERS=1` est une alternative pour un téléphone ARM64 connu. La compilation normale conserve les quatre architectures. Sur le Cloud de 8 Gio, la compilation universelle a dépassé le quota mémoire même avec le volume temporaire.
+Le Cloud de départ disposait de 8 Gio de mémoire sous quota et d’environ 8 Go de disque. Avec peu de disque, réserver de l’espace pour les intermédiaires Gradle. Sur ce Cloud, `PAO_BUILD_TMPDIR=/dev/shm` déplace les intermédiaires Android vers un espace temporaire en mémoire et évite les gros symboles natifs de débogage. Utiliser un répertoire temporaire sur un volume plus grand si disponible. `ANDROID_ARCHITECTURES=arm64-v8a PAO_GRADLE_WORKERS=1` est une alternative pour un téléphone ARM64 connu. Depuis Termux, `getprop ro.product.cpu.abilist` doit lister `arm64-v8a`. La compilation normale conserve les quatre architectures. Sur le Cloud de 8 Gio, la compilation universelle a dépassé le quota mémoire même avec le volume temporaire.
 
 Les téléchargements conservent le proxy et TLS. Si une politique de sortie restreinte est activée, autoriser les hôtes utilisés par npm, le JDK, Android, Maven, le Wrapper et GitHub. Les principaux sont `registry.npmjs.org`, `corretto.aws`, `dl.google.com`, `maven.google.com`, `repo.maven.apache.org`, `plugins.gradle.org`, `plugins-artifacts.gradle.org`, `services.gradle.org`, `downloads.gradle.org`, `github.com`, `release-assets.githubusercontent.com`, `api.github.com` et `uploads.github.com`. Le projet Expo déclare aussi `www.jitpack.io`. Autoriser l’exécution réseau Cloud si le bac à sable ne peut pas joindre le proxy.
 
@@ -59,7 +59,7 @@ pkg install curl unzip
 curl -fsSLo build-tools.zip https://dl.google.com/android/repository/build-tools_r37_linux.zip
 unzip -j build-tools.zip '*/lib/apksigner.jar'
 java -jar apksigner.jar sign --ks "$HOME/pao-release.p12" --ks-key-alias pao-release \
-  --out pao-v0.1.0.apk pao-v0.1.0-aligned-unsigned.apk
+  --out pao-v0.1.0.apk pao-v0.1.0-arm64-aligned-unsigned.apk
 java -jar apksigner.jar verify --verbose --print-certs pao-v0.1.0.apk
 sha256sum pao-v0.1.0.apk > pao-v0.1.0.apk.sha256
 ```
