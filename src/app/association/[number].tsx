@@ -1,0 +1,73 @@
+import { router, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+import { Alert, View } from 'react-native';
+import { Button, Chip, Copy, Input, Row, Rule, Screen } from '../../components/ui';
+import { usePao } from '../../db/pao';
+import { duplicates, mastery, masteryLabels, saveEntry } from '../../pao/collection';
+import { introduce } from '../../pao/schedule';
+import { categories, sounds, suggestions } from '../../pao/suggestions';
+import { complete, fields, labels, type Association } from '../../pao/types';
+
+const blank: Association = { person: '', action: '', object: '', note: '' };
+
+export default function AssociationRoute() {
+  const params = useLocalSearchParams<{ number: string; learn?: string }>();
+  if (typeof params.number !== 'string' || !/^\d{2}$/.test(params.number)) {
+    return <Screen><Copy>Ce nombre doit être compris entre 00 et 99.</Copy></Screen>;
+  }
+  return <Editor key={params.number} number={params.number} learn={params.learn === '1'} />;
+}
+
+function Editor({ number, learn }: { number: string; learn: boolean }) {
+  const { data, change } = usePao();
+  const [entry, setEntry] = useState<Association>(() => data.entries[number] ?? blank);
+  const [filter, setFilter] = useState(data.preferences.category);
+  const [showFilters, setShowFilters] = useState(false);
+  const options = suggestions[number].filter((item) => !filter || item.category === filter);
+
+  function save() {
+    try {
+      change((current) => {
+        const next = saveEntry(current, number, entry);
+        return learn ? introduce(next, number, new Date()) : next;
+      });
+      if (router.canGoBack()) router.back();
+      else router.replace('/collection');
+    } catch { Alert.alert('Enregistrement impossible', 'Réessaie en gardant cet écran ouvert.'); }
+  }
+
+  return <Screen>
+    <Copy kind="hero">{number} · {masteryLabels[mastery(data, number)]}</Copy>
+    <Copy kind="muted">Sons possibles · {sounds[Number(number[0])]} puis {sounds[Number(number[1])]}.</Copy>
+    {fields.map((field) => {
+      const collisions = duplicates(data, number, entry, field);
+      return <View key={field} style={{ gap: 5 }}>
+        <Input label={labels[field]} value={entry[field]} maxLength={120}
+          onChangeText={(value) => setEntry({ ...entry, [field]: value })} />
+        {collisions.length > 0 && <Copy kind="warning">Déjà utilisé pour {collisions.join(', ')}.</Copy>}
+      </View>;
+    })}
+    <Input label="Note personnelle (facultative)" multiline value={entry.note} maxLength={1000}
+      onChangeText={(note) => setEntry({ ...entry, note })} />
+    <Button label={learn ? 'Enregistrer et apprendre' : 'Enregistrer'} onPress={save}
+      disabled={learn && !complete(entry)} />
+    <Rule />
+    <Copy kind="heading">Trouver une idée</Copy>
+    <Copy>Un proche, un personnage familier ou un métier peut servir de point de départ. Imagine un geste concret et un objet facile à voir.</Copy>
+    <Button variant="secondary" label={filter || 'Filtrer par univers'} onPress={() => setShowFilters(!showFilters)} />
+    {showFilters && <Row>
+      <Chip title="Tous" active={!filter} onPress={() => setFilter('')} />
+      {categories.map((category) => <Chip key={category} title={category} active={filter === category}
+        onPress={() => setFilter(category)} />)}
+    </Row>}
+    {!options.length && <Copy kind="muted">Aucune suggestion dans cet univers pour {number}. Affiche tous les univers ou saisis ta propre idée.</Copy>}
+    {options.map((option) => <View key={option.person} style={{ gap: 6 }}>
+      <Copy kind="muted">{option.category} · {option.kind === 'major' ? `Système majeur ${option.pronunciation}` : 'Idée intuitive'}</Copy>
+      <Copy kind="heading">{option.person}</Copy>
+      <Copy>{option.action} {option.object}</Copy>
+      <Row>{fields.map((field) => <Chip key={field} title={`Choisir · ${labels[field]}`}
+        active={entry[field] === option[field]} onPress={() => setEntry({ ...entry, [field]: option[field] })} />)}</Row>
+      <Rule />
+    </View>)}
+  </Screen>;
+}

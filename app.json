@@ -2,7 +2,7 @@
   "expo": {
     "name": "PAO",
     "slug": "pao-0299",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -15,11 +15,12 @@
       },
       "predictiveBackGestureEnabled": true,
       "package": "com.tlamart.pao0299",
-      "versionCode": 1000
+      "versionCode": 1000000
     },
     "plugins": [
       "expo-router",
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-sharing"
     ],
     "platforms": [
       "android"

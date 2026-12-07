@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useColorScheme } from 'react-native';
 
 import { migrate } from '../db/migrations';
+import { PaoProvider } from '../db/pao';
 
 export default function Layout() {
   const dark = useColorScheme() === 'dark';
@@ -20,11 +21,20 @@ export default function Layout() {
   return (
     <ThemeProvider value={{ ...base, colors }}>
       <SQLiteProvider databaseName="pao.db" onInit={async (database) => migrate(database)}>
-        <StatusBar style={dark ? 'light' : 'dark'} />
-        <Stack screenOptions={{ headerShadowVisible: false }}>
-          <Stack.Screen name="index" options={{ title: 'PAO' }} />
-          <Stack.Screen name="parametres" options={{ title: 'Paramètres' }} />
-        </Stack>
+        <PaoProvider>
+          <StatusBar style={dark ? 'light' : 'dark'} />
+          <Stack screenOptions={{ headerShadowVisible: false }}>
+            <Stack.Screen name="index" options={{ title: 'PAO' }} />
+            <Stack.Screen name="collection" options={{ title: 'Collection' }} />
+            <Stack.Screen name="association/[number]" options={{ title: 'Association' }} />
+            <Stack.Screen name="apprendre" options={{ title: 'Session du jour' }} />
+            <Stack.Screen name="exercices" options={{ title: 'Entraînement' }} />
+            <Stack.Screen name="entrainement" options={{ title: 'Exercice' }} />
+            <Stack.Screen name="progression" options={{ title: 'Progression' }} />
+            <Stack.Screen name="introduction" options={{ title: 'Comprendre le PAO' }} />
+            <Stack.Screen name="parametres" options={{ title: 'Paramètres' }} />
+          </Stack>
+        </PaoProvider>
       </SQLiteProvider>
     </ThemeProvider>
   );

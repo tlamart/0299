@@ -9,6 +9,11 @@ const migrations = [
     value INTEGER NOT NULL DEFAULT 0 CHECK (value >= 0)
   );
   INSERT INTO installation_check (id) VALUES (1);`,
+  `CREATE TABLE pao_state (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    payload TEXT NOT NULL CHECK (json_valid(payload))
+  );
+  INSERT INTO pao_state (id, payload) VALUES (1, '{"entries":{},"cards":{},"reviews":[],"attempts":[],"preferences":{"minutes":5,"newPerDay":3,"fastSeconds":4,"pauseDays":7,"dailyGoal":0,"weeklyGoal":0,"category":""}}');`,
 ];
 
 export function migrate(database: Database): void {

@@ -1,0 +1,3076 @@
+{
+  "00": [
+    {
+      "person": "Zeus",
+      "action": "lance",
+      "object": "la foudre",
+      "category": "Mythologie",
+      "kind": "major",
+      "pronunciation": "/zøs/ · z-s"
+    },
+    {
+      "person": "Indiana Jones",
+      "action": "fait claquer",
+      "object": "un fouet",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Galilée",
+      "action": "oriente",
+      "object": "une lunette astronomique",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Tournesol",
+      "action": "suspend",
+      "object": "un pendule",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    }
+  ],
+  "01": [
+    {
+      "person": "Zod",
+      "action": "brise",
+      "object": "une cellule kryptonienne",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/zɔd/ · z-d"
+    },
+    {
+      "person": "Sonic",
+      "action": "fait jaillir",
+      "object": "un anneau",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Beyoncé",
+      "action": "déploie",
+      "object": "une cape de scène",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un facteur",
+      "action": "tamponne",
+      "object": "une enveloppe",
+      "category": "Métiers",
+      "kind": "intuitive"
+    }
+  ],
+  "02": [
+    {
+      "person": "Shaun White",
+      "action": "bondit avec",
+      "object": "un snowboard",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Zeus",
+      "action": "lance",
+      "object": "la foudre",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Mercredi Addams",
+      "action": "joue",
+      "object": "du violoncelle",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Rosa Parks",
+      "action": "s’assied sur",
+      "object": "un siège de bus",
+      "category": "Histoire",
+      "kind": "intuitive"
+    }
+  ],
+  "03": [
+    {
+      "person": "Sam (Sam Gamegie)",
+      "action": "porte",
+      "object": "une poêle",
+      "category": "Personnages fictifs",
+      "kind": "major",
+      "pronunciation": "/sam/ · s-m"
+    },
+    {
+      "person": "Louis Pasteur",
+      "action": "bouche",
+      "object": "un ballon à col de cygne",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Zelda",
+      "action": "brandit",
+      "object": "la Triforce",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Céline Dion",
+      "action": "incline",
+      "object": "un micro sans fil",
+      "category": "Musique",
+      "kind": "intuitive"
+    }
+  ],
+  "04": [
+    {
+      "person": "Sauron",
+      "action": "brandit",
+      "object": "un anneau",
+      "category": "Personnages fictifs",
+      "kind": "major",
+      "pronunciation": "/sɔʁɔ̃/ · s-r"
+    },
+    {
+      "person": "Stromae",
+      "action": "redresse",
+      "object": "un nœud papillon",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un relieur",
+      "action": "presse",
+      "object": "un carnet",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Megan Rapinoe",
+      "action": "soulève",
+      "object": "un trophée",
+      "category": "Sport",
+      "kind": "intuitive"
+    }
+  ],
+  "05": [
+    {
+      "person": "Sol (Sol Badguy)",
+      "action": "brandit",
+      "object": "une épée flamboyante",
+      "category": "Jeux vidéo",
+      "kind": "major",
+      "pronunciation": "/sɔl/ · s-l"
+    },
+    {
+      "person": "Anubis",
+      "action": "pèse",
+      "object": "un cœur",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Rocky Balboa",
+      "action": "frappe",
+      "object": "un sac de boxe",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Nellie Bly",
+      "action": "ferme",
+      "object": "une sacoche de voyage",
+      "category": "Histoire",
+      "kind": "intuitive"
+    }
+  ],
+  "06": [
+    {
+      "person": "Sacha (Pokémon)",
+      "action": "lance",
+      "object": "une Poké Ball",
+      "category": "Personnages fictifs",
+      "kind": "major",
+      "pronunciation": "/saʃa/ · s-ch"
+    },
+    {
+      "person": "Chun-Li",
+      "action": "frappe du pied",
+      "object": "une cible",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Freddie Mercury",
+      "action": "soulève",
+      "object": "un demi-pied de micro",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un marionnettiste",
+      "action": "agite",
+      "object": "des fils",
+      "category": "Métiers",
+      "kind": "intuitive"
+    }
+  ],
+  "07": [
+    {
+      "person": "Zuko",
+      "action": "lance",
+      "object": "une flamme",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/zuko/ · z-k"
+    },
+    {
+      "person": "Un facteur",
+      "action": "tamponne",
+      "object": "une enveloppe",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Kylian Mbappé",
+      "action": "propulse",
+      "object": "un ballon de football",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Méduse",
+      "action": "pétrifie",
+      "object": "une statue",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    }
+  ],
+  "08": [
+    {
+      "person": "Sophie (Le Château ambulant)",
+      "action": "dépoussière",
+      "object": "un chapeau",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/sɔfi/ · s-f"
+    },
+    {
+      "person": "Rosa Parks",
+      "action": "s’assied sur",
+      "object": "un siège de bus",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Wallace",
+      "action": "tranche",
+      "object": "un fromage",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Solid Snake",
+      "action": "se cache sous",
+      "object": "un carton",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    }
+  ],
+  "09": [
+    {
+      "person": "Zelda",
+      "action": "brandit",
+      "object": "la Triforce",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Céline Dion",
+      "action": "incline",
+      "object": "un micro sans fil",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un menuisier",
+      "action": "rabote",
+      "object": "une planche",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Clarisse Agbégnénou",
+      "action": "noue",
+      "object": "une ceinture de judo",
+      "category": "Sport",
+      "kind": "intuitive"
+    }
+  ],
+  "10": [
+    {
+      "person": "Tess (The Last of Us)",
+      "action": "éclaire",
+      "object": "une carte de Boston",
+      "category": "Jeux vidéo",
+      "kind": "major",
+      "pronunciation": "/tɛs/ · t-s"
+    },
+    {
+      "person": "Megan Rapinoe",
+      "action": "soulève",
+      "object": "un trophée",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Hermès",
+      "action": "lace",
+      "object": "des sandales ailées",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Doc Brown",
+      "action": "branche",
+      "object": "un convecteur temporel",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    }
+  ],
+  "11": [
+    {
+      "person": "Dido",
+      "action": "tient",
+      "object": "un microphone",
+      "category": "Musique",
+      "kind": "major",
+      "pronunciation": "/dido/ · d-d"
+    },
+    {
+      "person": "Nellie Bly",
+      "action": "ferme",
+      "object": "une sacoche de voyage",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Mafalda",
+      "action": "écarte",
+      "object": "une assiette de soupe",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Crash Bandicoot",
+      "action": "fracasse",
+      "object": "une caisse",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    }
+  ],
+  "12": [
+    {
+      "person": "Diane",
+      "action": "tend",
+      "object": "un arc",
+      "category": "Mythologie",
+      "kind": "major",
+      "pronunciation": "/djan/ · d-n"
+    },
+    {
+      "person": "Freddie Mercury",
+      "action": "soulève",
+      "object": "un demi-pied de micro",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un marionnettiste",
+      "action": "agite",
+      "object": "des fils",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Rafael Nadal",
+      "action": "ramasse",
+      "object": "une raquette rouge",
+      "category": "Sport",
+      "kind": "intuitive"
+    }
+  ],
+  "13": [
+    {
+      "person": "Tom (Tom et Jerry)",
+      "action": "soulève",
+      "object": "un piège à souris",
+      "category": "Personnages fictifs",
+      "kind": "major",
+      "pronunciation": "/tɔm/ · t-m"
+    },
+    {
+      "person": "Méduse",
+      "action": "pétrifie",
+      "object": "une statue",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Mercredi Addams",
+      "action": "joue",
+      "object": "du violoncelle",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Amelia Earhart",
+      "action": "pilote",
+      "object": "un avion à hélices",
+      "category": "Histoire",
+      "kind": "intuitive"
+    }
+  ],
+  "14": [
+    {
+      "person": "Thor",
+      "action": "lance",
+      "object": "un marteau",
+      "category": "Mythologie",
+      "kind": "major",
+      "pronunciation": "/tɔʁ/ · t-r"
+    },
+    {
+      "person": "Wallace",
+      "action": "tranche",
+      "object": "un fromage",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Solid Snake",
+      "action": "se cache sous",
+      "object": "un carton",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Édith Piaf",
+      "action": "empoigne",
+      "object": "un micro de scène",
+      "category": "Musique",
+      "kind": "intuitive"
+    }
+  ],
+  "15": [
+    {
+      "person": "Talia (Talia al Ghul)",
+      "action": "dégaine",
+      "object": "un sabre",
+      "category": "Personnages fictifs",
+      "kind": "major",
+      "pronunciation": "/talja/ · t-l"
+    },
+    {
+      "person": "Un menuisier",
+      "action": "rabote",
+      "object": "une planche",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Clarisse Agbégnénou",
+      "action": "noue",
+      "object": "une ceinture de judo",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Ariane",
+      "action": "déroule",
+      "object": "une pelote",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    }
+  ],
+  "16": [
+    {
+      "person": "Rocky Balboa",
+      "action": "frappe",
+      "object": "un sac de boxe",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Alan Turing",
+      "action": "inspecte",
+      "object": "une machine de chiffrement",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Pinocchio",
+      "action": "touche",
+      "object": "un nez en bois",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Lara Croft",
+      "action": "escalade",
+      "object": "une paroi",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    }
+  ],
+  "17": [
+    {
+      "person": "Crash Bandicoot",
+      "action": "fracasse",
+      "object": "une caisse",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Louis Armstrong",
+      "action": "embouche",
+      "object": "une trompette",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un horloger",
+      "action": "remonte",
+      "object": "un ressort",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Michael Phelps",
+      "action": "écarte",
+      "object": "un bonnet de bain",
+      "category": "Sport",
+      "kind": "intuitive"
+    }
+  ],
+  "18": [
+    {
+      "person": "Toph",
+      "action": "soulève",
+      "object": "un rocher",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/tɔf/ · t-f"
+    },
+    {
+      "person": "Rafael Nadal",
+      "action": "ramasse",
+      "object": "une raquette rouge",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Amaterasu",
+      "action": "éclaire",
+      "object": "un miroir sacré",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Louis Braille",
+      "action": "poinçonne",
+      "object": "une tablette d’écriture",
+      "category": "Histoire",
+      "kind": "intuitive"
+    }
+  ],
+  "19": [
+    {
+      "person": "Amelia Earhart",
+      "action": "pilote",
+      "object": "un avion à hélices",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Obélix",
+      "action": "hisse",
+      "object": "un menhir",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Isabelle",
+      "action": "tamponne",
+      "object": "un formulaire",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Bob Marley",
+      "action": "accorde",
+      "object": "une guitare",
+      "category": "Musique",
+      "kind": "intuitive"
+    }
+  ],
+  "20": [
+    {
+      "person": "Ness (EarthBound)",
+      "action": "brandit",
+      "object": "une batte",
+      "category": "Jeux vidéo",
+      "kind": "major",
+      "pronunciation": "/nɛs/ · n-s"
+    },
+    {
+      "person": "Édith Piaf",
+      "action": "empoigne",
+      "object": "un micro de scène",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un géologue",
+      "action": "fend",
+      "object": "une roche",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Teddy Riner",
+      "action": "renverse",
+      "object": "un adversaire en kimono",
+      "category": "Sport",
+      "kind": "intuitive"
+    }
+  ],
+  "21": [
+    {
+      "person": "Ariane",
+      "action": "déroule",
+      "object": "une pelote",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Doc Brown",
+      "action": "branche",
+      "object": "un convecteur temporel",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Cléopâtre",
+      "action": "déroule",
+      "object": "un papyrus",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Tintin",
+      "action": "déplie",
+      "object": "une carte",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    }
+  ],
+  "22": [
+    {
+      "person": "Nino (Nino Ferrer)",
+      "action": "joue",
+      "object": "une basse",
+      "category": "Musique",
+      "kind": "major",
+      "pronunciation": "/nino/ · n-n"
+    },
+    {
+      "person": "Pinocchio",
+      "action": "touche",
+      "object": "un nez en bois",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Lara Croft",
+      "action": "escalade",
+      "object": "une paroi",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un jardinier",
+      "action": "taille",
+      "object": "un rosier",
+      "category": "Métiers",
+      "kind": "intuitive"
+    }
+  ],
+  "23": [
+    {
+      "person": "Nemo (capitaine Nemo)",
+      "action": "manœuvre",
+      "object": "un sous-marin",
+      "category": "Personnages fictifs",
+      "kind": "major",
+      "pronunciation": "/nemo/ · n-m"
+    },
+    {
+      "person": "Un horloger",
+      "action": "remonte",
+      "object": "un ressort",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Michael Phelps",
+      "action": "écarte",
+      "object": "un bonnet de bain",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Artémis",
+      "action": "encoche",
+      "object": "une flèche",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    }
+  ],
+  "24": [
+    {
+      "person": "Néron",
+      "action": "pince",
+      "object": "une cithare",
+      "category": "Histoire",
+      "kind": "major",
+      "pronunciation": "/neʁɔ̃/ · n-r"
+    },
+    {
+      "person": "Mercredi Addams",
+      "action": "joue",
+      "object": "du violoncelle",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Fifi Brindacier",
+      "action": "soulève",
+      "object": "un cheval",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Luigi",
+      "action": "aspire",
+      "object": "un fantôme",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    }
+  ],
+  "25": [
+    {
+      "person": "Neil (Neil Armstrong)",
+      "action": "plante",
+      "object": "un drapeau lunaire",
+      "category": "Histoire",
+      "kind": "major",
+      "pronunciation": "/nil/ · n-l"
+    },
+    {
+      "person": "Isabelle",
+      "action": "tamponne",
+      "object": "un formulaire",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Bob Marley",
+      "action": "accorde",
+      "object": "une guitare",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un libraire",
+      "action": "emballe",
+      "object": "un roman",
+      "category": "Métiers",
+      "kind": "intuitive"
+    }
+  ],
+  "26": [
+    {
+      "person": "Teddy Riner",
+      "action": "renverse",
+      "object": "un adversaire en kimono",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Odin",
+      "action": "écoute",
+      "object": "un corbeau",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Han Solo",
+      "action": "pilote",
+      "object": "le Faucon Millenium",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Yuri Gagarine",
+      "action": "boucle",
+      "object": "un casque spatial",
+      "category": "Histoire",
+      "kind": "intuitive"
+    }
+  ],
+  "27": [
+    {
+      "person": "Nico (Nico Robin)",
+      "action": "ouvre",
+      "object": "un livre ancien",
+      "category": "Personnages fictifs",
+      "kind": "major",
+      "pronunciation": "/niko/ · n-k"
+    },
+    {
+      "person": "Cléopâtre",
+      "action": "déroule",
+      "object": "un papyrus",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Mega Man",
+      "action": "charge",
+      "object": "un blaster",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Jacques Brel",
+      "action": "agrafe",
+      "object": "un texte de chanson",
+      "category": "Musique",
+      "kind": "intuitive"
+    }
+  ],
+  "28": [
+    {
+      "person": "Neve (Neve Campbell)",
+      "action": "ouvre",
+      "object": "une porte de décor",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/nɛv/ · n-v"
+    },
+    {
+      "person": "Yo-Yo Ma",
+      "action": "frotte",
+      "object": "un archet",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un jardinier",
+      "action": "taille",
+      "object": "un rosier",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Léon Marchand",
+      "action": "enfile",
+      "object": "des lunettes de natation",
+      "category": "Sport",
+      "kind": "intuitive"
+    }
+  ],
+  "29": [
+    {
+      "person": "Artémis",
+      "action": "encoche",
+      "object": "une flèche",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Dale Cooper",
+      "action": "savoure",
+      "object": "une tarte aux cerises",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Frida Kahlo",
+      "action": "peint",
+      "object": "un autoportrait",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Totoro",
+      "action": "attrape",
+      "object": "un parapluie",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    }
+  ],
+  "30": [
+    {
+      "person": "Moïse",
+      "action": "brandit",
+      "object": "un bâton",
+      "category": "Personnages fictifs",
+      "kind": "major",
+      "pronunciation": "/mɔiz/ · m-z"
+    },
+    {
+      "person": "Luigi",
+      "action": "aspire",
+      "object": "un fantôme",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Mozart",
+      "action": "feuillette",
+      "object": "une partition",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un pompier",
+      "action": "déroule",
+      "object": "un tuyau rouge",
+      "category": "Métiers",
+      "kind": "intuitive"
+    }
+  ],
+  "31": [
+    {
+      "person": "Maddy (Euphoria)",
+      "action": "ajuste",
+      "object": "un collier",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/madi/ · m-d"
+    },
+    {
+      "person": "Un libraire",
+      "action": "emballe",
+      "object": "un roman",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Michael Jordan",
+      "action": "dunke",
+      "object": "un ballon orange",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Midas",
+      "action": "change en or",
+      "object": "une rose",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    }
+  ],
+  "32": [
+    {
+      "person": "Manu (Manu Chao)",
+      "action": "pince",
+      "object": "une guitare",
+      "category": "Musique",
+      "kind": "major",
+      "pronunciation": "/many/ · m-n"
+    },
+    {
+      "person": "Doc Brown",
+      "action": "branche",
+      "object": "un convecteur temporel",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Yuri Gagarine",
+      "action": "boucle",
+      "object": "un casque spatial",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Gaston Lagaffe",
+      "action": "secoue",
+      "object": "un gaffophone",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    }
+  ],
+  "33": [
+    {
+      "person": "Momo (Avatar)",
+      "action": "s’accroche à",
+      "object": "une épaule",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/momo/ · m-m"
+    },
+    {
+      "person": "Mega Man",
+      "action": "charge",
+      "object": "un blaster",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Jacques Brel",
+      "action": "agrafe",
+      "object": "un texte de chanson",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un vitrier",
+      "action": "découpe",
+      "object": "une vitre",
+      "category": "Métiers",
+      "kind": "intuitive"
+    }
+  ],
+  "34": [
+    {
+      "person": "Marie (Marie Curie)",
+      "action": "mesure",
+      "object": "un tube de laboratoire",
+      "category": "Histoire",
+      "kind": "major",
+      "pronunciation": "/maʁi/ · m-r"
+    },
+    {
+      "person": "Léon Marchand",
+      "action": "enfile",
+      "object": "des lunettes de natation",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Ulysse",
+      "action": "s’attache à",
+      "object": "un mât de navire",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Dana Scully",
+      "action": "éclaire",
+      "object": "une preuve",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    }
+  ],
+  "35": [
+    {
+      "person": "Milo (Atlantide)",
+      "action": "traduit",
+      "object": "un manuscrit",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/milo/ · m-l"
+    },
+    {
+      "person": "Frida Kahlo",
+      "action": "peint",
+      "object": "un autoportrait",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Totoro",
+      "action": "attrape",
+      "object": "un parapluie",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Sonic",
+      "action": "fait jaillir",
+      "object": "un anneau",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    }
+  ],
+  "36": [
+    {
+      "person": "Macha (Macha et l’Ours)",
+      "action": "sème",
+      "object": "des graines",
+      "category": "Personnages fictifs",
+      "kind": "major",
+      "pronunciation": "/maʃa/ · m-ch"
+    },
+    {
+      "person": "Mozart",
+      "action": "feuillette",
+      "object": "une partition",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un pompier",
+      "action": "déroule",
+      "object": "un tuyau rouge",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Shaun White",
+      "action": "bondit avec",
+      "object": "un snowboard",
+      "category": "Sport",
+      "kind": "intuitive"
+    }
+  ],
+  "37": [
+    {
+      "person": "Mac (Little Mac)",
+      "action": "frappe",
+      "object": "un sac de boxe",
+      "category": "Jeux vidéo",
+      "kind": "major",
+      "pronunciation": "/mak/ · m-k"
+    },
+    {
+      "person": "Midas",
+      "action": "change en or",
+      "object": "une rose",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Han Solo",
+      "action": "pilote",
+      "object": "le Faucon Millenium",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Louis Pasteur",
+      "action": "bouche",
+      "object": "un ballon à col de cygne",
+      "category": "Histoire",
+      "kind": "intuitive"
+    }
+  ],
+  "38": [
+    {
+      "person": "Gaston Lagaffe",
+      "action": "secoue",
+      "object": "un gaffophone",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Aloy",
+      "action": "examine",
+      "object": "un Focus",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Stromae",
+      "action": "redresse",
+      "object": "un nœud papillon",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un relieur",
+      "action": "presse",
+      "object": "un carnet",
+      "category": "Métiers",
+      "kind": "intuitive"
+    }
+  ],
+  "39": [
+    {
+      "person": "Un vitrier",
+      "action": "découpe",
+      "object": "une vitre",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Usain Bolt",
+      "action": "dépasse",
+      "object": "une ligne d’arrivée",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Anubis",
+      "action": "pèse",
+      "object": "un cœur",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Ellen Ripley",
+      "action": "manœuvre",
+      "object": "un exosquelette",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    }
+  ],
+  "40": [
+    {
+      "person": "Rose (Titanic)",
+      "action": "tient",
+      "object": "un pendentif bleu",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/ʁoz/ · r-z"
+    },
+    {
+      "person": "Galilée",
+      "action": "oriente",
+      "object": "une lunette astronomique",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Tournesol",
+      "action": "suspend",
+      "object": "un pendule",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Chun-Li",
+      "action": "frappe du pied",
+      "object": "une cible",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    }
+  ],
+  "41": [
+    {
+      "person": "Rita (Rita Hayworth)",
+      "action": "retire",
+      "object": "un gant de scène",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/ʁita/ · r-t"
+    },
+    {
+      "person": "Sonic",
+      "action": "fait jaillir",
+      "object": "un anneau",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Beyoncé",
+      "action": "déploie",
+      "object": "une cape de scène",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un facteur",
+      "action": "tamponne",
+      "object": "une enveloppe",
+      "category": "Métiers",
+      "kind": "intuitive"
+    }
+  ],
+  "42": [
+    {
+      "person": "René (René Magritte)",
+      "action": "peint",
+      "object": "une pipe",
+      "category": "Histoire",
+      "kind": "major",
+      "pronunciation": "/ʁəne/ · r-n"
+    },
+    {
+      "person": "Shaun White",
+      "action": "bondit avec",
+      "object": "un snowboard",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Zeus",
+      "action": "lance",
+      "object": "la foudre",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Amélie Poulain",
+      "action": "casse",
+      "object": "une crème brûlée",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    }
+  ],
+  "43": [
+    {
+      "person": "Rémi (Ratatouille)",
+      "action": "assaisonne",
+      "object": "une marmite",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/ʁemi/ · r-m"
+    },
+    {
+      "person": "Louis Pasteur",
+      "action": "bouche",
+      "object": "un ballon à col de cygne",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Alice",
+      "action": "ouvre",
+      "object": "une petite porte",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Zelda",
+      "action": "brandit",
+      "object": "la Triforce",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    }
+  ],
+  "44": [
+    {
+      "person": "Riri (Riri, Fifi et Loulou)",
+      "action": "déplie",
+      "object": "un manuel des Castors Juniors",
+      "category": "Personnages fictifs",
+      "kind": "major",
+      "pronunciation": "/ʁiʁi/ · r-r"
+    },
+    {
+      "person": "Stromae",
+      "action": "redresse",
+      "object": "un nœud papillon",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un relieur",
+      "action": "presse",
+      "object": "un carnet",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Megan Rapinoe",
+      "action": "soulève",
+      "object": "un trophée",
+      "category": "Sport",
+      "kind": "intuitive"
+    }
+  ],
+  "45": [
+    {
+      "person": "Raoul (Raoul de Chagny)",
+      "action": "soulève",
+      "object": "une rose",
+      "category": "Personnages fictifs",
+      "kind": "major",
+      "pronunciation": "/ʁaul/ · r-l"
+    },
+    {
+      "person": "Anubis",
+      "action": "pèse",
+      "object": "un cœur",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Dana Scully",
+      "action": "éclaire",
+      "object": "une preuve",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Nellie Bly",
+      "action": "ferme",
+      "object": "une sacoche de voyage",
+      "category": "Histoire",
+      "kind": "intuitive"
+    }
+  ],
+  "46": [
+    {
+      "person": "Tournesol",
+      "action": "suspend",
+      "object": "un pendule",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Chun-Li",
+      "action": "frappe du pied",
+      "object": "une cible",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Freddie Mercury",
+      "action": "soulève",
+      "object": "un demi-pied de micro",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un marionnettiste",
+      "action": "agite",
+      "object": "des fils",
+      "category": "Métiers",
+      "kind": "intuitive"
+    }
+  ],
+  "47": [
+    {
+      "person": "Rocky",
+      "action": "frappe",
+      "object": "un sac de boxe",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/ʁɔki/ · r-k"
+    },
+    {
+      "person": "Un facteur",
+      "action": "tamponne",
+      "object": "une enveloppe",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Kylian Mbappé",
+      "action": "propulse",
+      "object": "un ballon de football",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Méduse",
+      "action": "pétrifie",
+      "object": "une statue",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    }
+  ],
+  "48": [
+    {
+      "person": "Raph (Raphaël, Tortues Ninja)",
+      "action": "fait tournoyer",
+      "object": "un saï",
+      "category": "Personnages fictifs",
+      "kind": "major",
+      "pronunciation": "/ʁaf/ · r-f"
+    },
+    {
+      "person": "Han Solo",
+      "action": "pilote",
+      "object": "le Faucon Millenium",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Rosa Parks",
+      "action": "s’assied sur",
+      "object": "un siège de bus",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Solid Snake",
+      "action": "se cache sous",
+      "object": "un carton",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    }
+  ],
+  "49": [
+    {
+      "person": "Rob (Rob Thomas)",
+      "action": "saisit",
+      "object": "un micro",
+      "category": "Musique",
+      "kind": "major",
+      "pronunciation": "/ʁɔb/ · r-b"
+    },
+    {
+      "person": "Zelda",
+      "action": "brandit",
+      "object": "la Triforce",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un menuisier",
+      "action": "rabote",
+      "object": "une planche",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Clarisse Agbégnénou",
+      "action": "noue",
+      "object": "une ceinture de judo",
+      "category": "Sport",
+      "kind": "intuitive"
+    }
+  ],
+  "50": [
+    {
+      "person": "Lisa (Lisa Simpson)",
+      "action": "joue",
+      "object": "du saxophone",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/liza/ · l-z"
+    },
+    {
+      "person": "Megan Rapinoe",
+      "action": "soulève",
+      "object": "un trophée",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Hermès",
+      "action": "lace",
+      "object": "des sandales ailées",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Alan Turing",
+      "action": "inspecte",
+      "object": "une machine de chiffrement",
+      "category": "Histoire",
+      "kind": "intuitive"
+    }
+  ],
+  "51": [
+    {
+      "person": "Ludo (Ludo Bagman)",
+      "action": "commente",
+      "object": "un match de Quidditch",
+      "category": "Personnages fictifs",
+      "kind": "major",
+      "pronunciation": "/lydo/ · l-d"
+    },
+    {
+      "person": "Nellie Bly",
+      "action": "ferme",
+      "object": "une sacoche de voyage",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Crash Bandicoot",
+      "action": "fracasse",
+      "object": "une caisse",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Louis Armstrong",
+      "action": "embouche",
+      "object": "une trompette",
+      "category": "Musique",
+      "kind": "intuitive"
+    }
+  ],
+  "52": [
+    {
+      "person": "Lina (Lina Inverse)",
+      "action": "lance",
+      "object": "une boule de feu",
+      "category": "Personnages fictifs",
+      "kind": "major",
+      "pronunciation": "/lina/ · l-n"
+    },
+    {
+      "person": "Freddie Mercury",
+      "action": "soulève",
+      "object": "un demi-pied de micro",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un marionnettiste",
+      "action": "agite",
+      "object": "des fils",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Rafael Nadal",
+      "action": "ramasse",
+      "object": "une raquette rouge",
+      "category": "Sport",
+      "kind": "intuitive"
+    }
+  ],
+  "53": [
+    {
+      "person": "Liam (Liam Gallagher)",
+      "action": "chante dans",
+      "object": "un microphone",
+      "category": "Musique",
+      "kind": "major",
+      "pronunciation": "/ljam/ · l-m"
+    },
+    {
+      "person": "Méduse",
+      "action": "pétrifie",
+      "object": "une statue",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Amélie Poulain",
+      "action": "casse",
+      "object": "une crème brûlée",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Amelia Earhart",
+      "action": "pilote",
+      "object": "un avion à hélices",
+      "category": "Histoire",
+      "kind": "intuitive"
+    }
+  ],
+  "54": [
+    {
+      "person": "Laura (Twin Peaks)",
+      "action": "feuillette",
+      "object": "un journal intime",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/loʁa/ · l-r"
+    },
+    {
+      "person": "Wallace",
+      "action": "tranche",
+      "object": "un fromage",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Solid Snake",
+      "action": "se cache sous",
+      "object": "un carton",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Édith Piaf",
+      "action": "empoigne",
+      "object": "un micro de scène",
+      "category": "Musique",
+      "kind": "intuitive"
+    }
+  ],
+  "55": [
+    {
+      "person": "Lilo",
+      "action": "serre",
+      "object": "une poupée en tissu",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/lilo/ · l-l"
+    },
+    {
+      "person": "Un menuisier",
+      "action": "rabote",
+      "object": "une planche",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Clarisse Agbégnénou",
+      "action": "noue",
+      "object": "une ceinture de judo",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Ariane",
+      "action": "déroule",
+      "object": "une pelote",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    }
+  ],
+  "56": [
+    {
+      "person": "Dana Scully",
+      "action": "éclaire",
+      "object": "une preuve",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Alan Turing",
+      "action": "inspecte",
+      "object": "une machine de chiffrement",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Pinocchio",
+      "action": "touche",
+      "object": "un nez en bois",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Lara Croft",
+      "action": "escalade",
+      "object": "une paroi",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    }
+  ],
+  "57": [
+    {
+      "person": "Luke (Luke Skywalker)",
+      "action": "dégaine",
+      "object": "un sabre laser",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/lyk/ · l-k"
+    },
+    {
+      "person": "Crash Bandicoot",
+      "action": "fracasse",
+      "object": "une caisse",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Louis Armstrong",
+      "action": "embouche",
+      "object": "une trompette",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un horloger",
+      "action": "remonte",
+      "object": "un ressort",
+      "category": "Métiers",
+      "kind": "intuitive"
+    }
+  ],
+  "58": [
+    {
+      "person": "Rafael Nadal",
+      "action": "ramasse",
+      "object": "une raquette rouge",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Amaterasu",
+      "action": "éclaire",
+      "object": "un miroir sacré",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Neo",
+      "action": "esquive",
+      "object": "une balle",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Louis Braille",
+      "action": "poinçonne",
+      "object": "une tablette d’écriture",
+      "category": "Histoire",
+      "kind": "intuitive"
+    }
+  ],
+  "59": [
+    {
+      "person": "Amelia Earhart",
+      "action": "pilote",
+      "object": "un avion à hélices",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Obélix",
+      "action": "hisse",
+      "object": "un menhir",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Isabelle",
+      "action": "tamponne",
+      "object": "un formulaire",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Bob Marley",
+      "action": "accorde",
+      "object": "une guitare",
+      "category": "Musique",
+      "kind": "intuitive"
+    }
+  ],
+  "60": [
+    {
+      "person": "Édith Piaf",
+      "action": "empoigne",
+      "object": "un micro de scène",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un géologue",
+      "action": "fend",
+      "object": "une roche",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Teddy Riner",
+      "action": "renverse",
+      "object": "un adversaire en kimono",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Odin",
+      "action": "écoute",
+      "object": "un corbeau",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    }
+  ],
+  "61": [
+    {
+      "person": "Ariane",
+      "action": "déroule",
+      "object": "une pelote",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Ellen Ripley",
+      "action": "manœuvre",
+      "object": "un exosquelette",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Cléopâtre",
+      "action": "déroule",
+      "object": "un papyrus",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Tintin",
+      "action": "déplie",
+      "object": "une carte",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    }
+  ],
+  "62": [
+    {
+      "person": "Jeanne (Jeanne d’Arc)",
+      "action": "soulève",
+      "object": "un étendard",
+      "category": "Histoire",
+      "kind": "major",
+      "pronunciation": "/ʒan/ · j-n"
+    },
+    {
+      "person": "Pinocchio",
+      "action": "touche",
+      "object": "un nez en bois",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Lara Croft",
+      "action": "escalade",
+      "object": "une paroi",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Yo-Yo Ma",
+      "action": "frotte",
+      "object": "un archet",
+      "category": "Musique",
+      "kind": "intuitive"
+    }
+  ],
+  "63": [
+    {
+      "person": "Un horloger",
+      "action": "remonte",
+      "object": "un ressort",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Michael Phelps",
+      "action": "écarte",
+      "object": "un bonnet de bain",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Artémis",
+      "action": "encoche",
+      "object": "une flèche",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Forrest Gump",
+      "action": "ouvre",
+      "object": "une boîte de chocolats",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    }
+  ],
+  "64": [
+    {
+      "person": "Amélie Poulain",
+      "action": "casse",
+      "object": "une crème brûlée",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Louis Braille",
+      "action": "poinçonne",
+      "object": "une tablette d’écriture",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Fifi Brindacier",
+      "action": "soulève",
+      "object": "un cheval",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Luigi",
+      "action": "aspire",
+      "object": "un fantôme",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    }
+  ],
+  "65": [
+    {
+      "person": "Jules (Jules Verne)",
+      "action": "dessine",
+      "object": "un sous-marin",
+      "category": "Histoire",
+      "kind": "major",
+      "pronunciation": "/ʒyl/ · j-l"
+    },
+    {
+      "person": "Isabelle",
+      "action": "tamponne",
+      "object": "un formulaire",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Bob Marley",
+      "action": "accorde",
+      "object": "une guitare",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un libraire",
+      "action": "emballe",
+      "object": "un roman",
+      "category": "Métiers",
+      "kind": "intuitive"
+    }
+  ],
+  "66": [
+    {
+      "person": "Gigi (personnage de Colette)",
+      "action": "ajuste",
+      "object": "un chapeau",
+      "category": "Personnages fictifs",
+      "kind": "major",
+      "pronunciation": "/ʒiʒi/ · j-j"
+    },
+    {
+      "person": "Teddy Riner",
+      "action": "renverse",
+      "object": "un adversaire en kimono",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Odin",
+      "action": "écoute",
+      "object": "un corbeau",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Indiana Jones",
+      "action": "fait claquer",
+      "object": "un fouet",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    }
+  ],
+  "67": [
+    {
+      "person": "Jacques (Jacques Brel)",
+      "action": "déplie",
+      "object": "un texte de chanson",
+      "category": "Musique",
+      "kind": "major",
+      "pronunciation": "/ʒak/ · j-k"
+    },
+    {
+      "person": "Cléopâtre",
+      "action": "déroule",
+      "object": "un papyrus",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Tintin",
+      "action": "déplie",
+      "object": "une carte",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Mega Man",
+      "action": "charge",
+      "object": "un blaster",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    }
+  ],
+  "68": [
+    {
+      "person": "Yo-Yo Ma",
+      "action": "frotte",
+      "object": "un archet",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un jardinier",
+      "action": "taille",
+      "object": "un rosier",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Léon Marchand",
+      "action": "enfile",
+      "object": "des lunettes de natation",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Ulysse",
+      "action": "s’attache à",
+      "object": "un mât de navire",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    }
+  ],
+  "69": [
+    {
+      "person": "Job",
+      "action": "déchire",
+      "object": "un manteau",
+      "category": "Personnages fictifs",
+      "kind": "major",
+      "pronunciation": "/ʒɔb/ · j-b"
+    },
+    {
+      "person": "Artémis",
+      "action": "encoche",
+      "object": "une flèche",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Neo",
+      "action": "esquive",
+      "object": "une balle",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Frida Kahlo",
+      "action": "peint",
+      "object": "un autoportrait",
+      "category": "Histoire",
+      "kind": "intuitive"
+    }
+  ],
+  "70": [
+    {
+      "person": "Gus (Cendrillon)",
+      "action": "traîne",
+      "object": "une clé",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/gys/ · g-s"
+    },
+    {
+      "person": "Fifi Brindacier",
+      "action": "soulève",
+      "object": "un cheval",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Luigi",
+      "action": "aspire",
+      "object": "un fantôme",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Mozart",
+      "action": "feuillette",
+      "object": "une partition",
+      "category": "Musique",
+      "kind": "intuitive"
+    }
+  ],
+  "71": [
+    {
+      "person": "Kate (Kate Bush)",
+      "action": "soulève",
+      "object": "un voile de scène",
+      "category": "Musique",
+      "kind": "major",
+      "pronunciation": "/kɛt/ · k-t"
+    },
+    {
+      "person": "Un libraire",
+      "action": "emballe",
+      "object": "un roman",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Michael Jordan",
+      "action": "dunke",
+      "object": "un ballon orange",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Midas",
+      "action": "change en or",
+      "object": "une rose",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    }
+  ],
+  "72": [
+    {
+      "person": "Ken (Street Fighter)",
+      "action": "projette",
+      "object": "un hadoken",
+      "category": "Jeux vidéo",
+      "kind": "major",
+      "pronunciation": "/kɛn/ · k-n"
+    },
+    {
+      "person": "Ellen Ripley",
+      "action": "manœuvre",
+      "object": "un exosquelette",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Yuri Gagarine",
+      "action": "boucle",
+      "object": "un casque spatial",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Gaston Lagaffe",
+      "action": "secoue",
+      "object": "un gaffophone",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    }
+  ],
+  "73": [
+    {
+      "person": "Kim (Kim Possible)",
+      "action": "appelle avec",
+      "object": "un communicateur",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/kim/ · k-m"
+    },
+    {
+      "person": "Mega Man",
+      "action": "charge",
+      "object": "un blaster",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Jacques Brel",
+      "action": "agrafe",
+      "object": "un texte de chanson",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un vitrier",
+      "action": "découpe",
+      "object": "une vitre",
+      "category": "Métiers",
+      "kind": "intuitive"
+    }
+  ],
+  "74": [
+    {
+      "person": "Kira (Death Note)",
+      "action": "ouvre",
+      "object": "un carnet noir",
+      "category": "Personnages fictifs",
+      "kind": "major",
+      "pronunciation": "/kiʁa/ · k-r"
+    },
+    {
+      "person": "Léon Marchand",
+      "action": "enfile",
+      "object": "des lunettes de natation",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Ulysse",
+      "action": "s’attache à",
+      "object": "un mât de navire",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Forrest Gump",
+      "action": "ouvre",
+      "object": "une boîte de chocolats",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    }
+  ],
+  "75": [
+    {
+      "person": "Gaël (Gaël Monfils)",
+      "action": "frappe",
+      "object": "une balle de tennis",
+      "category": "Sport",
+      "kind": "major",
+      "pronunciation": "/gaɛl/ · g-l"
+    },
+    {
+      "person": "Frida Kahlo",
+      "action": "peint",
+      "object": "un autoportrait",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Totoro",
+      "action": "attrape",
+      "object": "un parapluie",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Sonic",
+      "action": "fait jaillir",
+      "object": "un anneau",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    }
+  ],
+  "76": [
+    {
+      "person": "Mozart",
+      "action": "feuillette",
+      "object": "une partition",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un pompier",
+      "action": "déroule",
+      "object": "un tuyau rouge",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Shaun White",
+      "action": "bondit avec",
+      "object": "un snowboard",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Zeus",
+      "action": "lance",
+      "object": "la foudre",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    }
+  ],
+  "77": [
+    {
+      "person": "Coco (Coco Chanel)",
+      "action": "ajuste",
+      "object": "un collier de perles",
+      "category": "Histoire",
+      "kind": "major",
+      "pronunciation": "/koko/ · k-k"
+    },
+    {
+      "person": "Midas",
+      "action": "change en or",
+      "object": "une rose",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Indiana Jones",
+      "action": "fait claquer",
+      "object": "un fouet",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Alice",
+      "action": "ouvre",
+      "object": "une petite porte",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    }
+  ],
+  "78": [
+    {
+      "person": "Koffi (Koffi Olomidé)",
+      "action": "danse avec",
+      "object": "un micro",
+      "category": "Musique",
+      "kind": "major",
+      "pronunciation": "/kɔfi/ · k-f"
+    },
+    {
+      "person": "Gaston Lagaffe",
+      "action": "secoue",
+      "object": "un gaffophone",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Aloy",
+      "action": "examine",
+      "object": "un Focus",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un relieur",
+      "action": "presse",
+      "object": "un carnet",
+      "category": "Métiers",
+      "kind": "intuitive"
+    }
+  ],
+  "79": [
+    {
+      "person": "Un vitrier",
+      "action": "découpe",
+      "object": "une vitre",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Usain Bolt",
+      "action": "dépasse",
+      "object": "une ligne d’arrivée",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Anubis",
+      "action": "pèse",
+      "object": "un cœur",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Mercredi Addams",
+      "action": "joue",
+      "object": "du violoncelle",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    }
+  ],
+  "80": [
+    {
+      "person": "Neo",
+      "action": "esquive",
+      "object": "une balle",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Galilée",
+      "action": "oriente",
+      "object": "une lunette astronomique",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Tournesol",
+      "action": "suspend",
+      "object": "un pendule",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Chun-Li",
+      "action": "frappe du pied",
+      "object": "une cible",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    }
+  ],
+  "81": [
+    {
+      "person": "Sonic",
+      "action": "fait jaillir",
+      "object": "un anneau",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Beyoncé",
+      "action": "déploie",
+      "object": "une cape de scène",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un facteur",
+      "action": "tamponne",
+      "object": "une enveloppe",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Kylian Mbappé",
+      "action": "propulse",
+      "object": "un ballon de football",
+      "category": "Sport",
+      "kind": "intuitive"
+    }
+  ],
+  "82": [
+    {
+      "person": "Finn (Star Wars)",
+      "action": "saisit",
+      "object": "un sabre laser",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/fin/ · f-n"
+    },
+    {
+      "person": "Shaun White",
+      "action": "bondit avec",
+      "object": "un snowboard",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Zeus",
+      "action": "lance",
+      "object": "la foudre",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Rosa Parks",
+      "action": "s’assied sur",
+      "object": "un siège de bus",
+      "category": "Histoire",
+      "kind": "intuitive"
+    }
+  ],
+  "83": [
+    {
+      "person": "Louis Pasteur",
+      "action": "bouche",
+      "object": "un ballon à col de cygne",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Alice",
+      "action": "ouvre",
+      "object": "une petite porte",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Zelda",
+      "action": "brandit",
+      "object": "la Triforce",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Céline Dion",
+      "action": "incline",
+      "object": "un micro sans fil",
+      "category": "Musique",
+      "kind": "intuitive"
+    }
+  ],
+  "84": [
+    {
+      "person": "Vera (Vera Rubin)",
+      "action": "observe",
+      "object": "une galaxie",
+      "category": "Histoire",
+      "kind": "major",
+      "pronunciation": "/veʁa/ · v-r"
+    },
+    {
+      "person": "Stromae",
+      "action": "redresse",
+      "object": "un nœud papillon",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un relieur",
+      "action": "presse",
+      "object": "un carnet",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Megan Rapinoe",
+      "action": "soulève",
+      "object": "un trophée",
+      "category": "Sport",
+      "kind": "intuitive"
+    }
+  ],
+  "85": [
+    {
+      "person": "Phil (Phil Collins)",
+      "action": "frappe",
+      "object": "une caisse claire",
+      "category": "Musique",
+      "kind": "major",
+      "pronunciation": "/fil/ · f-l"
+    },
+    {
+      "person": "Anubis",
+      "action": "pèse",
+      "object": "un cœur",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Forrest Gump",
+      "action": "ouvre",
+      "object": "une boîte de chocolats",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Nellie Bly",
+      "action": "ferme",
+      "object": "une sacoche de voyage",
+      "category": "Histoire",
+      "kind": "intuitive"
+    }
+  ],
+  "86": [
+    {
+      "person": "Tournesol",
+      "action": "suspend",
+      "object": "un pendule",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Chun-Li",
+      "action": "frappe du pied",
+      "object": "une cible",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Freddie Mercury",
+      "action": "soulève",
+      "object": "un demi-pied de micro",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un marionnettiste",
+      "action": "agite",
+      "object": "des fils",
+      "category": "Métiers",
+      "kind": "intuitive"
+    }
+  ],
+  "87": [
+    {
+      "person": "Vic (La Boum)",
+      "action": "porte",
+      "object": "un casque audio",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/vik/ · v-k"
+    },
+    {
+      "person": "Un facteur",
+      "action": "tamponne",
+      "object": "une enveloppe",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Kylian Mbappé",
+      "action": "propulse",
+      "object": "un ballon de football",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Méduse",
+      "action": "pétrifie",
+      "object": "une statue",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    }
+  ],
+  "88": [
+    {
+      "person": "Fifi (Fifi Brindacier)",
+      "action": "soulève",
+      "object": "un cheval",
+      "category": "Personnages fictifs",
+      "kind": "major",
+      "pronunciation": "/fifi/ · f-f"
+    },
+    {
+      "person": "Indiana Jones",
+      "action": "fait claquer",
+      "object": "un fouet",
+      "category": "Cinéma et séries",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Rosa Parks",
+      "action": "s’assied sur",
+      "object": "un siège de bus",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Solid Snake",
+      "action": "se cache sous",
+      "object": "un carton",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    }
+  ],
+  "89": [
+    {
+      "person": "Phoebe (Friends)",
+      "action": "joue",
+      "object": "une guitare",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/fibi/ · f-b"
+    },
+    {
+      "person": "Zelda",
+      "action": "brandit",
+      "object": "la Triforce",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Céline Dion",
+      "action": "incline",
+      "object": "un micro sans fil",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un menuisier",
+      "action": "rabote",
+      "object": "une planche",
+      "category": "Métiers",
+      "kind": "intuitive"
+    }
+  ],
+  "90": [
+    {
+      "person": "Buzz (Toy Story)",
+      "action": "déploie",
+      "object": "des ailes de jouet",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/bœz/ · b-z"
+    },
+    {
+      "person": "Megan Rapinoe",
+      "action": "soulève",
+      "object": "un trophée",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Hermès",
+      "action": "lace",
+      "object": "des sandales ailées",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Alan Turing",
+      "action": "inspecte",
+      "object": "une machine de chiffrement",
+      "category": "Histoire",
+      "kind": "intuitive"
+    }
+  ],
+  "91": [
+    {
+      "person": "Pete (Pete Sampras)",
+      "action": "renvoie",
+      "object": "une balle de tennis",
+      "category": "Sport",
+      "kind": "major",
+      "pronunciation": "/pit/ · p-t"
+    },
+    {
+      "person": "Nellie Bly",
+      "action": "ferme",
+      "object": "une sacoche de voyage",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Mafalda",
+      "action": "écarte",
+      "object": "une assiette de soupe",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Crash Bandicoot",
+      "action": "fracasse",
+      "object": "une caisse",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    }
+  ],
+  "92": [
+    {
+      "person": "Ben (Ben 10)",
+      "action": "active",
+      "object": "une montre alien",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/bɛn/ · b-n"
+    },
+    {
+      "person": "Freddie Mercury",
+      "action": "soulève",
+      "object": "un demi-pied de micro",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un marionnettiste",
+      "action": "agite",
+      "object": "des fils",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Rafael Nadal",
+      "action": "ramasse",
+      "object": "une raquette rouge",
+      "category": "Sport",
+      "kind": "intuitive"
+    }
+  ],
+  "93": [
+    {
+      "person": "Pam (The Office)",
+      "action": "dessine",
+      "object": "un bâtiment",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/pam/ · p-m"
+    },
+    {
+      "person": "Méduse",
+      "action": "pétrifie",
+      "object": "une statue",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Amelia Earhart",
+      "action": "pilote",
+      "object": "un avion à hélices",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Obélix",
+      "action": "hisse",
+      "object": "un menhir",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    }
+  ],
+  "94": [
+    {
+      "person": "Barry (Barry Allen)",
+      "action": "déclenche",
+      "object": "un éclair",
+      "category": "Personnages fictifs",
+      "kind": "major",
+      "pronunciation": "/baʁi/ · b-r"
+    },
+    {
+      "person": "Solid Snake",
+      "action": "se cache sous",
+      "object": "un carton",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Édith Piaf",
+      "action": "empoigne",
+      "object": "un micro de scène",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un géologue",
+      "action": "fend",
+      "object": "une roche",
+      "category": "Métiers",
+      "kind": "intuitive"
+    }
+  ],
+  "95": [
+    {
+      "person": "Bill (Bill Nye)",
+      "action": "verse",
+      "object": "une solution colorée",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/bil/ · b-l"
+    },
+    {
+      "person": "Un menuisier",
+      "action": "rabote",
+      "object": "une planche",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Clarisse Agbégnénou",
+      "action": "noue",
+      "object": "une ceinture de judo",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Ariane",
+      "action": "déroule",
+      "object": "une pelote",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    }
+  ],
+  "96": [
+    {
+      "person": "Pacha (Kuzco)",
+      "action": "porte",
+      "object": "un lama",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/paʃa/ · p-ch"
+    },
+    {
+      "person": "Alan Turing",
+      "action": "inspecte",
+      "object": "une machine de chiffrement",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Pinocchio",
+      "action": "touche",
+      "object": "un nez en bois",
+      "category": "Personnages fictifs",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Lara Croft",
+      "action": "escalade",
+      "object": "une paroi",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    }
+  ],
+  "97": [
+    {
+      "person": "Crash Bandicoot",
+      "action": "fracasse",
+      "object": "une caisse",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Louis Armstrong",
+      "action": "embouche",
+      "object": "une trompette",
+      "category": "Musique",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Un horloger",
+      "action": "remonte",
+      "object": "un ressort",
+      "category": "Métiers",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Michael Phelps",
+      "action": "écarte",
+      "object": "un bonnet de bain",
+      "category": "Sport",
+      "kind": "intuitive"
+    }
+  ],
+  "98": [
+    {
+      "person": "Biff (Retour vers le futur)",
+      "action": "serre",
+      "object": "un almanach",
+      "category": "Cinéma et séries",
+      "kind": "major",
+      "pronunciation": "/bif/ · b-f"
+    },
+    {
+      "person": "Rafael Nadal",
+      "action": "ramasse",
+      "object": "une raquette rouge",
+      "category": "Sport",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Amaterasu",
+      "action": "éclaire",
+      "object": "un miroir sacré",
+      "category": "Mythologie",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Louis Braille",
+      "action": "poinçonne",
+      "object": "une tablette d’écriture",
+      "category": "Histoire",
+      "kind": "intuitive"
+    }
+  ],
+  "99": [
+    {
+      "person": "Bibi (Bibi Blocksberg)",
+      "action": "enfourche",
+      "object": "un balai",
+      "category": "Personnages fictifs",
+      "kind": "major",
+      "pronunciation": "/bibi/ · b-b"
+    },
+    {
+      "person": "Amelia Earhart",
+      "action": "pilote",
+      "object": "un avion à hélices",
+      "category": "Histoire",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Isabelle",
+      "action": "tamponne",
+      "object": "un formulaire",
+      "category": "Jeux vidéo",
+      "kind": "intuitive"
+    },
+    {
+      "person": "Bob Marley",
+      "action": "accorde",
+      "object": "une guitare",
+      "category": "Musique",
+      "kind": "intuitive"
+    }
+  ]
+}
