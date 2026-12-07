@@ -44,6 +44,7 @@ if [[ -n "$last_tag" ]]; then
     { echo 'Le certificat diffère de la dernière version distribuée.' >&2; exit 1; }
 fi
 
+bash scripts/setup-codex.sh
 npm run android:apk
 [[ -z "$(git status --porcelain)" && "$(git rev-parse HEAD)" == "$head" ]] ||
   { echo 'Le build a modifié les sources ou le commit.' >&2; exit 1; }

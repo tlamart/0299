@@ -10,7 +10,7 @@ exec 9>.expo/pao-build.lock
 flock -n 9 || { echo 'Une compilation Android est déjà en cours dans ce projet.' >&2; exit 1; }
 unset PAO_KEYSTORE_BASE64 PAO_KEYSTORE_PATH PAO_KEYSTORE_PASSWORD PAO_KEY_ALIAS GH_TOKEN GITHUB_TOKEN
 
-gradle_args=(--no-daemon --max-workers=2 -I ../scripts/unsigned-release.init.gradle)
+gradle_args=(--no-daemon "--max-workers=${PAO_GRADLE_WORKERS:-2}" -I ../scripts/unsigned-release.init.gradle)
 if [[ -n "${ANDROID_ARCHITECTURES:-}" ]]; then
   gradle_args+=("-PreactNativeArchitectures=$ANDROID_ARCHITECTURES")
 fi
@@ -32,7 +32,11 @@ if [[ -n "${PAO_BUILD_TMPDIR:-}" ]]; then
   # Expo expects generated inline modules under a path containing an android directory.
   mkdir "$temporary_build/android"
   app_build_dir="$temporary_build/android/app"
-  gradle_args+=("-PpaoTemporaryBuildRoot=$temporary_build/android")
+  gradle_args+=(
+    "-PpaoTemporaryBuildRoot=$temporary_build/android"
+    '-Pkotlin.compiler.execution.strategy=in-process'
+    '-Dorg.gradle.jvmargs=-Xmx2048m -XX:MaxMetaspaceSize=1024m'
+  )
 fi
 
 CI=1 ./node_modules/.bin/expo prebuild --platform android --no-install 9>&-

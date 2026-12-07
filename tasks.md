@@ -14,7 +14,7 @@
 - [x] Vérifier le dépôt vide `tlamart/0299`, GitHub CLI et l’API Releases.
 - [x] Initialiser la navigation française et le compteur SQLite, tester la migration.
 - [x] Fixer l’application Android à `com.tlamart.pao0299` et les versions initiales à `0.1.0` / `1000`.
-- [x] Préparer les scripts reproductibles de compilation, signature et publication.
+- [x] Préparer les scripts reproductibles de compilation, signature et publication. L’installation npm propre puis l’exécution sans réinstallation de setup ont été vérifiées avec le SDK existant.
 - [ ] Enregistrer les secrets de la clé dédiée dans le coffre et consigner son empreinte publique dans Git.
 - [ ] Publier et vérifier les assets de `v0.1.0`.
 - [x] Vérifier sur une copie de la configuration que `0.1.1` passe à `1001` avec le même identifiant et documenter la préparation.
@@ -24,3 +24,5 @@
 Dépôt public au moment du premier contrôle. Son réglage de visibilité est conservé. La machine Cloud n’avait aucun secret d’exécution prêt au contrôle initial. L’API Releases a accepté l’authentification puis rejeté un corps volontairement incomplet. Seul un envoi d’APK à la release validera l’upload binaire.
 
 Le premier push HTTPS de `main` a reçu HTTP 403. Le dépôt manque dans la sélection de l’installation GitHub du connecteur Codex. Ajouter `0299` à cette installation avant de réessayer.
+
+Build universel essayé sur le Cloud de 8 Gio. Saturation disque avec les sorties classiques, puis arrêt du démon Gradle par le quota mémoire avec les sorties temporaires. Repli ARM64 en cours.
