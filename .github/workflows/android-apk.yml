@@ -1,0 +1,70 @@
+name: APK Android signé
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      PAO_TOOLCHAIN_DIR: ${{ github.workspace }}/.codex-android
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Configurer Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Préparer Android et installer les dépendances
+        shell: bash
+        run: |
+          mkdir -p "$PAO_TOOLCHAIN_DIR"
+          ln -s -- "$JAVA_HOME_17_X64" "$PAO_TOOLCHAIN_DIR/jdk"
+          ln -s -- "$ANDROID_HOME" "$PAO_TOOLCHAIN_DIR/sdk"
+          # Répondre aux éventuelles invites de licence des composants manquants.
+          bash scripts/setup-codex.sh < <(yes 2>/dev/null)
+
+      - name: Vérifier TypeScript et exécuter les tests
+        shell: bash
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Compiler et signer l’APK ARM64
+        shell: bash
+        env:
+          ANDROID_ARCHITECTURES: arm64-v8a
+          PAO_BUILD_TMPDIR: ${{ runner.temp }}
+          PAO_GRADLE_WORKERS: '1'
+          PAO_KEY_ALIAS: pao-release
+          PAO_KEYSTORE_BASE64: ${{ secrets.PAO_KEYSTORE_BASE64 }}
+          PAO_KEYSTORE_PASSWORD: ${{ secrets.PAO_KEYSTORE_PASSWORD }}
+        run: npm run android:apk
+
+      - name: Vérifier le fichier SHA-256
+        id: apk
+        shell: bash
+        run: |
+          version_info="$(node scripts/version.mjs)"
+          read -r version _ <<< "$version_info"
+          apk="pao-v$version.apk"
+          (cd dist && sha256sum --check "$apk.sha256")
+          printf 'path=dist/%s\n' "$apk" >> "$GITHUB_OUTPUT"
+
+      - name: Joindre l’APK signé et son SHA-256
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pao-android-arm64
+          path: |
+            ${{ steps.apk.outputs.path }}
+            ${{ steps.apk.outputs.path }}.sha256
+          if-no-files-found: error

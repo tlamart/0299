@@ -28,6 +28,17 @@ Dans **Paramètres → Codex Cloud → Environnements → votre environnement**,
 
 Enregistrer les liaisons pour la machine qui compile, ou ouvrir une nouvelle tâche dans l’environnement enregistré si la configuration impose une recréation. Reprendre en demandant à Codex de vérifier les liaisons sans afficher leurs valeurs. Le script `bash scripts/build-release-apk.sh --fingerprint` affiche seulement l’empreinte publique du certificat. Avant la première distribution, consigner cette empreinte dans `scripts/release-cert.sha256`, la committer et réutiliser le même certificat pour toutes les versions. Le script valide ensuite cette empreinte et efface sa copie temporaire de la clé. Les secrets ne sont pas transmis à Prebuild ou Gradle.
 
+## Compiler et signer à la demande dans GitHub Actions
+
+Dans **tlamart/0299 → Settings → Secrets and variables → Actions → New repository secret**, ajouter les deux secrets suivants avec la clé de distribution existante et son alias `pao-release`.
+
+- `PAO_KEYSTORE_BASE64` contient le PKCS#12 encodé en base64, sur une seule ligne.
+- `PAO_KEYSTORE_PASSWORD` contient le mot de passe du keystore.
+
+Une fois le workflow présent sur la branche par défaut, ouvrir **Actions → APK Android signé → Run workflow**, sélectionner la branche à compiler, puis cliquer sur **Run workflow**. Le workflow exécute la vérification TypeScript et les tests avant d’assembler l’APK ARM64 (`arm64-v8a`). La signature est vérifiée avec le certificat épinglé dans `scripts/release-cert.sha256`. Une empreinte absente ou différente fait échouer l’exécution.
+
+Dans le résumé de l’exécution réussie, télécharger **Artifacts → pao-android-arm64** et extraire `pao-v<VERSION>.apk` et `pao-v<VERSION>.apk.sha256`. Depuis le dossier extrait, vérifier le téléchargement avec `sha256sum -c pao-v<VERSION>.apk.sha256` en remplaçant `<VERSION>` par la version de l’APK. Les fichiers sont disponibles uniquement comme artefacts de l’exécution. La publication dans GitHub Releases suit la procédure distincte ci-dessous.
+
 ## GitHub et publication
 
 Vérifier `gh auth status` et `gh repo view tlamart/0299 --json viewerPermission`. L’identité Cloud peut suffire. Si Git ou l’API répond 403, contrôler d’abord l’accès du connecteur à `tlamart/0299`. Si un jeton supplémentaire est requis, ouvrir **GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens**. Choisir une expiration, le propriétaire `tlamart`, **Only select repositories → 0299**, puis **Repository permissions → Contents → Read and write**. L’autorisation Metadata est implicite. Lier le jeton à `GH_TOKEN` via le coffre comme variable d’exécution. Tester de nouveau Git et l’API. Ne jamais coller les secrets dans la conversation.

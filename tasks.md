@@ -13,7 +13,8 @@
 
 - [x] Tester TypeScript et les 12 cas ciblés, dont la migration depuis le lot 0, l’encodage et le décodage, le plan de session, les cartes FSRS, la maîtrise et le format de sauvegarde.
 - [x] Assembler et aligner l’APK ARM64 1.0.0. Vérifier le bundle JavaScript, SQLite natif, les ressources et le versionCode 1000000. SHA-256 du fichier non signé `47d178dc2f344c42b89d08873a41b9d0875e5ddf4bfe8a1ee3bbf5a70765a3d0`.
-- [ ] Enregistrer l’empreinte publique de la clé dédiée dans le dépôt. Réutiliser la clé de PAO pour signer chaque version.
+- [x] Enregistrer l’empreinte publique de la clé dédiée dans le dépôt. Réutiliser la clé de PAO pour signer chaque version.
+- [x] Ajouter le workflow manuel de compilation et de signature ARM64 avec téléchargement de l’APK et de son SHA-256.
 - [ ] Vérifier la signature de distribution et publier les assets sur GitHub si l’authentification autorise l’upload binaire.
 - [ ] Vérifier sur le téléphone l’installation et la navigation hors ligne, l’enregistrement d’une scène et l’export puis la restauration d’un JSON.
 - [ ] Si 0.1.0 a déjà été installé avec la clé dédiée, noter le compteur local, installer 1.0.0 par-dessus et vérifier sa conservation.

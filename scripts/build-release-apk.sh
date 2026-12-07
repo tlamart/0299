@@ -3,6 +3,21 @@ set +x
 set -euo pipefail
 
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+if [[ "$#" == 0 ]]; then
+  cert_pin=scripts/release-cert.sha256
+  if [[ ! -f "$cert_pin" || ! -r "$cert_pin" ]]; then
+    echo "Empreinte de distribution introuvable ou illisible dans $cert_pin." >&2
+    exit 1
+  fi
+  expected_fingerprint="$(<"$cert_pin")"
+  if [[ ! "$expected_fingerprint" =~ ^[0-9a-f]{64}$ ]]; then
+    echo "Empreinte invalide dans $cert_pin. Utiliser 64 caractères hexadécimaux en minuscules." >&2
+    exit 1
+  fi
+elif [[ "$#" != 1 || "$1" != --fingerprint ]]; then
+  echo 'Usage · npm run android:apk' >&2
+  exit 1
+fi
 source scripts/android-env.sh
 : "${PAO_KEYSTORE_PASSWORD:?Configurer le mot de passe de la clé PAO comme secret d’exécution}"
 export PAO_KEYSTORE_PASSWORD
@@ -26,13 +41,12 @@ unset PAO_KEYSTORE_BASE64
 keytool -certreq -storetype PKCS12 -keystore "$keystore" -alias "$alias_name" \
   -storepass:env PAO_KEYSTORE_PASSWORD -file "$work_dir/check.csr" >&2
 fingerprint="$(keytool -exportcert -storetype PKCS12 -keystore "$keystore" -alias "$alias_name" -storepass:env PAO_KEYSTORE_PASSWORD | sha256sum | cut -d ' ' -f1)"
-if [[ "${1:-}" == --fingerprint && "$#" == 1 ]]; then
+if [[ "${1:-}" == --fingerprint ]]; then
   printf '%s\n' "$fingerprint"
   exit 0
 fi
-[[ "$#" == 0 ]] || { echo 'Usage · npm run android:apk' >&2; exit 1; }
-if [[ ! -r scripts/release-cert.sha256 || "$(<scripts/release-cert.sha256)" != "$fingerprint" ]]; then
-  echo 'Le certificat de signature ne correspond pas à l’empreinte publique du projet.' >&2
+if [[ "$fingerprint" != "$expected_fingerprint" ]]; then
+  echo "Le certificat du keystore ne correspond pas à l’empreinte de distribution dans $cert_pin." >&2
   exit 1
 fi
 [[ -x "$build_tools/apksigner" && -x "$build_tools/zipalign" ]]
@@ -50,7 +64,10 @@ rm -- "$work_dir/unsigned.apk"
 "$build_tools/apksigner" sign --ks "$keystore" --ks-type PKCS12 --ks-key-alias "$alias_name" --ks-pass env:PAO_KEYSTORE_PASSWORD "$apk"
 verification="$("$build_tools/apksigner" verify --verbose --print-certs "$apk")"
 printf '%s\n' "$verification"
-[[ "$(awk '/certificate SHA-256 digest:/ {print $NF}' <<< "$verification" | sort -u)" == "$fingerprint" ]]
+if [[ "$(awk '/certificate SHA-256 digest:/ {print $NF}' <<< "$verification" | sort -u)" != "$expected_fingerprint" ]]; then
+  echo "Le certificat de l’APK signé ne correspond pas à l’empreinte de distribution dans $cert_pin." >&2
+  exit 1
+fi
 "$build_tools/zipalign" -c -P 16 4 "$apk"
 badging="$("$build_tools/aapt" dump badging "$apk")"
 [[ "$badging" == *"package: name='com.tlamart.pao0299' versionCode='$version_code' versionName='$version'"* ]]
