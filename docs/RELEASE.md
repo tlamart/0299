@@ -38,17 +38,17 @@ Si nécessaire, configurer Git pour utiliser la session GitHub CLI avec `gh auth
 npm run typecheck
 npm test
 npm run android:apk
-npm run android:release -- 0.1.0 /tmp/pao-v0.1.0-notes.md
+npm run android:release -- 1.0.0 /tmp/pao-v1.0.0-notes.md
 ```
 
 Préparer les notes en français avec les nouveautés, les corrections et les limites. La commande de publication recompile, vérifie l’APK, crée le tag du commit vérifié, téléverse l’APK et son SHA-256 dans un brouillon puis publie. Le dépôt et sa visibilité restent tels quels. Si une publication échoue après création du brouillon, reprendre le brouillon depuis GitHub, vérifier son tag, puis joindre ou vérifier les deux fichiers avant de publier. Si l’upload depuis Cloud est bloqué, récupérer l’APK signé et son fichier SHA-256 via les pièces jointes Cloud et les joindre au brouillon GitHub depuis le navigateur Android.
 
 ## Vérifier la mise à jour depuis Android
 
-1. Depuis GitHub Releases, ouvrir `v0.1.0` puis télécharger `pao-v0.1.0.apk` dans **Assets**. Ouvrir le fichier depuis le navigateur ou Fichiers et autoriser l’installation d’applications inconnues pour cette source si Android le demande.
-2. Ouvrir PAO en mode avion. Aller dans **Paramètres**, augmenter la valeur plusieurs fois, noter la valeur et relancer l’application pour vérifier sa conservation.
-3. Pour préparer la deuxième version, exécuter `node scripts/version.mjs 0.1.1`. Cela passe le versionCode de 1000 à 1001 et conserve le même identifiant et la base SQLite. Committer, pousser et publier avec la même clé dédiée à la demande. Les notes peuvent indiquer que la version sert au test de mise à jour.
-4. Télécharger puis ouvrir le nouvel APK sans désinstaller PAO. Accepter **Mettre à jour**. Vérifier la version affichée `0.1.1` et la valeur précédemment notée, en mode avion.
+1. Depuis GitHub Releases, ouvrir la version signée puis télécharger son APK dans **Assets**. Ouvrir le fichier depuis le navigateur ou Fichiers et autoriser l’installation d’applications inconnues pour cette source si Android le demande.
+2. Ouvrir PAO en mode avion. Créer une association et l’exporter dans un dossier Android. Dans **Paramètres et sauvegardes**, augmenter le compteur de vérification et noter sa valeur.
+3. Si 0.1.0 est déjà installé avec la clé dédiée, ouvrir l’APK 1.0.0 directement par-dessus. Sinon, utiliser la prochaine version signée avec la même clé. Pour préparer une mise à jour après 1.0.0, exécuter `node scripts/version.mjs 1.0.1` et suivre la procédure de publication. Cela augmente le versionCode et garde l’identifiant et le fichier SQLite.
+4. Après **Mettre à jour**, vérifier la version affichée, le compteur et les associations en mode avion. Tester l’ouverture des exercices, puis l’export et la restauration JSON. La restauration présente un aperçu, demande confirmation et crée une copie avant remplacement.
 
 ## Si les secrets d’exécution ne sont pas disponibles sur Cloud
 
@@ -59,9 +59,9 @@ pkg install curl unzip
 curl -fsSLo build-tools.zip https://dl.google.com/android/repository/build-tools_r37_linux.zip
 unzip -j build-tools.zip '*/lib/apksigner.jar'
 java -jar apksigner.jar sign --ks "$HOME/pao-release.p12" --ks-key-alias pao-release \
-  --out pao-v0.1.0.apk pao-v0.1.0-arm64-aligned-unsigned.apk
-java -jar apksigner.jar verify --verbose --print-certs pao-v0.1.0.apk
-sha256sum pao-v0.1.0.apk > pao-v0.1.0.apk.sha256
+  --out pao-v1.0.0.apk pao-v1.0.0-arm64-aligned-unsigned.apk
+java -jar apksigner.jar verify --verbose --print-certs pao-v1.0.0.apk
+sha256sum pao-v1.0.0.apk > pao-v1.0.0.apk.sha256
 ```
 
 Comparer le certificat avec `scripts/release-cert.sha256`. Dans le navigateur, ouvrir **GitHub → tlamart/0299 → Releases → Draft a new release**. Choisir le tag du commit déjà synchronisé, joindre l’APK signé et son fichier SHA-256, puis ajouter les notes de version et publier. Cette méthode laisse la clé sur le téléphone.
