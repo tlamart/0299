@@ -1,6 +1,6 @@
 # PAO 00–99
 
-Application Android personnelle pour construire, apprendre et utiliser cent associations Personne – Action – Objet. Toutes les données d’apprentissage restent sur le téléphone. La collection, les sessions FSRS, les exercices, les statistiques et les sauvegardes fonctionnent hors ligne.
+Application Android personnelle pour construire, apprendre et utiliser cent associations Personne – Action – Objet. Les données d’apprentissage sont stockées dans SQLite sur le téléphone. La collection, les sessions FSRS, les exercices, les statistiques et les sauvegardes fonctionnent hors ligne.
 
 - Dans **Collection**, complète les associations par dizaines ou ouvre directement le nombre souhaité.
 - Dans **Session du jour**, commence par les rappels proposés. Les réglages permettent de choisir la durée et les nouveautés quotidiennes.

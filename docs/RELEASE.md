@@ -10,7 +10,7 @@ Les téléchargements conservent le proxy et TLS. Si une politique de sortie res
 
 ## Générer et sauvegarder la clé une seule fois
 
-Sur un appareil de confiance avec Java, créer un keystore PKCS#12 dédié. Depuis Android, un terminal Termux maintenu avec `pkg install openjdk-17 coreutils` peut fournir ces outils.
+Sur un appareil de confiance avec Java, créer un keystore PKCS#12 dédié. Depuis Android, un terminal Termux maintenu avec `pkg install openjdk-21 coreutils` peut fournir ces outils. Si `keytool` plante dans Termux, utiliser le JDK d’un ordinateur de confiance. Réutiliser toute clé PAO déjà créée.
 
 ```bash
 umask 077
@@ -41,7 +41,7 @@ npm run android:apk
 npm run android:release -- 1.0.0 /tmp/pao-v1.0.0-notes.md
 ```
 
-Préparer les notes en français avec les nouveautés, les corrections et les limites. La commande de publication recompile, vérifie l’APK, crée le tag du commit vérifié, téléverse l’APK et son SHA-256 dans un brouillon puis publie. Le dépôt et sa visibilité restent tels quels. Si une publication échoue après création du brouillon, reprendre le brouillon depuis GitHub, vérifier son tag, puis joindre ou vérifier les deux fichiers avant de publier. Si l’upload depuis Cloud est bloqué, récupérer l’APK signé et son fichier SHA-256 via les pièces jointes Cloud et les joindre au brouillon GitHub depuis le navigateur Android.
+Préparer les notes en français avec les nouveautés, les corrections et les limites. Pour 1.0.0, les nouveautés couvrent la collection, l’aide à la création, les sauvegardes, FSRS, les exercices et la progression. Indiquer l’ABI de l’APK publié et l’état du test d’installation sur téléphone. La commande de publication recompile, vérifie l’APK, crée le tag du commit vérifié, téléverse l’APK et son SHA-256 dans un brouillon puis publie. Le dépôt et sa visibilité restent tels quels. Si une publication échoue après création du brouillon, reprendre le brouillon depuis GitHub, vérifier son tag, puis joindre ou vérifier les deux fichiers avant de publier. Si l’upload depuis Cloud est bloqué, récupérer l’APK signé et son fichier SHA-256 via les pièces jointes Cloud et les joindre au brouillon GitHub depuis le navigateur Android.
 
 ## Vérifier la mise à jour depuis Android
 
