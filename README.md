@@ -1,11 +1,10 @@
-# PAO 00–99
+# Z99
 
 Application Android personnelle pour construire, apprendre et utiliser cent associations Personne – Action – Objet. Les données d’apprentissage sont stockées dans SQLite sur le téléphone. La collection, les sessions FSRS, les exercices, les statistiques et les sauvegardes fonctionnent hors ligne.
 
-- Dans **Collection**, complète les associations par dizaines ou ouvre directement le nombre souhaité.
-- Dans **Session du jour**, commence par les rappels proposés. Les réglages permettent de choisir la durée et les nouveautés quotidiennes.
-- Dans **Entraînement**, exerce le rappel, la vitesse, les scènes de six chiffres et les suites de six, douze ou dix-huit chiffres.
-- Dans **Paramètres et sauvegardes**, enregistre un JSON dans un dossier Android, partage-le ou restaure-le après confirmation.
+- Lance une session avec **S’entraîner**. Les réglages permettent de choisir la durée cible, les exercices, l’ordre et le périmètre.
+- Ouvre **Ma collection** pour créer par dizaines, consulter les prochaines révisions ou démarrer une session ciblée.
+- Consulte **Mes progrès** pour suivre la maîtrise et **Paramètres** pour exporter ou restaurer une sauvegarde JSON.
 
 ## Développement
 

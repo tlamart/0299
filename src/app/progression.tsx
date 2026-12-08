@@ -25,7 +25,7 @@ export default function Progression() {
       <Copy kind="heading">{label} · {count} / 100</Copy>
       <Progress value={count} total={100} label={label} />
     </View>)}
-    <Copy kind="muted">Créée : trois éléments renseignés. Mémorisée : deux rappels directs évalués Bien ou Facile par élément. Automatisée : ces rappels prennent au plus {data.preferences.fastSeconds} s. Opérationnelle : chaque élément a aussi servi dans une combinaison réussie.</Copy>
+    <Copy kind="muted">Mémorisée · deux rappels directs réussis par élément, espacés d’au moins 20 h. Automatisée · Bien ou Facile en {data.preferences.fastSeconds} s maximum. Opérationnelle · chaque élément a aussi servi dans une combinaison réussie.</Copy>
     {result.created < 100 && <Copy kind="muted">Prochain palier · {Math.floor(result.created / 10 + 1) * 10} associations créées.</Copy>}
     {goals.filter(([, target]) => target > 0).map(([label, target, count]) => <Notice key={label}>
       <Copy kind="heading">{label}</Copy>
@@ -34,7 +34,7 @@ export default function Progression() {
     </Notice>)}
     <Rule />
     <Copy kind="heading">Sept jours de rappels directs</Copy>
-    <Copy kind="muted">Réussite selon les évaluations Bien ou Facile. Temps moyen des rappels réussis.</Copy>
+    <Copy kind="muted">Difficile compte comme un rappel réussi. Temps moyen des rappels réussis.</Copy>
     {result.lastDays.map(({ day, count, accuracy, ms }) => <Copy key={day}>
       {day.slice(8)}/{day.slice(5, 7)} · {count} · {percent(accuracy)} · {seconds(ms)}
     </Copy>)}
@@ -43,7 +43,7 @@ export default function Progression() {
     {!result.difficult.length && <Copy kind="muted">Les difficultés apparaîtront après les premières révisions.</Copy>}
     {result.difficult.map(({ number, count, difficult }) =>
       <Button key={number} variant="secondary" label={`${number} · ${difficult} sur ${count} difficiles ou à revoir`}
-        onPress={() => router.push({ pathname: '/association/[number]', params: { number } })} />)}
+        onPress={() => router.push({ pathname: '/fiche/[number]', params: { number } })} />)}
     <Rule />
     <Copy kind="heading">Exercices et records</Copy>
     {!result.exercises.length && <Copy kind="muted">Un premier exercice suffit pour afficher tes résultats.</Copy>}

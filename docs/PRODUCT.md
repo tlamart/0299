@@ -1,6 +1,6 @@
 # Produit et pédagogie
 
-PAO 00–99 est un outil personnel Android en français. Il vise le rappel fluide et l’usage autonome. Les sessions restent courtes, les objectifs sont facultatifs et l’application accueille une reprise sans pénalité. Elle fonctionne hors ligne, sans compte, backend, télémétrie ni synchronisation.
+Z99 est un outil personnel Android en français. Il vise le rappel fluide et l’usage autonome. Les sessions restent courtes, les objectifs sont facultatifs et l’application accueille une reprise sans pénalité. Elle fonctionne hors ligne, sans compte, backend, télémétrie ni synchronisation.
 
 ## Construire
 
@@ -23,14 +23,14 @@ L’assistant propose des suggestions filtrables issues d’un JSON français em
 
 Exporter dès ce lot un JSON versionné contenant les associations, préférences et, à mesure de leur arrivée, l’historique, l’état FSRS et les records. L’export doit pouvoir quitter l’espace privé Android. Valider avant une restauration, prévoir une sauvegarde et demander confirmation avant un remplacement.
 
-## Apprendre
+## S’entraîner
 
-Proposer une introduction interactive courte, accessible à tout moment, sur les associations distinctives, absurdes et dynamiques. Réviser avec FSRS et quatre évaluations après révélation. Entraîner progressivement les trois éléments dans les deux sens. Introduire les cartes inverses quand elles deviennent utiles et réinitialiser seulement l’élément modifié et ses directions.
+Une association complète est disponible immédiatement et devient rencontrée à sa première réponse enregistrée. L’accueil ouvre une session en une pression. Les réglages permettent de choisir la durée cible, les exercices, l’ordre, le périmètre et une introduction facultativement limitée par session adaptative. Une séance ciblée ouvre les associations demandées. L’objectif de temps et les échéances ne forcent pas l’arrêt.
 
-Proposer cinq minutes modifiables, avec révisions prioritaires et 0 à 10 associations nouvelles selon le temps, les dues, les résultats et les préférences. Enregistrer chaque réponse immédiatement. Autoriser la sortie sans rattrapage imposé. Après une pause, réduire les nouveautés puis reprendre graduellement.
+Le rappel présente une question, révèle la correction à la demande puis enregistre une des quatre évaluations FSRS. Les six rappels élémentaires et les deux directions de la scène PAO sont proposés par défaut. La reconnaissance et les suites longues sont facultatives. Une erreur peut être retravaillée pendant la même session, après d’autres questions si le périmètre le permet.
 
-## S’entraîner et mesurer
+## Mesurer
 
-Pour six chiffres, former trois paires. La première choisit la personne, la deuxième l’action et la troisième l’objet. Pour les suites, commencer par des multiples de six. Utiliser les associations suffisamment connues dans les combinaisons. Prévoir rappel direct et inverse, rappel chronométré, reconnaissance, encodage, décodage et restitution de suites. Mesurer séparément la précision et la vitesse.
+Créée signifie que trois éléments sont renseignés. En apprentissage signifie que l’association a été travaillée et doit encore être consolidée. Pour chaque élément, la mémorisation exige deux rappels directs planifiés et réussis, à au moins 20 h d’intervalle. Deux rappels Bien ou Facile sous le seuil de rapidité indiquent une automatisation. Chaque élément doit aussi avoir été utilisé dans une combinaison réussie pour l’état opérationnel.
 
-Distinguer association créée, mémorisée, automatisée et opérationnelle en combinaison. Définir des seuils explicites et ajustables après usage. Afficher les comptes d’états, taux de réussite, temps, difficultés, évolution et records. Comparer les résultats dans des conditions similaires. Éviter les pénalités d’inactivité et les récompenses artificielles.
+La collection affiche les trois états par numéro et leurs prochaines échéances. Le bilan décrit les résultats, la durée, la série maximale et les temps de rappel par exercice.

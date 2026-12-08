@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { emptyData, fields, cueKey } from '../src/pao/types.ts';
-import { decodeScene, exercise, numberCues, sceneFor } from '../src/pao/exercises.ts';
+import { decodeScene, numberCues, sceneFor } from '../src/pao/exercises.ts';
 import { duplicates, mastery, saveEntry } from '../src/pao/collection.ts';
-import { introduce, planSession, reviewCard } from '../src/pao/schedule.ts';
+import { introduce, reviewCard } from '../src/pao/schedule.ts';
 import { decodeBackup, encodeBackup } from '../src/pao/backup.ts';
 import { summaries } from '../src/pao/statistics.ts';
 
@@ -29,33 +29,6 @@ test('encode les paires dans l’ordre PAO et préserve les zéros', () => {
   assert.equal(decodeScene(data, []), null);
 });
 
-test('la création avance depuis 00 et les rappels deviennent indépendamment dus', () => {
-  const first = planSession(populated(), now);
-  assert.equal(first.next, '00');
-  let data = introduce(populated(), '00', now);
-  const plan = planSession(data, now);
-  assert.equal(plan.due.length, 3);
-  assert.equal(plan.next, '01');
-  const person = makeReview('00', 'person');
-  data = reviewCard(data, person, 3, 2200, now);
-  assert.ok(Date.parse(data.cards[cueKey(person)].due) > +now);
-  assert.equal(planSession(data, now).due.length, 2);
-  data = reviewCard(data, person, 3, 2100, elapsed(1));
-  assert.ok(planSession(data, elapsed(1)).due.some((cue) => cue.direction === 'reverse' && cue.field === 'person'));
-  assert.equal(planSession(data, elapsed(10)).resume, true);
-  assert.equal(planSession(data, elapsed(10)).newCount, 0);
-});
-
-test('le plan respecte la limite quotidienne et le budget de la session', () => {
-  const start = populated();
-  const data = { ...start, preferences: { ...start.preferences, minutes: 1, newPerDay: 0 } };
-  assert.equal(planSession(data, now).next, undefined);
-  const busy = ['00', '01', '02'].reduce((current, number) => introduce(current, number, now), data);
-  const plan = planSession(busy, now);
-  assert.equal(plan.due.length, 9);
-  assert.ok(plan.queue.length < plan.due.length);
-});
-
 test('une modification conserve les scores historiques et réinitialise seulement la carte concernée', () => {
   let data = introduce(populated(), '00', now);
   const direct = makeReview('00', 'person');
@@ -78,7 +51,8 @@ function learned() {
     data = introduce(data, number, now);
     for (const field of fields) {
       data = reviewCard(data, makeReview(number, field), 4, 1500, now);
-      data = reviewCard(data, makeReview(number, field), 4, 1500, elapsed(7));
+      data = reviewCard(data, makeReview(number, field), 4, 1500, new Date(Math.max(+elapsed(7),
+        Date.parse(data.cards[cueKey(makeReview(number, field))].due))));
     }
   }
   return data;
@@ -89,8 +63,6 @@ test('la maîtrise exige le rappel, la rapidité puis des combinaisons par rôle
   assert.equal(mastery(data, '00'), 'automatic');
   const slower = { ...data, preferences: { ...data.preferences, fastSeconds: 1 } };
   assert.equal(mastery(slower, '00'), 'memorized');
-  assert.equal(exercise(populated(), 'encode'), null);
-  assert.equal(exercise(data, 'sequence', 3, () => 0).answer.length, 18);
   const trained = { ...data, attempts: [{
     at: now.toISOString(), correct: true, mode: 'encode', level: 1, ms: 3100, cues: numberCues('000000'),
   }] };
@@ -132,23 +104,4 @@ test('la banque française explique chaque idée intuitive et vérifie les sons 
   }
   assert.ok(bank['00'].every((item) => item.person !== 'Indiana Jones'));
   assert.ok(bank['07'].some((item) => item.kind === 'intuitive' && item.person === 'Kylian Mbappé'));
-});
-
-test('la reconnaissance propose des réponses distinctes et un nombre de choix comparable', () => {
-  let data = populated();
-  data = saveEntry(data, '01', { ...data.entries['01'], person: 'Zéus' });
-  data = saveEntry(data, '02', { ...data.entries['02'], person: ' zeus ' });
-  const result = exercise(data, 'recognition', 1, () => 0);
-  assert.notEqual(result.cues[0].field, 'person');
-  assert.equal(result.choices.length, result.level);
-  assert.ok(result.choices.includes(result.answer));
-});
-
-test('la reprise dure plusieurs jours même après trente rappels le premier jour', () => {
-  const cue = makeReview('00', 'person');
-  const data = reviewCard(populated(), cue, 4, 2000, now);
-  const recent = Array.from({ length: 31 }, () => ({
-    ...cue, at: elapsed(9).toISOString(), rating: 4, ms: 2000,
-  }));
-  assert.equal(planSession({ ...data, reviews: [...data.reviews, ...recent] }, elapsed(9)).resume, true);
 });

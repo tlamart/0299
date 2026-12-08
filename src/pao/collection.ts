@@ -34,20 +34,35 @@ export function saveEntry(data: PaoData, number: string, stated: Association): P
   };
 }
 
-export type Mastery = 'empty' | 'created' | 'memorized' | 'automatic' | 'operational';
+export type Mastery = 'empty' | 'created' | 'learning' | 'memorized' | 'automatic' | 'operational';
 export const masteryLabels: Record<Mastery, string> = {
-  empty: 'À compléter', created: 'Créée', memorized: 'Mémorisée',
+  empty: 'À compléter', created: 'Créée', learning: 'En apprentissage', memorized: 'Mémorisée',
   automatic: 'Automatisée', operational: 'Opérationnelle',
 };
+export const masteryMarks: Record<Mastery, string> = {
+  empty: '–', created: '○', learning: '◔', memorized: '●', automatic: '✓', operational: '★',
+};
+
+export function fieldMastery(data: PaoData, number: string, field: Field): Mastery {
+  if (!complete(data.entries[number])) return 'empty';
+  const recent = data.reviews.filter((r) =>
+    !r.obsolete && !r.practice && r.number === number && r.field === field && r.direction === 'forward');
+  const current = recent.at(-1);
+  if (!current) return 'created';
+  const previous = recent.findLast((review) => Date.parse(current.at) - Date.parse(review.at) >= 20 * 3_600_000);
+  if (!previous || current.rating < 2 || previous.rating < 2) return 'learning';
+  if ([current, previous].some((review) => review.rating < 3 || review.ms > data.preferences.fastSeconds * 1000)) return 'memorized';
+  const applied = data.attempts.some((attempt) => attempt.correct && ['encode', 'decode', 'sequence'].includes(attempt.mode) &&
+    attempt.cues.some((cue) => cue.number === number && cue.field === field));
+  return applied ? 'operational' : 'automatic';
+}
 
 export function mastery(data: PaoData, number: string): Mastery {
   if (!complete(data.entries[number])) return 'empty';
-  const recent = fields.map((field) => data.reviews.filter((r) =>
-    !r.obsolete && r.number === number && r.field === field && r.direction === 'forward').slice(-2));
-  if (!recent.every((reviews) => reviews.length === 2 && reviews.every((review) => review.rating >= 3))) return 'created';
-  if (!recent.every((reviews) => reviews.every((review) => review.ms <= data.preferences.fastSeconds * 1000))) return 'memorized';
-  const applied = fields.every((field) => data.attempts.some((attempt) =>
-    attempt.correct && (attempt.mode === 'encode' || attempt.mode === 'decode' || attempt.mode === 'sequence') &&
-    attempt.cues.some((cue) => cue.number === number && cue.field === field)));
-  return applied ? 'operational' : 'automatic';
+  const states = fields.map((field) => fieldMastery(data, number, field));
+  if (states.includes('created')) return states.every((state) => state === 'created') &&
+    !data.reviews.some((review) => review.number === number && !review.obsolete) &&
+    !data.attempts.some((attempt) => attempt.cues.some((cue) => cue.number === number)) ? 'created' : 'learning';
+  return states.includes('learning') ? 'learning' : states.includes('memorized') ? 'memorized'
+    : states.includes('automatic') ? 'automatic' : 'operational';
 }

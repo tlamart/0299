@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import Constants from 'expo-constants';
 import * as DocumentPicker from 'expo-document-picker';
 import { Directory, File, Paths } from 'expo-file-system';
@@ -12,9 +13,7 @@ import { backupLimit, decodeBackup, encodeBackup, preferenceRanges } from '../pa
 import { availableCategory, categories } from '../pao/suggestions';
 import { complete, type Preferences } from '../pao/types';
 
-const settings: Record<keyof typeof preferenceRanges, string> = {
-  minutes: 'Durée de session en minutes',
-  newPerDay: 'Nouvelles associations par jour',
+const settings: Record<Exclude<keyof typeof preferenceRanges, 'minutes' | 'newPerDay'>, string> = {
   fastSeconds: 'Seuil de rapidité en secondes',
   pauseDays: 'Jours sans révision avant le mode reprise',
   dailyGoal: 'Objectif de rappels par jour · 0 pour désactiver',
@@ -133,7 +132,8 @@ export default function Settings() {
   }
 
   return <Screen>
-    <Copy kind="hero">À ton rythme</Copy>
+    <Button label="Paramètres d’entraînement" onPress={() => router.push('/reglages-entrainement')} />
+    <Button label="Comprendre le PAO" variant="secondary" onPress={() => router.push('/introduction')} />
     {Object.entries(settings).map(([key, label]) => {
       const [min, max] = preferenceRanges[key as keyof typeof settings];
       return <View key={key} style={{ gap: 5 }}>
@@ -167,7 +167,7 @@ export default function Settings() {
     {!!message && <Copy kind="muted">{message}</Copy>}
     <Rule />
     <Copy kind="heading">Vérification de mise à jour</Copy>
-    <Copy>PAO {Constants.expoConfig?.version} · Valeur locale {counter}</Copy>
+    <Copy>Z99 {Constants.expoConfig?.version} · Valeur locale {counter}</Copy>
     <Button label="Augmenter la valeur" variant="secondary" onPress={() => {
       db.runSync('UPDATE installation_check SET value = value + 1 WHERE id = 1');
       setCounter(readCounter());

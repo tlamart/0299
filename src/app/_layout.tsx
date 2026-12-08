@@ -4,38 +4,36 @@ import { StatusBar } from 'expo-status-bar';
 import { useColorScheme } from 'react-native';
 
 import { migrate } from '../db/migrations';
-import { PaoProvider } from '../db/pao';
+import { PaoProvider, usePao } from '../db/pao';
+
+import { darkPalette, lightPalette } from '../components/theme';
 
 export default function Layout() {
-  const dark = useColorScheme() === 'dark';
-  const base = dark ? DarkTheme : DefaultTheme;
-  const colors = {
-    ...base.colors,
-    background: dark ? '#151c19' : '#f2f4e9',
-    card: dark ? '#151c19' : '#f2f4e9',
-    text: dark ? '#f0f3e7' : '#19261e',
-    primary: dark ? '#c1eaa6' : '#365c30',
-    border: dark ? '#536258' : '#bdc9b9',
-  };
+  return <SQLiteProvider databaseName="pao.db" onInit={async (database) => migrate(database)}>
+    <PaoProvider><Navigation /></PaoProvider>
+  </SQLiteProvider>;
+}
 
-  return (
-    <ThemeProvider value={{ ...base, colors }}>
-      <SQLiteProvider databaseName="pao.db" onInit={async (database) => migrate(database)}>
-        <PaoProvider>
-          <StatusBar style={dark ? 'light' : 'dark'} />
-          <Stack screenOptions={{ headerShadowVisible: false }}>
-            <Stack.Screen name="index" options={{ title: 'PAO' }} />
-            <Stack.Screen name="collection" options={{ title: 'Collection' }} />
-            <Stack.Screen name="association/[number]" options={{ title: 'Association' }} />
-            <Stack.Screen name="apprendre" options={{ title: 'Session du jour' }} />
-            <Stack.Screen name="exercices" options={{ title: 'Entraînement' }} />
-            <Stack.Screen name="entrainement" options={{ title: 'Exercice' }} />
-            <Stack.Screen name="progression" options={{ title: 'Progression' }} />
-            <Stack.Screen name="introduction" options={{ title: 'Comprendre le PAO' }} />
-            <Stack.Screen name="parametres" options={{ title: 'Paramètres' }} />
-          </Stack>
-        </PaoProvider>
-      </SQLiteProvider>
-    </ThemeProvider>
-  );
+function Navigation() {
+  const { data } = usePao();
+  const system = useColorScheme();
+  const theme = data.preferences.training?.theme ?? 'system';
+  const dark = theme === 'dark' || (theme === 'system' && system === 'dark');
+  const base = dark ? DarkTheme : DefaultTheme;
+  const palette = dark ? darkPalette : lightPalette;
+  const colors = { ...base.colors, ...palette, card: palette.background };
+  return <ThemeProvider value={{ ...base, colors }}>
+    <StatusBar style={dark ? 'light' : 'dark'} />
+    <Stack screenOptions={{ headerShadowVisible: false }}>
+      <Stack.Screen name="index" options={{ title: 'Z99' }} />
+      <Stack.Screen name="collection" options={{ title: 'Ma collection' }} />
+      <Stack.Screen name="fiche/[number]" options={{ title: 'Association' }} />
+      <Stack.Screen name="association/[number]" options={{ title: 'Modifier l’association' }} />
+      <Stack.Screen name="entrainement" options={{ title: 'Entraînement' }} />
+      <Stack.Screen name="reglages-entrainement" options={{ title: 'Paramètres d’entraînement' }} />
+      <Stack.Screen name="progression" options={{ title: 'Mes progrès' }} />
+      <Stack.Screen name="introduction" options={{ title: 'Comprendre le PAO' }} />
+      <Stack.Screen name="parametres" options={{ title: 'Paramètres' }} />
+    </Stack>
+  </ThemeProvider>;
 }

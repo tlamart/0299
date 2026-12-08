@@ -37,7 +37,11 @@ Dans **tlamart/0299 → Settings → Secrets and variables → Actions → New r
 
 Une fois le workflow présent sur la branche par défaut, ouvrir **Actions → APK Android signé → Run workflow**, sélectionner la branche à compiler, puis cliquer sur **Run workflow**. Le workflow exécute la vérification TypeScript et les tests avant d’assembler l’APK ARM64 (`arm64-v8a`). La signature est vérifiée avec le certificat épinglé dans `scripts/release-cert.sha256`. Une empreinte absente ou différente fait échouer l’exécution.
 
-Dans le résumé de l’exécution réussie, télécharger **Artifacts → pao-android-arm64** et extraire `pao-v<VERSION>.apk` et `pao-v<VERSION>.apk.sha256`. Depuis le dossier extrait, vérifier le téléchargement avec `sha256sum -c pao-v<VERSION>.apk.sha256` en remplaçant `<VERSION>` par la version de l’APK. Les fichiers sont disponibles uniquement comme artefacts de l’exécution. La publication dans GitHub Releases suit la procédure distincte ci-dessous.
+Dans le résumé de l’exécution réussie, télécharger **Artifacts → pao-android-arm64** et extraire `pao-v<VERSION>.apk` et `pao-v<VERSION>.apk.sha256`. Depuis le dossier extrait, vérifier le téléchargement avec `sha256sum -c pao-v<VERSION>.apk.sha256` en remplaçant `<VERSION>` par la version de l’APK. L’artefact reste disponible avec ou sans publication.
+
+Pour publier Z99, sélectionner **main** et cocher **Publier la version construite dans GitHub Releases**. Après le build et la vérification de signature, un job séparé vérifie de nouveau le SHA-256, crée une release avec les deux fichiers et la publie en ciblant le commit de l’exécution. Seul ce job reçoit la permission `contents: write` du jeton GitHub Actions. Un tag existant doit pointer sur le même commit. Une release existante est laissée intacte.
+
+Si la publication échoue après création du brouillon, vérifier le commit du tag et les deux fichiers, puis reprendre depuis **Releases → Edit**. Si GitHub refuse la permission d’écriture, télécharger l’artefact de l’exécution réussie et joindre ses deux fichiers à un brouillon créé manuellement avec le tag de ce même commit.
 
 ## GitHub et publication
 
@@ -57,7 +61,7 @@ Préparer les notes en français avec les nouveautés, les corrections et les li
 ## Vérifier la mise à jour depuis Android
 
 1. Depuis GitHub Releases, ouvrir la version signée puis télécharger son APK dans **Assets**. Ouvrir le fichier depuis le navigateur ou Fichiers et autoriser l’installation d’applications inconnues pour cette source si Android le demande.
-2. Ouvrir PAO en mode avion. Créer une association et l’exporter dans un dossier Android. Dans **Paramètres et sauvegardes**, augmenter le compteur de vérification et noter sa valeur.
+2. Ouvrir Z99 en mode avion. Créer une association et l’exporter dans un dossier Android. Dans **Paramètres et sauvegardes**, augmenter le compteur de vérification et noter sa valeur.
 3. Si 0.1.0 est déjà installé avec la clé dédiée, ouvrir l’APK 1.0.0 directement par-dessus. Sinon, utiliser la prochaine version signée avec la même clé. Pour préparer une mise à jour après 1.0.0, exécuter `node scripts/version.mjs 1.0.1` et suivre la procédure de publication. Cela augmente le versionCode et garde l’identifiant et le fichier SQLite.
 4. Après **Mettre à jour**, vérifier la version affichée, le compteur et les associations en mode avion. Tester l’ouverture des exercices, puis l’export et la restauration JSON. La restauration présente un aperçu, demande confirmation et crée une copie avant remplacement.
 

@@ -1,4 +1,14 @@
-# Suivi PAO
+# Suivi Z99
+
+## Z99 1.1.0
+
+- [x] Z99-01 à 04 · Entraînement unifié, nouveautés accessibles, FSRS et compatibilité du payload SQLite et des sauvegardes v1.
+- [x] Z99-05 à 07 · Réglages d’entraînement, thèmes, palette et nouvel accueil.
+- [x] Z99-08 à 12 · Retours animés et haptiques, grille et fiches, sessions ciblées, création en série et correction espacée.
+- [ ] Z99-13 · Annulation reportée. Prévoir une restauration atomique de l’événement et de l’état FSRS.
+- [x] Z99-14 et 15 · Bilan, maîtrise durable, nom et icônes Android.
+- [x] Z99-16 · Version 1.1.0 et option de publication du workflow ARM64 manuel.
+- [ ] Vérifier la release signée et l’installation par-dessus la version 1.0.0 sur téléphone. Contrôler associations, historique et compteur.
 
 | Lot | Version cible initiale | État |
 | --- | --- | --- |

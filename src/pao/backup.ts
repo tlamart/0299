@@ -1,3 +1,4 @@
+import { trainingOptions } from './training.ts';
 import { cueKey, defaultPreferences, fields, modes, ratings,
   type Cue, type PaoData, type Preferences } from './types.ts';
 
@@ -56,10 +57,13 @@ export function decodeBackup(source: string): { data: PaoData; installation: num
       !between(card.scheduled_days, 0, 365000) || !integer(card.learning_steps, 0, 100) ||
       !integer(card.reps, 0, 1000000) || !integer(card.lapses, 0, 1000000) || !integer(card.state, 0, 3))) return fail();
   if (data.reviews.some((review) => !isRecordCue(review) || (review.obsolete !== true && !activeCues.has(cueKey(review))) ||
+      (review.practice !== undefined && review.practice !== true) ||
       (review.obsolete !== undefined && review.obsolete !== true) ||
+      (review.responseId !== undefined && !text(review.responseId, 80)) ||
       !date(review.at) || !oneOf(ratings, review.rating) || !integer(review.ms, 0, 86400000))) return fail();
-  if (data.attempts.some((attempt) => !record(attempt) || !date(attempt.at) || !oneOf(modes, attempt.mode) ||
+  if (data.attempts.some((attempt) => !record(attempt) || (attempt.responseId !== undefined && !text(attempt.responseId, 80)) || !date(attempt.at) || !oneOf(modes, attempt.mode) ||
       !integer(attempt.level, 1, attempt.mode === 'recognition' ? 4 : 3) || typeof attempt.correct !== 'boolean' || !integer(attempt.ms, 0, 86400000) ||
+      (attempt.rating !== undefined && (!oneOf(ratings, attempt.rating) || attempt.correct !== (attempt.rating > 1))) ||
       !Array.isArray(attempt.cues) || attempt.cues.length > 9 ||
       attempt.cues.some((item) => !cue(item) || !activeCues.has(cueKey(item))))) return fail();
 
@@ -72,6 +76,7 @@ export function decodeBackup(source: string): { data: PaoData; installation: num
   });
   if (!text(data.preferences.category, 60)) return fail();
   preferences.category = data.preferences.category;
+  if (data.preferences.training !== undefined) preferences.training = trainingOptions(data.preferences.training);
 
   const verified = data as unknown as Omit<PaoData, 'preferences'> & { preferences: Preferences };
   return { installation: decoded.installation, data: {

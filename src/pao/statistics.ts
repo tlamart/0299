@@ -35,8 +35,8 @@ export function summaries(data: PaoData, now: Date) {
     lastDays: days.map((day) => {
       const reviews = direct.filter((review) => localDay(new Date(review.at)) === day);
       return { day, count: reviews.length,
-        accuracy: average(reviews.map((review) => Number(review.rating >= 3))),
-        ms: average(reviews.filter((review) => review.rating >= 3).map((review) => review.ms)) };
+        accuracy: average(reviews.map((review) => Number(review.rating >= 2))),
+        ms: average(reviews.filter((review) => review.rating >= 2).map((review) => review.ms)) };
     }),
     exercises: [...groups.values()].map((group) => {
       const correct = group.filter((item) => item.correct);

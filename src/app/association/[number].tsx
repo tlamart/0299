@@ -4,21 +4,20 @@ import { Alert, View } from 'react-native';
 import { Button, Chip, Copy, Input, Row, Rule, Screen } from '../../components/ui';
 import { usePao } from '../../db/pao';
 import { duplicates, mastery, masteryLabels, saveEntry } from '../../pao/collection';
-import { introduce } from '../../pao/schedule';
 import { availableCategory, categories, sounds, suggestions } from '../../pao/suggestions';
 import { complete, fields, labels, type Association } from '../../pao/types';
 
 const blank: Association = { person: '', action: '', object: '', note: '' };
 
 export default function AssociationRoute() {
-  const params = useLocalSearchParams<{ number: string; learn?: string }>();
+  const params = useLocalSearchParams<{ number: string }>();
   if (typeof params.number !== 'string' || !/^\d{2}$/.test(params.number)) {
     return <Screen><Copy>Ce nombre doit être compris entre 00 et 99.</Copy></Screen>;
   }
-  return <Editor key={params.number} number={params.number} learn={params.learn === '1'} />;
+  return <Editor key={params.number} number={params.number} />;
 }
 
-function Editor({ number, learn }: { number: string; learn: boolean }) {
+function Editor({ number }: { number: string }) {
   const { data, change } = usePao();
   const [entry, setEntry] = useState<Association>(() => data.entries[number] ?? blank);
   const [filter, setFilter] = useState(() => availableCategory(data.preferences.category));
@@ -26,14 +25,16 @@ function Editor({ number, learn }: { number: string; learn: boolean }) {
   const available = suggestions[number];
   const options = available.filter((item) => !filter || item.category === filter);
 
-  function save() {
+  function save(destination: 'collection' | 'next' | 'training') {
     try {
-      change((current) => {
-        const next = saveEntry(current, number, entry);
-        return learn ? introduce(next, number, new Date()) : next;
-      });
-      if (router.canGoBack()) router.back();
-      else router.replace('/collection');
+      change((current) => saveEntry(current, number, entry));
+      if (destination === 'next' && number !== '99') {
+        router.replace({ pathname: '/association/[number]', params: { number: String(Number(number) + 1).padStart(2, '0') } });
+      } else if (destination === 'training') {
+        router.replace({ pathname: '/entrainement', params: { target: number } });
+      } else {
+        router.dismissTo('/collection');
+      }
     } catch { Alert.alert('Enregistrement impossible', 'Réessaie en gardant cet écran ouvert.'); }
   }
 
@@ -50,8 +51,9 @@ function Editor({ number, learn }: { number: string; learn: boolean }) {
     })}
     <Input label="Note personnelle (facultative)" multiline value={entry.note} maxLength={1000}
       onChangeText={(note) => setEntry({ ...entry, note })} />
-    <Button label={learn ? 'Enregistrer et apprendre' : 'Enregistrer'} onPress={save}
-      disabled={learn && !complete(entry)} />
+    <Button label="Enregistrer et revenir à la collection" onPress={() => save('collection')} />
+    {number !== '99' && <Button label="Enregistrer et créer la suivante" variant="secondary" onPress={() => save('next')} />}
+    <Button label="Enregistrer et s’entraîner" variant="secondary" disabled={!complete(entry)} onPress={() => save('training')} />
     <Rule />
     <Copy kind="heading">Trouver une idée</Copy>
     <Copy>Un proche, un personnage familier ou un métier peut servir de point de départ. Imagine un geste concret et un objet facile à voir.</Copy>

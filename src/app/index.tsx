@@ -1,43 +1,31 @@
 import { router } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
-import { Button, Copy, Notice, Progress, Rule, Screen, usePalette } from '../components/ui';
+import { Text } from 'react-native';
+import { Button, Copy, Notice, Progress, Row, Screen, usePalette } from '../components/ui';
 import { usePao } from '../db/pao';
-import { complete } from '../pao/types';
-import { planSession } from '../pao/schedule';
-
-const destinations = [
-  ['/collection', 'Collection', 'Créer et modifier mes associations'],
-  ['/exercices', 'Entraînement', 'Entraîner le rappel ou composer des scènes'],
-  ['/progression', 'Progression', 'Voir la maîtrise et les résultats'],
-  ['/introduction', 'Comprendre le PAO', 'Essayer un exemple en six chiffres'],
-  ['/parametres', 'Paramètres et sauvegardes', 'Adapter les sessions et protéger mes données'],
-] as const;
+import { summaries } from '../pao/statistics';
 
 export default function Home() {
   const { data } = usePao();
-  const colors = usePalette();
-  const count = Object.values(data.entries).filter(complete).length;
-  const plan = planSession(data, new Date());
+  const palette = usePalette();
+  const { created, memorized } = summaries(data, new Date());
   return <Screen>
-    <Copy kind="hero">Mon système PAO</Copy>
-    <Copy>Aujourd’hui, quelques minutes pour associer les nombres à des scènes faciles à retrouver.</Copy>
-    <Copy kind="heading">{count} sur 100 associations créées</Copy>
-    <Progress value={count} total={100} label="Associations créées" />
+    <Row style={{ justifyContent: 'space-between' }}>
+      <Copy kind="hero" style={{ fontStyle: 'italic', fontSize: 44, lineHeight: 55 }}>
+        Z<Text style={{ color: palette.primary }}>99</Text>
+      </Copy>
+      <Button label="Paramètres" variant="secondary" onPress={() => router.push('/parametres')} />
+    </Row>
+    <Copy>Entraîne ta mémoire.</Copy>
     <Notice>
-      <Copy kind="heading">Session du jour</Copy>
-      <Copy>{data.preferences.minutes} min · {plan.due.length} rappels disponibles</Copy>
-      {plan.resume && <Copy kind="muted">Reprise en douceur. Quelques rappels suffisent.</Copy>}
-      <Button label="Ouvrir ma session" onPress={() => router.push('/apprendre')} />
+      <Row style={{ justifyContent: 'space-between' }}><Copy kind="heading">Mon système PAO</Copy><Copy>{created} / 100</Copy></Row>
+      <Progress value={created} total={100} label="Associations créées" />
+      <Copy kind="muted">{created} créées · {memorized} maîtrisées</Copy>
     </Notice>
-    {destinations.map(([href, title, detail]) => <View key={href}>
-      <Pressable accessibilityRole="link" onPress={() => router.push(href)} style={({ pressed }) => ({
-        flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 8,
-        opacity: pressed ? 0.65 : 1, gap: 12,
-      })}>
-        <View style={{ flex: 1 }}><Copy kind="heading">{title}</Copy><Copy kind="muted">{detail}</Copy></View>
-        <Text style={{ color: colors.primary, fontSize: 23 }}>›</Text>
-      </Pressable>
-      <Rule />
-    </View>)}
+    <Button label="S’entraîner" onPress={() => router.push('/entrainement')} />
+    <Row>
+      <Button label="Ma collection" variant="secondary" onPress={() => router.push('/collection')} />
+      <Button label="Mes progrès" variant="secondary" onPress={() => router.push('/progression')} />
+    </Row>
+    <Button label="Paramètres d’entraînement" variant="secondary" onPress={() => router.push('/reglages-entrainement')} />
   </Screen>;
 }

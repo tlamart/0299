@@ -1,13 +1,13 @@
 import { useTheme } from 'expo-router';
-import { type PropsWithChildren } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View,
+import { useEffect, useRef, type PropsWithChildren } from 'react';
+import { Animated, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
   type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from 'react-native';
 
+import { darkPalette, lightPalette, spacing } from './theme';
+
 export function usePalette() {
-  const { colors, dark } = useTheme();
-  return { ...colors, dark, muted: dark ? '#b7c8bd' : '#4e6055',
-    surface: dark ? '#202c25' : '#e5eee0', onPrimary: dark ? '#162216' : '#ffffff',
-    warning: dark ? '#ffd59f' : '#754310' };
+  const { dark } = useTheme();
+  return { ...(dark ? darkPalette : lightPalette), dark };
 }
 
 export function Screen({ children }: PropsWithChildren) {
@@ -65,12 +65,23 @@ export function Input({ label, ...props }: TextInputProps & { label: string }) {
   </View>;
 }
 
-export function Progress({ value, total, label }: { value: number; total: number; label: string }) {
+export function Progress({ value, total, label, animated = false }: {
+  value: number; total: number; label: string; animated?: boolean;
+}) {
   const colors = usePalette();
+  const fraction = Math.min(1, value / Math.max(1, total));
+  const progress = useRef(new Animated.Value(fraction)).current;
+  useEffect(() => {
+    if (!animated) { progress.setValue(fraction); return; }
+    const animation = Animated.timing(progress, { toValue: fraction, duration: 180, useNativeDriver: false });
+    animation.start();
+    return () => animation.stop();
+  }, [animated, fraction, progress]);
   return <View accessible accessibilityRole="progressbar" accessibilityLabel={label}
     accessibilityValue={{ min: 0, max: Math.max(total, 1), now: Math.min(value, Math.max(total, 1)) }}
     style={{ height: 8, backgroundColor: colors.surface, borderRadius: 8, overflow: 'hidden' }}>
-    <View style={{ width: `${Math.min(100, 100 * value / Math.max(1, total))}%`, height: '100%', backgroundColor: colors.primary }} />
+    <Animated.View style={{ width: animated ? progress.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] })
+      : `${fraction * 100}%`, height: '100%', backgroundColor: colors.primary }} />
   </View>;
 }
 
@@ -80,14 +91,14 @@ export function Notice({ children }: PropsWithChildren) {
 }
 
 const s = StyleSheet.create({
-  screen: { padding: 20, paddingTop: 16, paddingBottom: 52, gap: 16 },
+  screen: { padding: spacing.screen, paddingTop: spacing.normal, paddingBottom: 52, gap: spacing.normal },
   hero: { fontSize: 37, lineHeight: 42, fontWeight: '800', letterSpacing: -1.35 },
   heading: { fontSize: 22, lineHeight: 28, fontWeight: '700', letterSpacing: -0.3 },
   body: { fontSize: 16, lineHeight: 24 },
   muted: { fontSize: 14, lineHeight: 21 },
   warning: { fontSize: 14, lineHeight: 21 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' },
-  button: { minHeight: 48, borderRadius: 12, paddingVertical: 11, paddingHorizontal: 15, alignSelf: 'flex-start', justifyContent: 'center' },
+  button: { minHeight: 48, borderRadius: 12, paddingVertical: 11, paddingHorizontal: 15, justifyContent: 'center', alignItems: 'center' },
   chip: { paddingVertical: 9, paddingHorizontal: 12, minHeight: 44, justifyContent: 'center', borderRadius: 12, borderWidth: 1 },
   input: { borderWidth: 1, borderRadius: 12, padding: 12, fontSize: 16, minHeight: 48, textAlignVertical: 'top' },
 });

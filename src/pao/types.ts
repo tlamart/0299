@@ -1,3 +1,4 @@
+import type { TrainingOptions } from './training.ts';
 import type { Card } from 'ts-fsrs';
 
 export const fields = ['person', 'action', 'object'] as const;
@@ -12,8 +13,8 @@ export type Association = Record<Field, string> & { note: string; introduced?: s
 export type Direction = 'forward' | 'reverse';
 export type Cue = { number: string; field: Field; direction: Direction };
 export type ScheduledCard = Omit<Card, 'due' | 'last_review'> & { due: string; last_review?: string };
-export type Review = Cue & { at: string; rating: Rating; ms: number; obsolete?: true };
-export type Attempt = { at: string; mode: Mode; level: number; correct: boolean; ms: number; cues: Cue[] };
+export type Review = Cue & { at: string; rating: Rating; ms: number; obsolete?: true; practice?: true; responseId?: string };
+export type Attempt = { at: string; mode: Mode; level: number; correct: boolean; rating?: Rating; responseId?: string; ms: number; cues: Cue[] };
 export const cueKey = ({ number, field, direction }: Cue) => `${number}:${field}:${direction}`;
 
 export type Preferences = {
@@ -24,6 +25,7 @@ export type Preferences = {
   dailyGoal: number;
   weeklyGoal: number;
   category: string;
+  training?: TrainingOptions;
 };
 export const defaultPreferences: Preferences = {
   minutes: 5, newPerDay: 3, fastSeconds: 4, pauseDays: 7,

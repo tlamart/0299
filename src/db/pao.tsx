@@ -1,5 +1,6 @@
 import { useSQLiteContext } from 'expo-sqlite';
 import { createContext, useContext, useState, type PropsWithChildren } from 'react';
+import { upgradeData } from '../pao/training';
 import { type PaoData } from '../pao/types';
 
 type PaoStore = {
@@ -15,7 +16,7 @@ export function PaoProvider({ children }: PropsWithChildren) {
   const read = () => {
     const row = db.getFirstSync<{ payload: string }>('SELECT payload FROM pao_state WHERE id = 1');
     if (!row) throw new Error('Données PAO introuvables.');
-    return JSON.parse(row.payload) as PaoData;
+    return upgradeData(JSON.parse(row.payload) as PaoData);
   };
   const [data, setData] = useState(read);
   const write = (modify: (current: PaoData) => PaoData, installation?: number) => {
