@@ -1,23 +1,38 @@
 import { router, useIsFocused, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Alert, Animated, View } from 'react-native';
+import { AccessibilityInfo, Alert, Animated, View, useWindowDimensions } from 'react-native';
 import { AndroidHaptics, performAndroidHapticsAsync } from 'expo-haptics';
-import { Button, Copy, Notice, Progress, Row, Screen, usePalette } from '../components/ui';
+import { Button, Copy, Disclosure, EmptyState, Glyph, IconButton, ListItem, Notice, Progress, Row, Screen, StatTile, type Tone } from '../components/ui';
+import { Activity, ArrowRight, Check, Eye, EyeOff, Flag, Hash, Info, Layers, LayoutGrid, Play, Plus, RotateCcw,
+  SlidersHorizontal, Target, Timer, Trophy, Zap, fieldIcons } from '../components/icons';
+import { numeral } from '../components/theme';
 import { usePao } from '../db/pao';
-import { encountered, feedbackEnabled, nextQuestion, questionLabel, recordAnswer, trainingOptions, type Answer, type Question, type Target } from '../pao/training';
+import { encountered, feedbackEnabled, nextQuestion, questionLabel, recordAnswer, trainingOptions, type Answer, type Question, type Target as TrainingTarget } from '../pao/training';
 import { mastery } from '../pao/collection';
 import { cueKey, ratings, type PaoData, type Rating } from '../pao/types';
 
-const grades = ['À revoir', 'Difficile', 'Bien', 'Facile'];
+const grades = {
+  1: { label: 'À revoir', icon: RotateCcw, tone: 'error' },
+  2: { label: 'Difficile', icon: Activity, tone: 'warning' },
+  3: { label: 'Bien', icon: Check, tone: 'success' },
+  4: { label: 'Facile', icon: Zap, tone: 'primary' },
+} as const;
+const exerciseHelp = {
+  encode: 'Prends la personne de la première paire, l’action de la deuxième et l’objet de la troisième.',
+  decode: 'Retrouve les deux chiffres de chaque élément dans l’ordre personne, action, objet.',
+  sequence: 'Mémorise la suite par groupes de six, puis masque-la avant de la restituer mentalement.',
+  recognition: 'Choisis l’élément PAO qui correspond au nombre.',
+};
+
 const time = (ms: number) => `${(ms / 1000).toFixed(1).replace('.', ',')} s`;
 
 export default function Training() {
   const { target: raw } = useLocalSearchParams<{ target?: string }>();
-  const target: Target | undefined = raw === 'difficult' || raw === 'unmastered' ? raw : raw?.split(',').filter((n) => /^\d{2}$/.test(n));
+  const target: TrainingTarget | undefined = raw === 'difficult' || raw === 'unmastered' ? raw : raw?.split(',').filter((n) => /^\d{2}$/.test(n));
   const { data, change } = usePao();
   const options = trainingOptions(data.preferences.training);
   const focused = useIsFocused();
-  const colors = usePalette();
+  const { fontScale } = useWindowDimensions();
   const [sessionId] = useState(() => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`);
   const [history, setHistory] = useState<Answer[]>([]);
   const [skip, setSkip] = useState(false);
@@ -149,63 +164,122 @@ export default function Training() {
       const total = totals.get(group) ?? { ms: 0, count: 0 };
       totals.set(group, { ms: total.ms + answer.ms, count: total.count + 1 });
     }
-    return <Screen>
+    const worked = new Set(history.flatMap((answer) => answer.question.cues.map((cue) => cue.number))).size;
+    const fresh = new Set(history.flatMap((answer) => answer.newNumbers)).size;
+    const duration = elapsed >= 60_000
+      ? `${Math.floor(elapsed / 60_000)} min ${Math.floor(elapsed / 1000) % 60} s`
+      : `${Math.floor(elapsed / 1000)} s`;
+    return <Screen footer={<>
+      <Button label="Continuer" icon={Play} onPress={() => { setExtended(true); setSummary(false); if (locked.current) advance(); }} />
+      <Button label="Terminer" icon={Flag} variant="plain" onPress={() => router.dismissTo('/')} />
+    </>}>
       <Copy kind="hero">{reached ? 'Objectif atteint' : 'Bilan de session'}</Copy>
-      <Animated.View style={{ opacity: fade }}><Notice><Copy kind="heading">{history.length} questions · {history.length ? Math.round(success * 100 / history.length) : 0} % réussies</Copy>
-        <Copy>{success} réussies, dont {hard} difficiles · {history.length - success} à revoir</Copy>
-        <Copy>Durée active · {Math.floor(elapsed / 60_000)} min {Math.floor(elapsed / 1000) % 60} s</Copy>
-        <Copy>{new Set(history.flatMap((answer) => answer.newNumbers)).size} nouvelles · {new Set(history.flatMap((answer) =>
-          answer.question.cues.map((cue) => cue.number))).size} travaillées</Copy>
-        <Copy>Série maximale · {best}</Copy>
-        {history.some((answer) => answer.record) && <Copy>Record personnel de vitesse battu</Copy>}
-      </Notice></Animated.View>
-      {[...totals].map(([label, total]) => <Copy key={label} kind="muted">{label} · {time(total.ms / total.count)}</Copy>)}
-      <Button label="Continuer" onPress={() => { setExtended(true); setSummary(false); if (locked.current) advance(); }} />
-      <Button label="Fermer la session" variant="secondary" onPress={() => router.dismissTo('/')} />
+      <Animated.View style={{ opacity: fade }}>
+        <Notice style={{ gap: 16 }}>
+          <Row>
+            <StatTile label="Questions" value={history.length} icon={Hash} />
+            <StatTile label="Réussite" value={history.length ? `${Math.round(success * 100 / history.length)} %` : '—'} icon={Check} tone="success" />
+          </Row>
+          <Row>
+            <StatTile label="Durée active" value={duration} icon={Timer} tone="number" />
+            <StatTile label="Série maximale" value={best} icon={Zap} tone="action" />
+          </Row>
+          <Row>
+            <StatTile label="Nouvelles" value={fresh} icon={Plus} tone="primary" />
+            <StatTile label="Travaillées" value={worked} icon={LayoutGrid} tone="object" />
+          </Row>
+        </Notice>
+        {history.some((answer) => answer.record) && <ListItem title="Record personnel battu" icon={Trophy} tone="action" />}
+      </Animated.View>
+      {history.length > 0 && <Disclosure title="Détail des réponses" icon={Activity}>
+        <Copy kind="muted">{success} réussies, dont {hard} difficiles · {history.length - success} à revoir</Copy>
+        {[...totals].map(([label, total]) => <ListItem key={label} title={label} icon={Timer} value={time(total.ms / total.count)} />)}
+      </Disclosure>}
     </Screen>;
   }
 
-  return <Screen>
-    <Row style={{ justifyContent: 'space-between' }}>
-      <Copy kind="muted">{history.length} réponses · {objective === 0 ? 'Sans limite' : `${Math.floor(elapsed / 60_000)} / ${options.duration} min`}</Copy>
-      <Button label="Réglages" variant="secondary" disabled={feedback !== undefined} onPress={() => router.push('/reglages-entrainement')} />
+  const field = question?.cues[0].field;
+  const gradeStyle = feedback === undefined ? undefined : grades[feedback];
+  const feedbackTone: Tone = feedback !== undefined && feedback >= 3 ? 'success' : gradeStyle?.tone ?? 'muted';
+  const compact = fontScale < 1.4;
+  const reviewControls = question && !question.choices && (revealed !== undefined || feedback !== undefined);
+  const footer = !question ? undefined : <>
+    {reviewControls ? <View style={{ gap: 8 }}>
+      {([[1, 2], [3, 4]] as const).map((pair) => <Row key={pair[0]} style={{
+        flexWrap: 'nowrap', alignItems: 'stretch', flexDirection: compact ? 'row' : 'column',
+      }}>
+        {pair.map((rating) => <Button key={rating} label={grades[rating].label} icon={grades[rating].icon}
+          variant="secondary" tone={grades[rating].tone} disabled={feedback !== undefined}
+          style={compact ? { flex: 1, minWidth: 0 } : undefined} onPress={() => grade(rating, question)} />)}
+      </Row>)}
+    </View> : feedback === undefined && !question.choices && (question.mode === 'sequence' && !skip
+      ? <Button label="Masquer et restituer" icon={EyeOff} onPress={() => { started.current = Date.now(); setSkip(true); }} />
+      : <Button label="Révéler" icon={Eye} onPress={reveal} />)}
+    {feedback === 1
+      ? <Button label="Continuer" icon={ArrowRight} onPress={() => { if (reached) setSummary(true); else advance(); }} />
+      : <Button label="Bilan" icon={Flag} variant="plain" disabled={feedback !== undefined}
+        onPress={() => setSummary(true)} />}
+  </>;
+
+  return <Screen footer={fontScale < 1.7 ? footer : undefined}>
+    <Row style={{ justifyContent: 'space-between', flexWrap: 'nowrap' }}>
+      <Row style={{ flex: 1 }}>
+        <Glyph icon={Timer} size={18} />
+        <Copy kind="muted">{objective === 0 ? 'Sans limite' : `${Math.floor(elapsed / 60_000)} / ${options.duration} min`}</Copy>
+        <Copy kind="muted">· {history.length} réponses</Copy>
+      </Row>
+      <IconButton icon={SlidersHorizontal} label="Réglages d’entraînement" disabled={feedback !== undefined}
+        onPress={() => router.push('/reglages-entrainement')} />
     </Row>
     {objective > 0 && <Progress value={elapsed} total={objective} label="Objectif de durée" animated={effects.motion} />}
     {history.length === 0 && options.order === 'adaptive' && data.reviews.length > 0 &&
       Date.now() - Date.parse(data.reviews.at(-1)!.at) >= data.preferences.pauseDays * 86_400_000 &&
-      <Copy kind="muted">Reprise en douceur · les rappels dus sont favorisés.</Copy>}
-    {question ? <>
+      <ListItem title="Reprise en douceur" icon={Timer} />}
+    {question && field ? <>
+      <Row style={{ justifyContent: 'space-between', flexWrap: 'nowrap' }}>
+        <Row style={{ flex: 1 }}>
+          <Glyph icon={question.mode === 'inverse' ? fieldIcons[field] : ['decode', 'sequence'].includes(question.mode) ? Layers : Hash}
+            tone={question.mode === 'inverse' ? field : 'number'} />
+          <Glyph icon={ArrowRight} size={16} />
+          <Glyph icon={question.mode === 'inverse' || question.mode === 'decode' ? Hash
+            : question.mode === 'encode' || question.mode === 'sequence' ? Layers : fieldIcons[field]}
+            tone={question.mode === 'direct' || question.mode === 'recognition' ? field : 'number'} />
+          <Copy kind="muted" style={{ flexShrink: 1 }}>{questionLabel(question)}</Copy>
+        </Row>
+        {question.mode in exerciseHelp && <IconButton icon={Info} label="Aide pour cet exercice"
+          onPress={() => Alert.alert(questionLabel(question), exerciseHelp[question.mode as keyof typeof exerciseHelp])} />}
+      </Row>
       <Animated.View style={{ opacity: fade, transform: [{ translateX: position }, { scale }] }}>
-        <Notice>
-          <Copy kind="muted">{questionLabel(question)}</Copy>
+        <Notice style={{ paddingVertical: 24 }}>
           <Copy kind="hero" style={/^\d{2}$/.test(question.prompt) ? {
-            fontSize: 88, lineHeight: 103, fontVariant: ['tabular-nums'], textAlign: 'center', fontStyle: 'italic',
-          } : undefined}>{question.mode === 'sequence' && skip ? 'Restitue la suite' : question.prompt}</Copy>
-          {feedback !== undefined && <Copy kind="heading" style={{
-            color: feedback === 1 ? colors.error : feedback === 2 ? colors.warning : colors.success,
-          }}>{feedback === 1 ? '↺ À revoir' : feedback === 2 ? '≈ Difficile' : '✓ Bien joué'}</Copy>}
-          {highlight !== '' && <Copy kind="muted">{highlight}</Copy>}
-          {feedback !== undefined && feedback > 2 && effects.motion &&
-            <Copy style={{ color: colors.success, textAlign: 'center' }}>◆  ·  ◆</Copy>}
-          {(revealed !== undefined || feedback !== undefined) && <Copy kind="heading">{question.answer}</Copy>}
+            ...numeral, fontSize: fontScale > 1.4 ? 56 : 76, lineHeight: fontScale > 1.4 ? 66 : 91,
+            textAlign: 'center', fontStyle: 'italic',
+          } : { textAlign: 'center', fontSize: 28, lineHeight: 36 }}>
+            {question.mode === 'sequence' && skip ? 'Restitue la suite' : question.prompt}
+          </Copy>
+          {(revealed !== undefined || feedback !== undefined) && <View style={{ gap: 6 }}>
+            <View accessibilityLiveRegion="polite"><Row style={{ justifyContent: 'center' }}>
+              {gradeStyle && <Glyph icon={feedback !== undefined && feedback >= 3 ? Check : gradeStyle.icon} tone={feedbackTone} />}
+              <Copy kind="muted" tone={feedbackTone}>{gradeStyle?.label ?? 'Réponse'}</Copy>
+            </Row></View>
+            <Copy kind="heading" tone={feedback === undefined ? undefined : feedbackTone} style={{ textAlign: 'center' }}>{question.answer}</Copy>
+          </View>}
+          {highlight !== '' && <Row style={{ justifyContent: 'center' }}>
+            <Glyph icon={highlight === 'Record personnel' ? Trophy : Target} size={16} tone="primary" />
+            <Copy kind="muted">{highlight}</Copy>
+          </Row>}
         </Notice>
       </Animated.View>
-      {feedback === 1 ? <Button label="Continuer" onPress={() => { if (reached) setSummary(true); else advance(); }} />
-        : feedback !== undefined ? null
-        : question.choices ? question.choices.map((choice) =>
-          <Button key={choice} label={choice} variant="secondary" onPress={() => grade(choice === question.answer ? 3 : 1, question)} />)
-        : revealed !== undefined ? <>
-          <Copy kind="muted">Temps de rappel · {time(revealed)}</Copy>
-          <Row>{ratings.map((rating) => <Button key={rating} label={grades[rating - 1]}
-            variant={rating === 3 ? 'primary' : 'secondary'} onPress={() => grade(rating, question)} />)}</Row>
-        </> : question.mode === 'sequence' && !skip ? <Button label="Masquer et restituer" onPress={() => { started.current = Date.now(); setSkip(true); }} />
-        : <Button label="Révéler la réponse" onPress={reveal} />}
+      {revealed !== undefined && feedback === undefined && <Row><Glyph icon={Timer} size={16} />
+        <Copy kind="muted">{time(revealed)}</Copy></Row>}
+      {feedback === undefined && question.choices?.map((choice) =>
+        <Button key={choice} label={choice} variant="secondary" onPress={() => grade(choice === question.answer ? 3 : 1, question)} />)}
     </> : <>
-      <Copy>Aucune question disponible avec ce périmètre et ces exercices.</Copy>
-      <Button label="Ma collection" onPress={() => router.push('/collection')} />
+      <EmptyState icon={LayoutGrid} title="Aucune question disponible" detail="Vérifie le périmètre et les exercices actifs." />
+      <Button label="Ma collection" icon={LayoutGrid} onPress={() => router.push('/collection')} />
+      <Button label="Bilan" icon={Flag} variant="plain" onPress={() => setSummary(true)} />
     </>}
-    {reached && <Copy kind="muted">Objectif atteint. Tu peux continuer.</Copy>}
-    <View><Button label="Voir le bilan" variant="secondary" disabled={feedback !== undefined && feedback > 1}
-      onPress={() => setSummary(true)} /></View>
+    {reached && <ListItem title="Objectif atteint" icon={Target} />}
+    {fontScale >= 1.7 && footer}
   </Screen>;
 }

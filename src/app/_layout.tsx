@@ -24,14 +24,12 @@ function Navigation() {
   const colors = { ...base.colors, ...palette, card: palette.background };
   return <ThemeProvider value={{ ...base, colors }}>
     <StatusBar style={dark ? 'light' : 'dark'} />
-    <Stack screenOptions={{ headerShadowVisible: false }}>
-      <Stack.Screen name="index" options={{ title: 'Z99' }} />
-      <Stack.Screen name="collection" options={{ title: 'Ma collection' }} />
+    <Stack screenOptions={{ headerShadowVisible: false, headerBackButtonDisplayMode: 'minimal' }}>
+      <Stack.Screen name="(principal)" options={{ headerShown: false }} />
       <Stack.Screen name="fiche/[number]" options={{ title: 'Association' }} />
       <Stack.Screen name="association/[number]" options={{ title: 'Modifier l’association' }} />
       <Stack.Screen name="entrainement" options={{ title: 'Entraînement' }} />
-      <Stack.Screen name="reglages-entrainement" options={{ title: 'Paramètres d’entraînement' }} />
-      <Stack.Screen name="progression" options={{ title: 'Mes progrès' }} />
+      <Stack.Screen name="reglages-entrainement" options={{ title: 'Réglages d’entraînement' }} />
       <Stack.Screen name="introduction" options={{ title: 'Comprendre le PAO' }} />
       <Stack.Screen name="parametres" options={{ title: 'Paramètres' }} />
     </Stack>

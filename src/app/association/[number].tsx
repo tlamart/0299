@@ -1,9 +1,10 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Alert, View } from 'react-native';
-import { Button, Chip, Copy, Input, Row, Rule, Screen } from '../../components/ui';
+import { Hash, ListFilter, Play, Plus, Save, Sparkles, fieldIcons } from '../../components/icons';
+import { Button, Chip, Copy, Disclosure, EmptyState, Input, ListItem, Notice, Row, Screen } from '../../components/ui';
 import { usePao } from '../../db/pao';
-import { duplicates, mastery, masteryLabels, saveEntry } from '../../pao/collection';
+import { duplicates, saveEntry } from '../../pao/collection';
 import { availableCategory, categories, sounds, suggestions } from '../../pao/suggestions';
 import { complete, fields, labels, type Association } from '../../pao/types';
 
@@ -12,7 +13,7 @@ const blank: Association = { person: '', action: '', object: '', note: '' };
 export default function AssociationRoute() {
   const params = useLocalSearchParams<{ number: string }>();
   if (typeof params.number !== 'string' || !/^\d{2}$/.test(params.number)) {
-    return <Screen><Copy>Ce nombre doit être compris entre 00 et 99.</Copy></Screen>;
+    return <Screen><EmptyState icon={Hash} title="Nombre invalide" /></Screen>;
   }
   return <Editor key={params.number} number={params.number} />;
 }
@@ -39,42 +40,40 @@ function Editor({ number }: { number: string }) {
   }
 
   return <Screen>
-    <Copy kind="hero">{number} · {masteryLabels[mastery(data, number)]}</Copy>
-    <Copy kind="muted">Sons possibles · {sounds[Number(number[0])]} puis {sounds[Number(number[1])]}.</Copy>
+    <Copy kind="hero">{number}</Copy>
     {fields.map((field) => {
       const collisions = duplicates(data, number, entry, field);
       return <View key={field} style={{ gap: 5 }}>
-        <Input label={labels[field]} value={entry[field]} maxLength={120}
+        <Input label={labels[field]} icon={fieldIcons[field]} tone={field} value={entry[field]} maxLength={120}
           onChangeText={(value) => setEntry({ ...entry, [field]: value })} />
         {collisions.length > 0 && <Copy kind="warning">Déjà utilisé pour {collisions.join(', ')}.</Copy>}
       </View>;
     })}
-    <Input label="Note personnelle (facultative)" multiline value={entry.note} maxLength={1000}
-      onChangeText={(note) => setEntry({ ...entry, note })} />
-    <Button label="Enregistrer et revenir à la collection" onPress={() => save('collection')} />
-    {number !== '99' && <Button label="Enregistrer et créer la suivante" variant="secondary" onPress={() => save('next')} />}
-    <Button label="Enregistrer et s’entraîner" variant="secondary" disabled={!complete(entry)} onPress={() => save('training')} />
-    <Rule />
-    <Copy kind="heading">Trouver une idée</Copy>
-    <Copy>Un proche, un personnage familier ou un métier peut servir de point de départ. Imagine un geste concret et un objet facile à voir.</Copy>
-    {available.length > 0 && <Button variant="secondary" label={filter || 'Filtrer par univers'}
-      onPress={() => setShowFilters(!showFilters)} />}
-    {showFilters && <Row>
-      <Chip title="Tous" active={!filter} onPress={() => setFilter('')} />
-      {categories.map((category) => <Chip key={category} title={category} active={filter === category}
-        onPress={() => setFilter(category)} />)}
-    </Row>}
-    {available.length === 0 && <Copy kind="muted">Aucune suggestion pour {number}. Tu peux saisir ta propre idée.</Copy>}
-    {available.length > 0 && options.length === 0 &&
-      <Copy kind="muted">Aucune suggestion dans cet univers pour {number}. Affiche tous les univers ou saisis ta propre idée.</Copy>}
-    {options.map((option) => <View key={option.person} style={{ gap: 6 }}>
-      <Copy kind="muted">{option.category} · {option.kind === 'major' ? `Système majeur ${option.pronunciation}` : 'Idée intuitive'}</Copy>
-      <Copy kind="heading">{option.person}</Copy>
-      {option.kind === 'intuitive' && <Copy kind="muted">{option.explanation}</Copy>}
-      <Copy>{option.action} {option.object}</Copy>
-      <Row>{fields.map((field) => <Chip key={field} title={`Choisir · ${labels[field]}`}
-        active={entry[field] === option[field]} onPress={() => setEntry({ ...entry, [field]: option[field] })} />)}</Row>
-      <Rule />
-    </View>)}
+    <Disclosure title="Notes" value={entry.note ? 'Ajoutées' : 'Facultatives'}>
+      <Input label="Notes personnelles" multiline value={entry.note} maxLength={1000}
+        onChangeText={(note) => setEntry({ ...entry, note })} />
+    </Disclosure>
+    <Disclosure title="Suggestions" icon={Sparkles} value={String(options.length)}>
+      <Copy kind="muted">Sons · {sounds[Number(number[0])]} puis {sounds[Number(number[1])]}</Copy>
+      {available.length > 0 && <ListItem icon={ListFilter} title="Univers" value={filter || 'Tous'}
+        expanded={showFilters} onPress={() => setShowFilters(!showFilters)} />}
+      {showFilters && <Row>
+        <Chip title="Tous" active={!filter} onPress={() => setFilter('')} />
+        {categories.map((category) => <Chip key={category} title={category} active={filter === category}
+          onPress={() => setFilter(category)} />)}
+      </Row>}
+      {options.length === 0 && <Copy kind="muted">{available.length ? 'Aucune suggestion dans cet univers.' : 'Aucune suggestion.'}</Copy>}
+      {options.map((option) => <Notice key={option.person}>
+        <Copy kind="muted">{option.category}</Copy>
+        <Copy kind="heading">{option.person}</Copy>
+        <Copy>{option.action} {option.object}</Copy>
+        <Copy kind="muted">{option.kind === 'intuitive' ? option.explanation : `Système majeur · ${option.pronunciation}`}</Copy>
+        <Row>{fields.map((field) => <Chip key={field} title={labels[field]} icon={fieldIcons[field]} tone={field}
+          active={entry[field] === option[field]} onPress={() => setEntry({ ...entry, [field]: option[field] })} />)}</Row>
+      </Notice>)}
+    </Disclosure>
+    <Button label="Enregistrer" icon={Save} onPress={() => save('collection')} />
+    {number !== '99' && <Button label="Enregistrer et continuer" icon={Plus} variant="secondary" onPress={() => save('next')} />}
+    <Button label="Enregistrer et s’entraîner" icon={Play} variant="plain" disabled={!complete(entry)} onPress={() => save('training')} />
   </Screen>;
 }

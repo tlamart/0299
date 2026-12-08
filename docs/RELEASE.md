@@ -1,5 +1,7 @@
 # Distribution Android
 
+Seul le propriétaire du dépôt lance ou relance les jobs de signature et de publication, y compris via GitHub Actions, la CLI ou les scripts locaux. Les assistants peuvent préparer et vérifier les changements et transmettre au propriétaire les étapes de lancement.
+
 ## Préparer une machine Cloud
 
 Ouvrir **Paramètres → Codex Cloud → Environnements** pour créer ou sélectionner une configuration qui inclut `tlamart/0299`, puis vérifier la branche et le remote de la copie de travail. Une nouvelle tâche peut recevoir une machine neuve. Exécuter `bash scripts/setup-codex.sh` depuis la racine du dépôt. Le script réutilise le JDK 17, le SDK et les dépendances npm déjà présents. Si l’installateur Android ouvre une invite de licence, l’accepter dans le terminal de préparation après lecture. Il installe les composants manquants et le Wrapper Gradle 9.4.1 se résout au premier build. Les prérequis système sont Linux x86_64, Node 24, npm, Git, curl, Python 3, flock, unzip et tar. GitHub CLI sert à publier.
@@ -39,7 +41,7 @@ Une fois le workflow présent sur la branche par défaut, ouvrir **Actions → A
 
 Dans le résumé de l’exécution réussie, télécharger **Artifacts → pao-android-arm64** et extraire `pao-v<VERSION>.apk` et `pao-v<VERSION>.apk.sha256`. Depuis le dossier extrait, vérifier le téléchargement avec `sha256sum -c pao-v<VERSION>.apk.sha256` en remplaçant `<VERSION>` par la version de l’APK. L’artefact reste disponible avec ou sans publication.
 
-Pour publier Z99, sélectionner **main** et cocher **Publier la version construite dans GitHub Releases**. Après le build et la vérification de signature, un job séparé vérifie de nouveau le SHA-256, crée une release avec les deux fichiers et la publie en ciblant le commit de l’exécution. Seul ce job reçoit la permission `contents: write` du jeton GitHub Actions. Un tag existant doit pointer sur le même commit. Une release existante est laissée intacte.
+Pour publier Z99, le propriétaire sélectionne **main**, coche **Publier la version construite dans GitHub Releases** et clique sur **Run workflow**. Après le build et la vérification de signature, un job séparé vérifie de nouveau le SHA-256, crée une release avec les deux fichiers et la publie en ciblant le commit de l’exécution. Seul ce job reçoit la permission `contents: write` du jeton GitHub Actions. Un tag existant doit pointer sur le même commit. Une release existante est laissée intacte.
 
 Si la publication échoue après création du brouillon, vérifier le commit du tag et les deux fichiers, puis reprendre depuis **Releases → Edit**. Si GitHub refuse la permission d’écriture, télécharger l’artefact de l’exécution réussie et joindre ses deux fichiers à un brouillon créé manuellement avec le tag de ce même commit.
 

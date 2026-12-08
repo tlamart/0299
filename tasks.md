@@ -1,5 +1,13 @@
 # Suivi Z99
 
+## Z99 1.2.0
+
+- [x] Navigation à trois onglets, accueil sans double titre, Lucide, accents PAO et composants accessibles.
+- [x] Écran de rappel, évaluations stables, bilan graphique et réglages par sélecteur.
+- [x] Progression sur sept jours, collection et fiches visuelles, édition et paramètres synthétiques.
+- [x] Vérifier les 14 tests, TypeScript, Expo Prebuild, le bundle Android, les contrastes et les parcours sur aperçu web de taille mobile.
+- [ ] Valider v1.2.0 sur téléphone et lancer la signature et la publication depuis GitHub Actions (propriétaire).
+
 ## Z99 1.1.0
 
 - [x] Z99-01 à 04 · Entraînement unifié, nouveautés accessibles, FSRS et compatibilité du payload SQLite et des sauvegardes v1.

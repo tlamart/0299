@@ -7,6 +7,6 @@ PAO est un outil personnel Android, intégralement hors ligne. Privilégier des 
 - Garder les migrations additives et transactionnelles. Toute migration destructive exige l’autorisation explicite de l’utilisateur.
 - Exécuter `npm run typecheck` et les tests ciblés. Gradle exécute Android Lint pendant l’assemblage release. Ajouter des tests aux règles pédagogiques, aux sauvegardes et aux migrations importantes.
 - Générer Android via Expo Prebuild. Placer les changements durables dans la configuration Expo ou les scripts du projet.
-- Utiliser des commits simples sur la branche principale. Compiler et publier uniquement à la demande, sans CI/CD, GitHub Actions ni service distant de compilation.
+- Utiliser des commits simples sur la branche principale. Le propriétaire du dépôt est seul habilité à lancer ou relancer une signature d’APK ou une publication, depuis GitHub Actions ou via les scripts locaux. Les assistants peuvent préparer et vérifier les changements. Conserver le déclenchement manuel du workflow Android.
 - Ne pas committer d’APK, de clé ni de secret. Garder l’identifiant Android, la base SQLite et le certificat de distribution stables.
 - Continuer les lots de développement pendant que le test physique est différé. Distinguer les vérifications locales de la validation sur téléphone.

@@ -7,17 +7,20 @@ import * as Sharing from 'expo-sharing';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useRef, useState } from 'react';
 import { Alert, View } from 'react-native';
-import { Button, Chip, Copy, Input, Row, Rule, Screen } from '../components/ui';
+import { Activity, BookOpen, Download, Info, Palette, Plus, Save, Share2, SlidersHorizontal, Upload } from '../components/icons';
+import { Button, Chip, Copy, Disclosure, Input, ListItem, Notice, Row, Rule, Screen, SectionHeader } from '../components/ui';
+import { InterfacePreferences } from '../components/training-preferences';
+import { trainingOptions } from '../pao/training';
 import { usePao } from '../db/pao';
 import { backupLimit, decodeBackup, encodeBackup, preferenceRanges } from '../pao/backup';
 import { availableCategory, categories } from '../pao/suggestions';
 import { complete, type Preferences } from '../pao/types';
 
 const settings: Record<Exclude<keyof typeof preferenceRanges, 'minutes' | 'newPerDay'>, string> = {
-  fastSeconds: 'Seuil de rapidité en secondes',
-  pauseDays: 'Jours sans révision avant le mode reprise',
-  dailyGoal: 'Objectif de rappels par jour · 0 pour désactiver',
-  weeklyGoal: 'Objectif de rappels par semaine · 0 pour désactiver',
+  fastSeconds: 'Seuil de rapidité (s)',
+  pauseDays: 'Reprise après (jours)',
+  dailyGoal: 'Objectif quotidien',
+  weeklyGoal: 'Objectif hebdomadaire',
 };
 
 const backupName = (prefix: string) => `pao-${prefix}-${new Date().toISOString().replace(/[:.]/g, '-')}.json`;
@@ -39,10 +42,10 @@ export default function Settings() {
 
   function saveSettings() {
     const next: Preferences = { ...data.preferences, category };
-    for (const [key, [min, max]] of Object.entries(preferenceRanges)) {
-      const field = key as keyof typeof settings;
-      const value = Number(draft[key]);
-      if (!draft[key]?.trim() || !Number.isInteger(value) || value < min || value > max) {
+    for (const field of Object.keys(settings) as (keyof typeof settings)[]) {
+      const [min, max] = preferenceRanges[field];
+      const value = Number(draft[field]);
+      if (!draft[field]?.trim() || !Number.isInteger(value) || value < min || value > max) {
         setMessage(`${settings[field]} : saisis un entier entre ${min} et ${max}.`);
         return;
       }
@@ -63,7 +66,7 @@ export default function Settings() {
   }
 
   function shareFile(file: File) {
-    return Sharing.shareAsync(file.uri, { mimeType: 'application/json', dialogTitle: 'Partager la sauvegarde PAO' });
+    return Sharing.shareAsync(file.uri, { mimeType: 'application/json', dialogTitle: 'Partager la sauvegarde Z99' });
   }
 
   function shareCurrent() {
@@ -132,45 +135,59 @@ export default function Settings() {
   }
 
   return <Screen>
-    <Button label="Paramètres d’entraînement" onPress={() => router.push('/reglages-entrainement')} />
-    <Button label="Comprendre le PAO" variant="secondary" onPress={() => router.push('/introduction')} />
-    {Object.entries(settings).map(([key, label]) => {
-      const [min, max] = preferenceRanges[key as keyof typeof settings];
-      return <View key={key} style={{ gap: 5 }}>
-        <Input label={label} value={draft[key]} keyboardType="number-pad" maxLength={3}
-          onChangeText={(text) => setDraft({ ...draft, [key]: text.replace(/\D/g, '') })} />
-        <Copy kind="muted">{min} à {max}</Copy>
-      </View>;
-    })}
-    <Copy kind="heading">Univers de suggestions préféré</Copy>
-    <Row>
-      <Chip title="Tous" active={!category} onPress={() => setCategory('')} />
-      {categories.map((item) => <Chip key={item} title={item} active={category === item}
-        onPress={() => setCategory(item)} />)}
-    </Row>
-    <Button label="Enregistrer les préférences" onPress={saveSettings} />
-    <Rule />
-    <Copy kind="heading">Sauvegarde JSON</Copy>
-    <Copy>Enregistre un fichier hors de l’application pour conserver tes associations, révisions et préférences.</Copy>
-    <Button label="Enregistrer dans un dossier Android" onPress={writeExternal} disabled={busy} />
-    <Button label="Partager la sauvegarde" variant="secondary" onPress={shareCurrent} disabled={busy} />
-    <Button label="Choisir un fichier à restaurer" variant="secondary" onPress={pickBackup} disabled={busy} />
-    {incoming && <>
-      <Copy>Fichier validé · {Object.values(incoming.data.entries).filter(complete).length} associations créées et {incoming.data.reviews.length} rappels.</Copy>
-      <Row>
-        <Button label="Vérifier et restaurer" onPress={confirmRestore} disabled={busy} />
-        <Button label="Annuler" variant="secondary" onPress={() => setIncoming(undefined)} disabled={busy} />
-      </Row>
-    </>}
-    {recovery.exists && <Button label="Partager la dernière copie avant restauration"
-      variant="secondary" onPress={shareRecovery} disabled={busy} />}
-    {!!message && <Copy kind="muted">{message}</Copy>}
-    <Rule />
-    <Copy kind="heading">Vérification de mise à jour</Copy>
-    <Copy>Z99 {Constants.expoConfig?.version} · Valeur locale {counter}</Copy>
-    <Button label="Augmenter la valeur" variant="secondary" onPress={() => {
-      db.runSync('UPDATE installation_check SET value = value + 1 WHERE id = 1');
-      setCounter(readCounter());
-    }} />
+    <Notice style={{ gap: 0 }}>
+      <ListItem title="Entraînement" icon={SlidersHorizontal} onPress={() => router.push('/reglages-entrainement')} />
+      <Rule />
+      <Disclosure title="Interface" icon={Palette}>
+        <InterfacePreferences options={trainingOptions(data.preferences.training)} onChange={(patch) =>
+          change((current) => ({ ...current, preferences: {
+            ...current.preferences, training: { ...trainingOptions(current.preferences.training), ...patch },
+          } }))} />
+      </Disclosure>
+      <Rule />
+      <Disclosure title="Apprentissage avancé" icon={Activity}>
+        {Object.entries(settings).map(([key, label]) => {
+          const [min, max] = preferenceRanges[key as keyof typeof settings];
+          return <View key={key} style={{ gap: 4 }}>
+            <Input label={label} value={draft[key]} keyboardType="number-pad" maxLength={3}
+              onChangeText={(text) => setDraft({ ...draft, [key]: text.replace(/\D/g, '') })} />
+            <Copy kind="muted">{min} à {max}{min === 0 ? ' · 0 désactive l’objectif' : ''}</Copy>
+          </View>;
+        })}
+        <Copy kind="heading">Univers de suggestions</Copy>
+        <Row>
+          <Chip title="Tous" active={!category} onPress={() => setCategory('')} />
+          {categories.map((item) => <Chip key={item} title={item} active={category === item}
+            onPress={() => setCategory(item)} />)}
+        </Row>
+        <Button label="Enregistrer" icon={Save} onPress={saveSettings} />
+      </Disclosure>
+    </Notice>
+    <SectionHeader title="Sauvegardes" />
+    <Notice style={{ gap: 0 }}>
+      <ListItem title="Exporter une sauvegarde" icon={Download} onPress={writeExternal} disabled={busy} plain />
+      <Rule />
+      <ListItem title="Partager" icon={Share2} onPress={shareCurrent} disabled={busy} plain />
+      <Rule />
+      <ListItem title="Restaurer" icon={Upload} onPress={pickBackup} disabled={busy} />
+      {recovery.exists && <ListItem title="Partager la copie de secours" icon={Share2} onPress={shareRecovery} disabled={busy} plain />}
+    </Notice>
+    {incoming && <Notice>
+      <Copy>{Object.values(incoming.data.entries).filter(complete).length} associations · {incoming.data.reviews.length} rappels</Copy>
+      <Button label="Vérifier et restaurer" icon={Upload} onPress={confirmRestore} disabled={busy} />
+      <Button label="Annuler" variant="plain" onPress={() => setIncoming(undefined)} disabled={busy} />
+    </Notice>}
+    {!!message && <View accessibilityLiveRegion="polite"><Copy kind="muted">{message}</Copy></View>}
+    <SectionHeader title="Aide et à propos" />
+    <Notice style={{ gap: 0 }}>
+      <ListItem title="Comprendre le PAO" icon={BookOpen} onPress={() => router.push('/introduction')} />
+      <ListItem title="Z99" icon={Info} value={Constants.expoConfig?.version} />
+      <Disclosure title="Diagnostic de mise à jour" value={String(counter)}>
+        <Button label="Incrémenter le compteur" variant="secondary" icon={Plus} onPress={() => {
+          db.runSync('UPDATE installation_check SET value = value + 1 WHERE id = 1');
+          setCounter(readCounter());
+        }} />
+      </Disclosure>
+    </Notice>
   </Screen>;
 }
