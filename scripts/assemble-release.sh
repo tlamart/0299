@@ -31,7 +31,6 @@ if [[ -n "${PAO_BUILD_TMPDIR:-}" ]]; then
   trap cleanup_build EXIT
   # Expo expects generated inline modules under a path containing an android directory.
   mkdir "$temporary_build/android"
-  app_build_dir="$temporary_build/android/app"
   gradle_args+=(
     "-PpaoTemporaryBuildRoot=$temporary_build/android"
     '-Pkotlin.compiler.execution.strategy=in-process'
@@ -41,4 +40,5 @@ fi
 
 CI=1 ./node_modules/.bin/expo prebuild --platform android --no-install 9>&-
 (cd android && ./gradlew "${gradle_args[@]}" :app:assembleRelease) 9>&-
+# Follow the standard module path, which Gradle links to the temporary build when enabled.
 cp -- "$app_build_dir/outputs/apk/release/app-release-unsigned.apk" "$output"

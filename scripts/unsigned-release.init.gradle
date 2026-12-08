@@ -1,7 +1,7 @@
 // The release APK is signed separately with Android's apksigner.
 gradle.beforeProject { project ->
     def temporaryBuild = project.providers.gradleProperty('paoTemporaryBuildRoot')
-    if (temporaryBuild.isPresent() && project.rootProject.name == 'PAO' && project.path != ':') {
+    if (temporaryBuild.isPresent() && project.gradle.parent == null && project.path != ':') {
         def original = project.layout.buildDirectory.get().asFile.toPath()
         def relocated = project.file("${temporaryBuild.get()}${project.path.replace(':', '/')}").toPath()
         // React Native codegen also refers to the conventional android/build path.
