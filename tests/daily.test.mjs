@@ -115,7 +115,8 @@ test('une sauvegarde v2 conserve l’étape, les créations et le bilan, et vér
   const created = saveEntry(emptyData(), '07', sample, today);
   const data = advanceDaily(remember(created, '07', 'person', 'forward', today), 'review', day, today);
   const archive = encodeBackup(data, 7, today);
-  assert.equal(JSON.parse(archive).version, 2);
+  assert.equal(JSON.parse(archive).version, 3);
+  assert.deepEqual(decodeBackup(archive.replace('"version":3', '"version":2')).data, JSON.parse(JSON.stringify(data)));
   const restored = decodeBackup(archive);
   assert.deepEqual(restored, { data: JSON.parse(JSON.stringify(data)), installation: 7 });
   assert.deepEqual(summarizeDaily(restored.data, day), summarizeDaily(data, day));

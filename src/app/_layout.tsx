@@ -1,3 +1,4 @@
+import { ReminderLifecycle } from '../components/reminders';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { SQLiteProvider } from 'expo-sqlite';
 import { StatusBar } from 'expo-status-bar';
@@ -10,7 +11,7 @@ import { darkPalette, lightPalette } from '../components/theme';
 
 export default function Layout() {
   return <SQLiteProvider databaseName="pao.db" onInit={async (database) => migrate(database)}>
-    <PaoProvider><Navigation /></PaoProvider>
+    <PaoProvider><ReminderLifecycle /><Navigation /></PaoProvider>
   </SQLiteProvider>;
 }
 
@@ -28,6 +29,11 @@ function Navigation() {
       <Stack.Screen name="(principal)" options={{ headerShown: false }} />
       <Stack.Screen name="fiche/[number]" options={{ title: 'Association' }} />
       <Stack.Screen name="association/[number]" options={{ title: 'Modifier l’association' }} />
+      <Stack.Screen name="habitudes" options={{ title: 'Régularité' }} />
+      <Stack.Screen name="mes-scenes/[id]" options={{ title: 'Information personnelle' }} />
+      <Stack.Screen name="maitrise" options={{ title: 'Objectif 99' }} />
+      <Stack.Screen name="arcade" options={{ title: 'Arcade' }} />
+      <Stack.Screen name="epreuve" options={{ title: 'Épreuve' }} />
       <Stack.Screen name="quotidien" options={{ title: 'Parcours du jour' }} />
       <Stack.Screen name="entrainement" options={{ title: 'Entraînement' }} />
       <Stack.Screen name="reglages-entrainement" options={{ title: 'Réglages d’entraînement' }} />

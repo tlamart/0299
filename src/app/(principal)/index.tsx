@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { Text, View, useWindowDimensions } from 'react-native';
-import { CalendarClock, Check, LayoutGrid, Play, Settings, SlidersHorizontal, Zap } from '../../components/icons';
+import { Activity, CalendarClock, Check, LayoutGrid, Play, Settings, SlidersHorizontal, Zap } from '../../components/icons';
 import { Button, Copy, IconButton, ListItem, Notice, ProgressRing, Row, Screen, StatTile, usePalette } from '../../components/ui';
 import { durationLabel, orderLabels, scopeLabels } from '../../components/training-preferences';
 import { usePao } from '../../db/pao';
@@ -31,6 +31,10 @@ export default function Home() {
       <IconButton icon={Settings} label="Paramètres" onPress={() => router.push('/parametres')} />
     </Row>
     <Button label={dailyLabel} icon={CalendarClock} onPress={() => router.push('/quotidien')} />
+    <Row>
+      <Button label="5 rappels express" icon={Play} variant="secondary" onPress={() => router.push({ pathname: '/entrainement', params: { express: '1' } })} />
+      <Button label="Régularité" icon={Activity} variant="plain" onPress={() => router.push('/habitudes')} />
+    </Row>
     <Notice>
       <Row style={{ justifyContent: 'center', gap: 12 }}>
         <View style={{ flex: 1, minWidth: fontScale > 1.5 ? 146 : 110 }}>

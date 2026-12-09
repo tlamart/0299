@@ -38,3 +38,22 @@ Le rappel présente une question, révèle la correction à la demande puis enre
 Créée signifie que trois éléments sont renseignés. En apprentissage signifie que l’association a été travaillée et doit encore être consolidée. Pour chaque élément, la mémorisation exige deux rappels directs planifiés et réussis, à au moins 20 h d’intervalle. Deux rappels Bien ou Facile sous le seuil de rapidité indiquent une automatisation. Chaque élément doit aussi avoir été utilisé dans une combinaison réussie pour l’état opérationnel.
 
 La collection affiche les trois états par numéro et leurs prochaines échéances. Le bilan décrit les résultats, la durée, la série maximale et les temps de rappel par exercice.
+
+
+## Pratiquer régulièrement
+
+Cinq rappels express valident une journée dès la première réponse. Les objectifs de création et de durée restent facultatifs. Régularité indique les jours travaillés, ceux couverts par un joker et le record de série. Son bilan compare la précision et la vitesse sur les rappels planifiés de personne dans le sens nombre → personne. Une suggestion de rythme apparaît uniquement avec au moins douze rappels comparables et trois jours actifs. Les préférences restent sous le contrôle de l’utilisateur.
+
+## Mémoriser ses propres nombres
+
+L’onglet Scènes conserve localement les suites et la construction mentale. Les nouveaux indices nécessaires peuvent passer en tête de la création quotidienne, avec un accès à l’ordre numérique. Dès qu’une information est prête, on peut la restituer. Ses rappels à échéance apparaissent dans le parcours du jour. Une scène modifiée demande une confirmation avant de remplacer les indices déjà utilisés. Les exports incitent à protéger les informations privées.
+
+## Objectif 99
+
+Dix chapitres donnent accès aux états de maîtrise réels et aux défis de chaque dizaine. Le Bronze exige dix associations mémorisées et une preuve récente sur chacun des 30 rappels directs. L’Argent exige aussi les 30 rappels inverses et des réussites inverses sur deux jours distincts par indice. L’Or ajoute la maîtrise opérationnelle de la dizaine, des rappels rapides dans les deux sens et la couverture de l’encodage et du décodage. Pour chaque indice d’une épreuve, au moins 80 % des trois dernières observations disponibles doivent réussir. La preuve durable vient en plus de l’historique d’entraînement.
+
+Pour réussir l’examen final, chacune des 100 associations doit être opérationnelle et couverte dans les six rappels élémentaires, l’encodage, le décodage et une suite longue. Le seuil de vitesse reste celui de la collection. Les séances d’examen peuvent être reprises et montrent le caractère autoévalué des rappels. Le parcours du jour devient ensuite un point d’accès à l’entretien.
+
+## Arcade
+
+Speed Recall chronomètre 60 secondes. Perfect Run adapte les premiers rappels avant de mélanger les types dans une session mixte. Memory Rush masque une suite issue des associations complètes et vérifie sa restitution. Weak Spots propose un entraînement de consolidation à partir des erreurs, de la lenteur, des oublis FSRS, des ambiguïtés et de la maîtrise courante. Les records sont personnels et comparés selon leurs conditions. Les distinctions d’assiduité et les résultats des épreuves complètent la progression pédagogique.

@@ -1,3 +1,4 @@
+import { fillSceneDependencies } from './scenes.ts';
 import { complete, cueKey, fields, type Association, type Field, type PaoData } from './types.ts';
 
 export const normalizeCue = (text: string) => text.trim().normalize('NFD')
@@ -28,14 +29,14 @@ export function saveEntry(data: PaoData, number: string, stated: Association, no
     }
   }
   const affectsCue = (cue: { number: string; field: Field }) => cue.number === number && changed.includes(cue.field);
-  return {
+  return fillSceneDependencies({
     ...data, cards, entries: { ...data.entries, [number]: entry },
     reviews: data.reviews.map((review) => affectsCue(review) ? { ...review, obsolete: true } : review),
     // Preserve scores and dates, while invalidating evidence about the edited element.
     attempts: data.attempts.map((attempt) => ({
       ...attempt, cues: attempt.cues.filter((cue) => !affectsCue(cue)),
     })),
-  };
+  }, number);
 }
 
 export type Mastery = 'empty' | 'created' | 'learning' | 'memorized' | 'automatic' | 'operational';

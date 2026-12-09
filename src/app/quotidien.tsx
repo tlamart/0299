@@ -5,6 +5,7 @@ import { Activity, CalendarClock, Check, Flag, LayoutGrid, Play, Plus, Target, T
 import { Button, Chip, Copy, Disclosure, ListItem, Notice, Progress, Row, Screen, StatTile } from '../components/ui';
 import { usePao } from '../db/pao';
 import { advanceDaily, dailyPhase, dailyPhases, planDaily, summarizeDaily, type DailyTraining } from '../pao/daily';
+import { missingSceneNumbers, sceneState } from '../pao/scenes';
 import { localDay } from '../pao/types';
 
 const titles = { review: 'Réviser', create: 'Créer', learn: 'Apprendre', summary: 'Bilan du jour' };
@@ -30,8 +31,10 @@ export default function Daily() {
   const practice = (step: DailyTraining) => router.push({
     pathname: '/entrainement', params: { daily: step, day },
   });
-  const create = () => {
-    if (plan.missing) router.push({ pathname: '/association/[number]', params: { number: plan.missing, daily: 'create' } });
+  const priority = missingSceneNumbers(data)[0];
+  const dueScenes = (data.scenes ?? []).filter((scene) => scene.card && Date.parse(scene.card.due) <= +now && sceneState(data, scene).status !== 'construction');
+  const create = (number = priority?.[0] ?? plan.missing, prioritized = !!priority) => {
+    if (number) router.push({ pathname: '/association/[number]', params: { number, daily: 'create', priority: prioritized ? '1' : '0' } });
   };
   const goalReached = plan.goal > 0 && plan.created >= plan.goal;
   const shouldCreate = plan.goal > 0 && !goalReached && !!plan.missing;
@@ -53,6 +56,10 @@ export default function Daily() {
     <Copy kind="hero">{titles[phase]}</Copy>
     {phase === 'review' && <>
       <Notice><Row><StatTile icon={CalendarClock} label="Rappels dus" value={plan.dueCount} /></Row></Notice>
+      {dueScenes.length > 0 && <Disclosure title="Informations à réviser" value={String(dueScenes.length)}>
+        {dueScenes.map((scene) => <ListItem key={scene.id} icon={CalendarClock} title={scene.title}
+          onPress={() => router.push({ pathname: '/mes-scenes/[id]', params: { id: scene.id } })} />)}
+      </Disclosure>}
       {plan.dueCount > 0 && <Button label="Réviser" icon={Play} onPress={() => practice('review')} />}
       <Button label={plan.dueCount ? 'Passer à la création' : 'Continuer vers la création'}
         variant={plan.dueCount ? 'plain' : 'primary'} onPress={transition} />
@@ -64,10 +71,13 @@ export default function Daily() {
         {!plan.missing && <Copy kind="muted">La collection est complète.</Copy>}
         {goalReached && <ListItem title="Objectif atteint" icon={Check} />}
       </Notice>
-      {shouldCreate && <Button label={`Créer ${plan.missing}`} icon={Plus} onPress={create} />}
+      {shouldCreate && <Button label={'Créer ' + (priority?.[0] ?? plan.missing)} icon={Plus} onPress={() => create()} />}
       <Button label={shouldCreate ? 'Passer à l’apprentissage' : 'Continuer vers l’apprentissage'}
         variant={shouldCreate ? 'plain' : 'primary'} onPress={transition} />
-      {plan.missing && !shouldCreate && <Button label={`Créer ${plan.missing} quand même`} icon={Plus} variant="secondary" onPress={create} />}
+      {plan.missing && !shouldCreate && <Button label={`Créer ${plan.missing} quand même`} icon={Plus} variant="secondary" onPress={() => create()} />}
+      {priority && <ListItem title={priority[0] + ' requis dans ' + priority[1] + ' information(s)'} icon={Target} />}
+      {priority && plan.missing && priority[0] !== plan.missing && <Button label="Suivre l’ordre numérique" variant="plain"
+        onPress={() => create(plan.missing, false)} />}
       {goalChoices}
     </>}
     {phase === 'learn' && <>
@@ -81,7 +91,7 @@ export default function Daily() {
     </>}
     {phase !== 'review' && <Disclosure title="Reprendre une étape">
       {plan.dueCount > 0 && phase !== 'create' && <ListItem title="Réviser les rappels dus" icon={CalendarClock} onPress={() => practice('review')} />}
-      {plan.missing && phase !== 'create' && <ListItem title={`Créer ${plan.missing}`} icon={Plus} onPress={create} />}
+      {plan.missing && phase !== 'create' && <ListItem title={`Créer ${plan.missing}`} icon={Plus} onPress={() => create()} />}
       {plan.study.length > 0 && phase === 'summary' && <ListItem title="Apprendre les nouvelles" icon={Play} onPress={() => practice('learn')} />}
       <ListItem title="Entraînement libre" icon={Activity} onPress={() => router.push('/entrainement')} />
     </Disclosure>}

@@ -24,6 +24,11 @@ export default function Progression() {
   ] as const;
 
   return <Screen tab>
+    <Row>
+      <Chip title="Objectif 99" active={false} icon={Target} onPress={() => router.push('/maitrise')} />
+      <Chip title="Arcade" active={false} icon={Play} onPress={() => router.push('/arcade')} />
+      <Chip title="Régularité" active={false} icon={Activity} onPress={() => router.push('/habitudes')} />
+    </Row>
     <Notice>
       <SectionHeader title="Collection" />
       <Progress value={result.created} total={100} label="Associations créées sur 100" />

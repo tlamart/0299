@@ -1,3 +1,4 @@
+import { missingSceneNumbers } from './scenes.ts';
 import { mastery } from './collection.ts';
 import { defaults, nextQuestion, reverseIsUnambiguous, type Answer, type TrainingOptions } from './training.ts';
 import { complete, cueKey, fields, localDay, numbers, type PaoData } from './types.ts';
@@ -24,7 +25,9 @@ export function advanceDaily(data: PaoData, from: DailyPhase, day: string, now: 
 
 const occurredOn = (at: string | null | undefined, day: string) => !!at && localDay(new Date(at)) === day;
 
-export function nextDailyCreation(data: PaoData, after?: string) {
+export function nextDailyCreation(data: PaoData, after?: string, prioritizeScenes = false) {
+  const priority = prioritizeScenes ? missingSceneNumbers(data)[0]?.[0] : undefined;
+  if (priority && !complete(data.entries[priority])) return priority;
   const first = after === undefined ? 0 : (Number(after) + 1) % numbers.length;
   return [...numbers.slice(first), ...numbers.slice(0, first)].find((number) => !complete(data.entries[number]));
 }
@@ -82,9 +85,11 @@ export function nextDailyQuestion(data: PaoData, options: TrainingOptions, histo
 export function summarizeDaily(data: PaoData, day: string) {
   const reviews = data.reviews.filter((event) => occurredOn(event.at, day));
   const attempts = data.attempts.filter((event) => occurredOn(event.at, day));
+  const sceneReviews = (data.scenes ?? []).flatMap((scene) => scene.reviews).filter((event) => occurredOn(event.at, day));
   const worked = new Set([...reviews.map(({ number }) => number),
     ...attempts.flatMap(({ cues }) => cues.map(({ number }) => number))]).size;
-  const recallMs = [...reviews, ...attempts].reduce((sum, event) => sum + event.ms, 0);
+  const recallMs = [...reviews, ...attempts, ...sceneReviews].reduce((sum, event) => sum + event.ms, 0);
   const memorized = numbers.filter((number) => ['memorized', 'automatic', 'operational'].includes(mastery(data, number))).length;
-  return { recalls: reviews.length, success: reviews.filter(({ rating }) => rating > 1).length, worked, recallMs, memorized };
+  return { recalls: reviews.length + sceneReviews.length, worked, recallMs, memorized,
+    success: reviews.filter(({ rating }) => rating > 1).length + sceneReviews.filter(({ correct }) => correct).length };
 }

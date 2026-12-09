@@ -1,3 +1,6 @@
+import type { ChallengeResult } from './challenges.ts';
+import type { HabitOptions } from './habit.ts';
+import type { PersonalScene } from './scenes.ts';
 import type { DailyProgress } from './daily.ts';
 import type { TrainingOptions } from './training.ts';
 import type { Card } from 'ts-fsrs';
@@ -27,6 +30,7 @@ export type Preferences = {
   weeklyGoal: number;
   category: string;
   training?: TrainingOptions;
+  habit?: HabitOptions;
 };
 export const defaultPreferences: Preferences = {
   minutes: 5, newPerDay: 3, fastSeconds: 4, pauseDays: 7,
@@ -39,6 +43,8 @@ export type PaoData = {
   attempts: Attempt[];
   preferences: Preferences;
   daily?: DailyProgress;
+  scenes?: PersonalScene[];
+  challenges?: ChallengeResult[];
 };
 export function emptyData(): PaoData {
   return { entries: {}, cards: {}, reviews: [], attempts: [], preferences: { ...defaultPreferences } };

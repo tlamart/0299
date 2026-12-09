@@ -1,16 +1,24 @@
 # Suivi Z99
 
-## Roadmap · état de départ sur `c7dae6a`
+## Roadmap · Z99 1.4.0
 
 | Lot | Dépendances | Disponible et limites constatées | Critères d’acceptation |
 | --- | --- | --- | --- |
-| 1 · Daily | Collection, éditeur en série, rappels actifs et FSRS, SQLite et sauvegardes. | Implémenté en 1.3.0. Les sessions libres et ciblées restent disponibles. TypeScript, tests, sauvegardes et aperçu web vérifiés. APK signé et test Android physique à faire par le propriétaire. | DAILY-01 à 05 · quatre phases, révisions et création séparées, objectif de 0 à 10 par jour, apprentissage ciblé, bilan dérivé des événements et reprise sans doublon. Vérifier les jours sans échéance et les collections vide ou complète. |
-| 2 · Habit | Daily, événements de rappel datés et réglages par utilisateur. | À faire. Progrès sur sept jours, seuils et haptique présents. Les appels haptiques interceptent silencieusement les échecs. Série, joker, notifications, session express et sons absents. | HABIT-01 à 08 · série et historique fondés sur des rappels actifs, un joker hebdomadaire distinct, rappel Android facultatif, routine, cinq questions express, réglages et test sensoriel, bilan comparable et recommandation facultative. Valider permission, changement de fuseau et haptique sur appareil. |
-| 3 · Scene Builder | Daily pour la priorité et les retours d’édition, stockage versionné, accès aux éléments PAO. | À faire. L’entraînement sait encoder et décoder ses propres suites. Aucun espace ni information personnelle enregistrés. | SCENE-01 à 10 · conserver format et zéros, rendre le découpage réversible, reprendre les scènes incomplètes, ouvrir l’éditeur puis revenir, décrire les scènes, réviser avec un historique FSRS indépendant, détecter les modifications, prioriser les dépendances dans Daily, exporter et supprimer les données locales. |
-| 4 · Mastery | Historique espacé, rappels directs et inverses, combinaisons PAO et statistiques d’assiduité de Habit. | Partiel. Grille par dizaine, marqueurs par élément et états espacé, automatisé et opérationnel présents. Campagne, épreuves et distinctions absentes. | MASTERY-01 à 07 · dix chapitres libres, vue 00–99, paliers réels, Bronze/Argent/Or documentés, succès distincts de l’assiduité, examen couvrant 100 associations et mode entretien. Identifier l’autoévaluation et séparer l’épreuve de la preuve durable. |
-| 5 · Arcade | Moteur de rappel, génération de suites et historiques distincts. | Partiel. Les associations difficiles sont accessibles depuis Collection et Progrès. Filtre principalement fondé sur les évaluations, sans tous les signaux demandés. Suites autoévaluées et chronos présents, pas d’épreuves chronométrées ou de records comparés pour Arcade. | ARCADE-01 à 06 · Speed Recall 60 s, Perfect Run, Memory Rush avec correction objective, Weak Spots consolidé, records par conditions et règle FSRS explicite sans gonfler la maîtrise. |
+| 1 · Daily | Collection, éditeur en série, rappels actifs et FSRS, SQLite et sauvegardes. | Implémenté en 1.3.0. Les sessions libres et ciblées restent disponibles. TypeScript, tests, sauvegardes et aperçu web vérifiés. Test Android physique en attente. | DAILY-01 à 05 · quatre phases, révisions et création séparées, objectif de 0 à 10 par jour, apprentissage ciblé, bilan dérivé des événements et reprise sans doublon. Vérifier les jours sans échéance et les collections vide ou complète. |
+| 2 · Habit | Daily, événements de rappel datés et réglages par utilisateur. | Implémenté en 1.4.0. Calendrier, joker, rappel local facultatif, routine, express, sons et bilan. Permissions et retours sensoriels à vérifier sur téléphone. | HABIT-01 à 08 · série et historique fondés sur des rappels actifs, un joker hebdomadaire distinct, rappel Android facultatif, routine, cinq questions express, réglages et test sensoriel, bilan comparable et recommandation facultative. Valider permission, changement de fuseau et haptique sur appareil. |
+| 3 · Scene Builder | Daily pour la priorité et les retours d’édition, stockage versionné, accès aux éléments PAO. | Implémenté en 1.4.0. Onglet Scènes, format original et chiffres séparés, suivi des dépendances, instantanés, révisions et sauvegarde v3. Rappel inverse facultatif reporté. | SCENE-01 à 10 · conserver format et zéros, rendre le découpage réversible, reprendre les scènes incomplètes, ouvrir l’éditeur puis revenir, décrire les scènes, réviser avec un historique FSRS indépendant, détecter les modifications, prioriser les dépendances dans Daily, exporter et supprimer les données locales. |
+| 4 · Mastery | Historique espacé, rappels directs et inverses, combinaisons PAO et statistiques d’assiduité de Habit. | Implémenté en 1.4.0. Objectif 99, grille globale, défis, distinctions, examen en plusieurs séances, succès et accès au parcours d’entretien. | MASTERY-01 à 07 · dix chapitres libres, vue 00–99, paliers réels, Bronze/Argent/Or documentés, succès distincts de l’assiduité, examen couvrant 100 associations et mode entretien. Identifier l’autoévaluation et séparer l’épreuve de la preuve durable. |
+| 5 · Arcade | Moteur de rappel, génération de suites et historiques distincts. | Implémenté en 1.4.0. Speed Recall, Perfect Run, Memory Rush, Weak Spots et records par conditions. | ARCADE-01 à 06 · Speed Recall 60 s, Perfect Run, Memory Rush avec correction objective, Weak Spots consolidé, records par conditions et règle FSRS explicite sans gonfler la maîtrise. |
 
 Ordre de reprise · Daily, Habit, Scene Builder, Mastery, Arcade. À chaque lot, vérifier TypeScript, les tests ciblés, les migrations et la sauvegarde, puis l’appareil si disponible. Préparer une version Android croissante et laisser au propriétaire le lancement de la signature et de la publication.
+
+### Livraison 1.4.0
+
+- [x] HABIT-01 à 08 · Rappels actifs, joker, notification locale, routine, express, retours sensoriels, bilan et proposition de rythme.
+- [x] SCENE-01 à 10 · Informations numériques personnelles, scènes partielles, instantanés, FSRS indépendant, priorité Daily et sauvegarde v3.
+- [x] MASTERY-01 à 07 · Campagne libre, paliers, collection globale, défis, examen reprenable et entretien.
+- [x] ARCADE-01 à 06 · Épreuves, correction objective des suites, consolidation et records comparables.
+- [ ] Vérifier la mise à jour et les fonctions natives sur téléphone avec la [checklist 1.4.0](docs/RELEASE.md#checklist-z99-140).
 
 ### Livraison Daily 1.3.0
 
@@ -18,13 +26,13 @@ Ordre de reprise · Daily, Habit, Scene Builder, Mastery, Arcade. À chaque lot,
 - [x] DAILY-03 et 04 · Rappels dus, apprentissage ciblé, prolongation et bilan calculé sur les événements enregistrés.
 - [x] DAILY-05 · Tests sur vide, complet, objectif 0, échéances absentes et reprise. Import v1 et aller-retour v2 testés.
 - [x] Vérifier TypeScript, les 22 tests, les fuseaux Auckland et Los Angeles pour Daily, le bundle Android, Expo Prebuild et les parcours sur aperçu web de taille mobile.
-- [ ] Signer et publier 1.3.0 depuis GitHub Actions (propriétaire). Faire la checklist Android avant de considérer la mise à jour validée sur téléphone. Le Cloud refuse l’accès au dépôt de l’AAR React Native.
+- La version 1.4.0 reprend le parcours Daily. Le test de mise à jour sur téléphone reste ouvert.
 
 ### Audit et décisions
 
 - Le moteur distingue rappels individuels et exercices composés. FSRS ne replanifie qu’une première réponse ou une échéance arrivée. Les rappels rapprochés restent dans l’historique. Préserver ces règles, ainsi que l’entraînement libre et ciblé.
 - Daily orchestre l’éditeur et les sessions depuis sa propre route. L’objectif utilise la préférence existante `newPerDay`. Garder le jour du parcours et la première complétion dans le payload SQLite transactionnel. Le bilan lit les événements existants et les dates de création connues pour éviter un second compteur. Les créations antérieures à la version Daily n’ont pas de date déductible.
-- Risques à vérifier par lot · dates locales et fuseaux, événements répétés, écritures transactionnelles et lecture des anciennes sauvegardes. Pour Scene Builder, décider d’un format réversible et d’instantanés avant d’exposer les révisions personnelles. Pour Arcade, fixer les conditions de comparaison et l’effet FSRS avant de compter les records.
+- Risques à vérifier sur téléphone · permissions et horaire des rappels, vibration et volume de l’appareil, TalkBack et mise à jour par-dessus une installation existante. Les choix d’encodage, d’instantanés, de dates locales et d’isolation FSRS sont dans [l’architecture](docs/ARCHITECTURE.md).
 - Suivi différé · parcours thématiques et personnalisés, téléphones des proches, histoire, mathématiques et physique, culture générale, missions contextualisées et scénarisées, palais mentaux, imports Anki et CSV et widget Android.
 
 

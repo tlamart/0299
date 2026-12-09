@@ -2,7 +2,7 @@
   "expo": {
     "name": "Z99",
     "slug": "pao-0299",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -14,12 +14,24 @@
       },
       "predictiveBackGestureEnabled": true,
       "package": "com.tlamart.pao0299",
-      "versionCode": 1003000
+      "versionCode": 1004000,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "plugins": [
       "expo-router",
       "expo-sqlite",
-      "expo-sharing"
+      "expo-sharing",
+      "expo-notifications",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false
+        }
+      ]
     ],
     "platforms": [
       "android"

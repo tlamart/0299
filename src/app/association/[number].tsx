@@ -1,8 +1,11 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Alert, View } from 'react-native';
+import { Alert, Platform, ToastAndroid, View } from 'react-native';
 import { Hash, ListFilter, Play, Plus, Save, Sparkles, fieldIcons } from '../../components/icons';
 import { Button, Chip, Copy, Disclosure, EmptyState, Input, ListItem, Notice, Row, Screen } from '../../components/ui';
+import { playFeedback } from '../../components/sensory';
+import { habitOptions } from '../../pao/habit';
+import { chapterNumbers } from '../../pao/challenges';
 import { usePao } from '../../db/pao';
 import { nextDailyCreation } from '../../pao/daily';
 import { duplicates, saveEntry } from '../../pao/collection';
@@ -12,14 +15,14 @@ import { complete, fields, labels, type Association } from '../../pao/types';
 const blank: Association = { person: '', action: '', object: '', note: '' };
 
 export default function AssociationRoute() {
-  const params = useLocalSearchParams<{ number: string; daily?: string }>();
+  const params = useLocalSearchParams<{ number: string; daily?: string; scene?: string; priority?: string }>();
   if (typeof params.number !== 'string' || !/^\d{2}$/.test(params.number)) {
     return <Screen><EmptyState icon={Hash} title="Nombre invalide" /></Screen>;
   }
-  return <Editor key={params.number} number={params.number} daily={params.daily === 'create'} />;
+  return <Editor key={params.number} number={params.number} daily={params.daily === 'create'} scene={params.scene} priority={params.priority === '1'} />;
 }
 
-function Editor({ number, daily }: { number: string; daily: boolean }) {
+function Editor({ number, daily, scene, priority }: { number: string; daily: boolean; scene?: string; priority: boolean }) {
   const { data, change } = usePao();
   const [entry, setEntry] = useState<Association>(() => data.entries[number] ?? blank);
   const [filter, setFilter] = useState(() => availableCategory(data.preferences.category));
@@ -30,13 +33,21 @@ function Editor({ number, daily }: { number: string; daily: boolean }) {
   function save(destination: 'collection' | 'next' | 'training') {
     try {
       let next: string | undefined;
+      let milestone = false;
       change((current) => {
         const updated = saveEntry(current, number, entry);
-        if (daily && destination === 'next') next = nextDailyCreation(updated, number);
+        milestone = !complete(current.entries[number]) && chapterNumbers(number[0]).every((key) => complete(updated.entries[key]));
+        if (daily && destination === 'next') next = nextDailyCreation(updated, number, priority);
         return updated;
       });
-      if (daily) {
-        if (next) router.replace({ pathname: '/association/[number]', params: { number: next, daily: 'create' } });
+      if (milestone && Platform.OS === 'android') {
+        ToastAndroid.show('Dizaine complète · ' + number[0] + '0–' + number[0] + '9', ToastAndroid.SHORT);
+        void playFeedback('milestone', { vibration: data.preferences.training?.vibration ?? true, sound: habitOptions(data).sound }, true)
+          .catch(() => console.warn('Le retour sensoriel Z99 a échoué.'));
+      }
+      if (scene) router.dismissTo({ pathname: '/mes-scenes/[id]', params: { id: scene } });
+      else if (daily) {
+        if (next) router.replace({ pathname: '/association/[number]', params: { number: next, daily: 'create', priority: priority ? '1' : '0' } });
         else router.dismissTo('/quotidien');
       } else if (destination === 'next' && number !== '99') {
         router.replace({ pathname: '/association/[number]', params: { number: String(Number(number) + 1).padStart(2, '0') } });
@@ -82,8 +93,8 @@ function Editor({ number, daily }: { number: string; daily: boolean }) {
       </Notice>)}
     </Disclosure>
     <Button label="Enregistrer" icon={Save} onPress={() => save('collection')} />
-    {(daily || number !== '99') && <Button label="Enregistrer et continuer" icon={Plus} variant="secondary"
+    {!scene && (daily || number !== '99') && <Button label="Enregistrer et continuer" icon={Plus} variant="secondary"
       disabled={daily && !complete(entry)} onPress={() => save('next')} />}
-    {!daily && <Button label="Enregistrer et s’entraîner" icon={Play} variant="plain" disabled={!complete(entry)} onPress={() => save('training')} />}
+    {!daily && !scene && <Button label="Enregistrer et s’entraîner" icon={Play} variant="plain" disabled={!complete(entry)} onPress={() => save('training')} />}
   </Screen>;
 }

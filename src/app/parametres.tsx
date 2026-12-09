@@ -164,6 +164,7 @@ export default function Settings() {
       </Disclosure>
     </Notice>
     <SectionHeader title="Sauvegardes" />
+    {!!data.scenes?.length && <Copy kind="warning">Les sauvegardes et partages incluent tes informations personnelles.</Copy>}
     <Notice style={{ gap: 0 }}>
       <ListItem title="Exporter une sauvegarde" icon={Download} onPress={writeExternal} disabled={busy} plain />
       <Rule />

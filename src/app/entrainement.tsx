@@ -1,7 +1,8 @@
 import { router, useIsFocused, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Alert, Animated, View, useWindowDimensions } from 'react-native';
-import { AndroidHaptics, performAndroidHapticsAsync } from 'expo-haptics';
+import { playFeedback } from '../components/sensory';
+import { activeDays, habitOptions } from '../pao/habit';
 import { Button, Copy, Disclosure, EmptyState, Glyph, IconButton, ListItem, Notice, Progress, Row, Screen, StatTile, type Tone } from '../components/ui';
 import { Activity, ArrowRight, Check, Eye, EyeOff, Flag, Hash, Info, Layers, LayoutGrid, Play, Plus, RotateCcw,
   SlidersHorizontal, Target, Timer, Trophy, Zap, fieldIcons } from '../components/icons';
@@ -28,17 +29,19 @@ const exerciseHelp = {
 const time = (ms: number) => `${(ms / 1000).toFixed(1).replace('.', ',')} s`;
 
 export default function Training() {
-  const { target: raw, daily: step, day } = useLocalSearchParams<{ target?: string; daily?: string; day?: string }>();
+  const { target: raw, daily: step, day, express: expressParam } = useLocalSearchParams<{ target?: string; daily?: string; day?: string; express?: string }>();
   const target: TrainingTarget | undefined = raw === 'difficult' || raw === 'unmastered' ? raw : raw?.split(',').filter((n) => /^\d{2}$/.test(n));
   const { data, change } = usePao();
   const options = trainingOptions(data.preferences.training);
+  const express = expressParam === '1';
   const [daily] = useState<{ phase: DailyTraining; day: string } | undefined>(() =>
     step === 'review' || step === 'learn' ? { phase: step, day: dailyDay(day) ?? localDay(new Date()) } : undefined);
   const [extended, setExtended] = useState(false);
   const pick = (current: PaoData, answers: Answer[], prolong = extended) => {
     const now = new Date();
     return daily ? nextDailyQuestion(current, options, answers, now, daily, prolong)
-      : nextQuestion(current, options, answers, now, target);
+      : nextQuestion(current, express ? { ...options, order: 'adaptive', novelty: 'all', scope: 'all',
+        duration: 0, types: ['forward-person', 'forward-action', 'forward-object', 'reverse-person', 'reverse-action', 'reverse-object'] } : options, answers, now, target);
   };
   const focused = useIsFocused();
   const { fontScale } = useWindowDimensions();
@@ -60,8 +63,8 @@ export default function Training() {
   const measured = useRef<number | undefined>(undefined);
   const started = useRef(Date.now());
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const objective = options.duration * 60_000;
-  const reached = objective > 0 && elapsed >= objective && !extended;
+  const objective = (express ? 0 : options.duration) * 60_000;
+  const reached = !extended && (express ? history.length >= 5 : objective > 0 && elapsed >= objective);
 
   useEffect(() => {
     let mounted = true;
@@ -144,12 +147,19 @@ export default function Training() {
     const next = [...history, { question: current, rating, ms, newNumbers, record }];
     setHistory(next);
     setFeedback(rating);
-    const mastered = current.cues.some(({ number }) => ['empty', 'created', 'learning'].includes(mastery(data, number)) &&
-      ['memorized', 'automatic', 'operational'].includes(mastery(stored, number)));
-    setHighlight(record ? 'Record personnel' : mastered ? 'Association mémorisée' : newNumbers.length ? 'Nouvelle association travaillée' : '');
-    if (effects.vibration) void performAndroidHapticsAsync(
-      rating === 1 ? AndroidHaptics.Reject : rating === 2 ? AndroidHaptics.Segment_Tick : AndroidHaptics.Confirm,
-    ).catch(() => {});
+    const changes = current.cues.map(({ number }) => [mastery(data, number), mastery(stored, number)] as const);
+    const automated = changes.some(([before, after]) => !['automatic', 'operational'].includes(before) &&
+      ['automatic', 'operational'].includes(after));
+    const mastered = automated || changes.some(([before, after]) => ['empty', 'created', 'learning'].includes(before) &&
+      ['memorized', 'automatic', 'operational'].includes(after));
+    setHighlight(record ? 'Record personnel' : automated ? 'Association automatisée' :
+      mastered ? 'Association mémorisée' : newNumbers.length ? 'Nouvelle association travaillée' : '');
+    const sound = habitOptions(data).sound;
+    const days = active ? activeDays(stored, now).size : 0;
+    const milestone = (days === 7 || days === 30) && activeDays(data, now).size < days;
+    const effect = rating === 1 ? 'error' : milestone ? 'milestone' : record ? 'record' : mastered ? 'mastery' : rating === 2 ? 'hard' : 'success';
+    if (effects.vibration || sound) void playFeedback(effect, { vibration: effects.vibration, sound }, true)
+      .catch(() => console.warn('Le retour sensoriel Z99 a échoué.'));
     if (effects.motion) {
       const value = rating === 1 ? position : scale;
       const steps = rating === 1 ? [-5, 5, -3, 0] : [rating > 2 ? 1.035 : 1.015, 1];
@@ -159,7 +169,7 @@ export default function Training() {
     }
     if (rating > 1) timer.current = setTimeout(() => {
       advance(next, stored);
-      if (reached) setSummary(true);
+      if (reached || (express && !extended && next.length >= 5)) setSummary(true);
     }, record || mastered ? 550 : 360);
   }
 
@@ -248,7 +258,7 @@ export default function Training() {
     <Row style={{ justifyContent: 'space-between', flexWrap: 'nowrap' }}>
       <Row style={{ flex: 1 }}>
         <Glyph icon={Timer} size={18} />
-        <Copy kind="muted">{objective === 0 ? 'Sans limite' : `${Math.floor(elapsed / 60_000)} / ${options.duration} min`}</Copy>
+        <Copy kind="muted">{express && !extended ? Math.min(history.length, 5) + ' / 5 rappels' : objective === 0 ? 'Sans limite' : `${Math.floor(elapsed / 60_000)} / ${options.duration} min`}</Copy>
         <Copy kind="muted">· {history.length} réponses</Copy>
       </Row>
       {daily ? <Copy kind="muted">{daily.phase === 'review' ? 'Révision du jour' : 'Nouvelles associations'}</Copy> :

@@ -90,3 +90,12 @@ sha256sum pao-v1.0.0.apk > pao-v1.0.0.apk.sha256
 ```
 
 Comparer le certificat avec `scripts/release-cert.sha256`. Dans le navigateur, ouvrir **GitHub → tlamart/0299 → Releases → Draft a new release**. Choisir le tag du commit déjà synchronisé, joindre l’APK signé et son fichier SHA-256, puis ajouter les notes de version et publier. Cette méthode laisse la clé sur le téléphone.
+
+
+### Checklist Z99 1.4.0
+
+- Installer l’APK signé par-dessus la version précédente. Vérifier en mode avion les associations, quelques échéances FSRS et l’historique. Tester une restauration v1 ou v2 puis un aller-retour v3 depuis des sauvegardes de test.
+- Faire un rappel express. Vérifier la série, activer un rappel local à une heure proche et toucher une notification pour ouvrir Daily. Contrôler la suppression du rappel du jour après un rappel actif et réessayer après un changement de fuseau.
+- Tester les sons et les vibrations dans Régularité, puis désactiver chaque préférence séparément. Vérifier la réduction de mouvement système, TalkBack et le texte agrandi.
+- Créer une scène avec des zéros initiaux et un chiffre isolé. Compléter un indice depuis la scène, revoir la suite, modifier un élément PAO puis confirmer la mise à jour de la scène. Vérifier l’avertissement de confidentialité à l’export.
+- Ouvrir un chapitre et reprendre un défi en cours. Effectuer un Speed Recall complet, un Perfect Run et un Memory Rush, puis vérifier leurs records et la consolidation ciblée.
