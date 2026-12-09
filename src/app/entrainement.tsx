@@ -8,8 +8,9 @@ import { Activity, ArrowRight, Check, Eye, EyeOff, Flag, Hash, Info, Layers, Lay
 import { numeral } from '../components/theme';
 import { usePao } from '../db/pao';
 import { encountered, feedbackEnabled, nextQuestion, questionLabel, recordAnswer, trainingOptions, type Answer, type Question, type Target as TrainingTarget } from '../pao/training';
+import { advanceDaily, dailyDay, nextDailyQuestion, type DailyTraining } from '../pao/daily';
 import { mastery } from '../pao/collection';
-import { cueKey, ratings, type PaoData, type Rating } from '../pao/types';
+import { cueKey, localDay, ratings, type PaoData, type Rating } from '../pao/types';
 
 const grades = {
   1: { label: 'À revoir', icon: RotateCcw, tone: 'error' },
@@ -27,21 +28,28 @@ const exerciseHelp = {
 const time = (ms: number) => `${(ms / 1000).toFixed(1).replace('.', ',')} s`;
 
 export default function Training() {
-  const { target: raw } = useLocalSearchParams<{ target?: string }>();
+  const { target: raw, daily: step, day } = useLocalSearchParams<{ target?: string; daily?: string; day?: string }>();
   const target: TrainingTarget | undefined = raw === 'difficult' || raw === 'unmastered' ? raw : raw?.split(',').filter((n) => /^\d{2}$/.test(n));
   const { data, change } = usePao();
   const options = trainingOptions(data.preferences.training);
+  const [daily] = useState<{ phase: DailyTraining; day: string } | undefined>(() =>
+    step === 'review' || step === 'learn' ? { phase: step, day: dailyDay(day) ?? localDay(new Date()) } : undefined);
+  const [extended, setExtended] = useState(false);
+  const pick = (current: PaoData, answers: Answer[], prolong = extended) => {
+    const now = new Date();
+    return daily ? nextDailyQuestion(current, options, answers, now, daily, prolong)
+      : nextQuestion(current, options, answers, now, target);
+  };
   const focused = useIsFocused();
   const { fontScale } = useWindowDimensions();
   const [sessionId] = useState(() => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`);
   const [history, setHistory] = useState<Answer[]>([]);
   const [skip, setSkip] = useState(false);
-  const [question, setQuestion] = useState(() => nextQuestion(data, options, [], new Date(), target));
+  const [question, setQuestion] = useState(() => pick(data, []));
   const [revealed, setRevealed] = useState<number>();
   const [feedback, setFeedback] = useState<Rating>();
   const [highlight, setHighlight] = useState('');
   const [summary, setSummary] = useState(false);
-  const [extended, setExtended] = useState(false);
   const [systemMotion, setSystemMotion] = useState(false);
   const effects = feedbackEnabled(options, systemMotion);
   const [elapsed, setElapsed] = useState(0);
@@ -74,13 +82,15 @@ export default function Training() {
   useEffect(() => {
     if (focused && !locked.current && measured.current === undefined) {
       started.current = Date.now();
-      setQuestion(nextQuestion(data, options, history, new Date(), target));
+      setQuestion(pick(data, history));
     }
   // Update the prompt when returning from training settings.
   }, [focused, data.preferences.training]);
 
-  function advance(nextHistory = history, current = data) {
-    setQuestion(nextQuestion(current, options, nextHistory, new Date(), target));
+  function advance(nextHistory = history, current = data, prolong = extended) {
+    const next = pick(current, nextHistory, prolong);
+    setQuestion(next);
+    if (daily && !next && nextHistory.length) setSummary(true);
     if (effects.motion) {
       fade.setValue(0.55);
       Animated.timing(fade, { toValue: 1, duration: 180, useNativeDriver: true }).start();
@@ -92,6 +102,14 @@ export default function Training() {
     setHighlight('');
     setSkip(false);
     locked.current = false;
+  }
+
+  function finish() {
+    if (!daily) { router.dismissTo('/'); return; }
+    try {
+      change((current) => advanceDaily(current, daily.phase, daily.day, new Date()));
+      router.dismissTo('/quotidien');
+    } catch { Alert.alert('Étape non enregistrée', 'Réessaie dans un instant.'); }
   }
 
   function reveal() {
@@ -170,8 +188,13 @@ export default function Training() {
       ? `${Math.floor(elapsed / 60_000)} min ${Math.floor(elapsed / 1000) % 60} s`
       : `${Math.floor(elapsed / 1000)} s`;
     return <Screen footer={<>
-      <Button label="Continuer" icon={Play} onPress={() => { setExtended(true); setSummary(false); if (locked.current) advance(); }} />
-      <Button label="Terminer" icon={Flag} variant="plain" onPress={() => router.dismissTo('/')} />
+      <Button label={daily ? 'Prolonger l’entraînement' : 'Continuer'} icon={Play} variant={daily ? 'secondary' : 'primary'}
+        onPress={() => {
+          setExtended(true);
+          setSummary(false);
+          if (locked.current || (daily && !question)) advance(history, data, true);
+        }} />
+      <Button label={daily ? 'Suite du jour' : 'Terminer'} icon={Flag} variant={daily ? 'primary' : 'plain'} onPress={finish} />
     </>}>
       <Copy kind="hero">{reached ? 'Objectif atteint' : 'Bilan de session'}</Copy>
       <Animated.View style={{ opacity: fade }}>
@@ -228,8 +251,9 @@ export default function Training() {
         <Copy kind="muted">{objective === 0 ? 'Sans limite' : `${Math.floor(elapsed / 60_000)} / ${options.duration} min`}</Copy>
         <Copy kind="muted">· {history.length} réponses</Copy>
       </Row>
-      <IconButton icon={SlidersHorizontal} label="Réglages d’entraînement" disabled={feedback !== undefined}
-        onPress={() => router.push('/reglages-entrainement')} />
+      {daily ? <Copy kind="muted">{daily.phase === 'review' ? 'Révision du jour' : 'Nouvelles associations'}</Copy> :
+        <IconButton icon={SlidersHorizontal} label="Réglages d’entraînement" disabled={feedback !== undefined}
+          onPress={() => router.push('/reglages-entrainement')} />}
     </Row>
     {objective > 0 && <Progress value={elapsed} total={objective} label="Objectif de durée" animated={effects.motion} />}
     {history.length === 0 && options.order === 'adaptive' && data.reviews.length > 0 &&
@@ -275,9 +299,12 @@ export default function Training() {
       {feedback === undefined && question.choices?.map((choice) =>
         <Button key={choice} label={choice} variant="secondary" onPress={() => grade(choice === question.answer ? 3 : 1, question)} />)}
     </> : <>
-      <EmptyState icon={LayoutGrid} title="Aucune question disponible" detail="Vérifie le périmètre et les exercices actifs." />
-      <Button label="Ma collection" icon={LayoutGrid} onPress={() => router.push('/collection')} />
-      <Button label="Bilan" icon={Flag} variant="plain" onPress={() => setSummary(true)} />
+      <EmptyState icon={LayoutGrid} title="Aucune question disponible"
+        detail={daily ? undefined : 'Vérifie le périmètre et les exercices actifs.'} />
+      {daily ? <Button label="Suite du jour" icon={Flag} onPress={finish} /> : <>
+        <Button label="Ma collection" icon={LayoutGrid} onPress={() => router.push('/collection')} />
+        <Button label="Bilan" icon={Flag} variant="plain" onPress={() => setSummary(true)} />
+      </>}
     </>}
     {reached && <ListItem title="Objectif atteint" icon={Target} />}
     {fontScale >= 1.7 && footer}

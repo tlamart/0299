@@ -4,6 +4,7 @@ import { Alert, View } from 'react-native';
 import { Hash, ListFilter, Play, Plus, Save, Sparkles, fieldIcons } from '../../components/icons';
 import { Button, Chip, Copy, Disclosure, EmptyState, Input, ListItem, Notice, Row, Screen } from '../../components/ui';
 import { usePao } from '../../db/pao';
+import { nextDailyCreation } from '../../pao/daily';
 import { duplicates, saveEntry } from '../../pao/collection';
 import { availableCategory, categories, sounds, suggestions } from '../../pao/suggestions';
 import { complete, fields, labels, type Association } from '../../pao/types';
@@ -11,14 +12,14 @@ import { complete, fields, labels, type Association } from '../../pao/types';
 const blank: Association = { person: '', action: '', object: '', note: '' };
 
 export default function AssociationRoute() {
-  const params = useLocalSearchParams<{ number: string }>();
+  const params = useLocalSearchParams<{ number: string; daily?: string }>();
   if (typeof params.number !== 'string' || !/^\d{2}$/.test(params.number)) {
     return <Screen><EmptyState icon={Hash} title="Nombre invalide" /></Screen>;
   }
-  return <Editor key={params.number} number={params.number} />;
+  return <Editor key={params.number} number={params.number} daily={params.daily === 'create'} />;
 }
 
-function Editor({ number }: { number: string }) {
+function Editor({ number, daily }: { number: string; daily: boolean }) {
   const { data, change } = usePao();
   const [entry, setEntry] = useState<Association>(() => data.entries[number] ?? blank);
   const [filter, setFilter] = useState(() => availableCategory(data.preferences.category));
@@ -28,8 +29,16 @@ function Editor({ number }: { number: string }) {
 
   function save(destination: 'collection' | 'next' | 'training') {
     try {
-      change((current) => saveEntry(current, number, entry));
-      if (destination === 'next' && number !== '99') {
+      let next: string | undefined;
+      change((current) => {
+        const updated = saveEntry(current, number, entry);
+        if (daily && destination === 'next') next = nextDailyCreation(updated, number);
+        return updated;
+      });
+      if (daily) {
+        if (next) router.replace({ pathname: '/association/[number]', params: { number: next, daily: 'create' } });
+        else router.dismissTo('/quotidien');
+      } else if (destination === 'next' && number !== '99') {
         router.replace({ pathname: '/association/[number]', params: { number: String(Number(number) + 1).padStart(2, '0') } });
       } else if (destination === 'training') {
         router.replace({ pathname: '/entrainement', params: { target: number } });
@@ -73,7 +82,8 @@ function Editor({ number }: { number: string }) {
       </Notice>)}
     </Disclosure>
     <Button label="Enregistrer" icon={Save} onPress={() => save('collection')} />
-    {number !== '99' && <Button label="Enregistrer et continuer" icon={Plus} variant="secondary" onPress={() => save('next')} />}
-    <Button label="Enregistrer et s’entraîner" icon={Play} variant="plain" disabled={!complete(entry)} onPress={() => save('training')} />
+    {(daily || number !== '99') && <Button label="Enregistrer et continuer" icon={Plus} variant="secondary"
+      disabled={daily && !complete(entry)} onPress={() => save('next')} />}
+    {!daily && <Button label="Enregistrer et s’entraîner" icon={Play} variant="plain" disabled={!complete(entry)} onPress={() => save('training')} />}
   </Screen>;
 }

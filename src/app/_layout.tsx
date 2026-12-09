@@ -28,6 +28,7 @@ function Navigation() {
       <Stack.Screen name="(principal)" options={{ headerShown: false }} />
       <Stack.Screen name="fiche/[number]" options={{ title: 'Association' }} />
       <Stack.Screen name="association/[number]" options={{ title: 'Modifier l’association' }} />
+      <Stack.Screen name="quotidien" options={{ title: 'Parcours du jour' }} />
       <Stack.Screen name="entrainement" options={{ title: 'Entraînement' }} />
       <Stack.Screen name="reglages-entrainement" options={{ title: 'Réglages d’entraînement' }} />
       <Stack.Screen name="introduction" options={{ title: 'Comprendre le PAO' }} />

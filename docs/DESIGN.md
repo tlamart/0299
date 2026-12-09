@@ -11,6 +11,7 @@ Avant d’ajouter un texte à l’interface, déterminer si l’information peut
 ## Navigation et composition
 
 - Trois onglets pour Accueil, Collection et Progrès. Le monogramme intégré tient lieu d’en-tête à l’accueil. Les tâches ciblées occupent une route de pile au-dessus des onglets. Garder les marges système.
+- L’accueil donne la priorité au parcours du jour et conserve l’accès direct à l’entraînement libre. Chaque écran Daily présente une étape et une action principale, avec la possibilité de passer. Le bilan montre les données réellement enregistrées.
 - Une action principale pleine, des actions secondaires bordées et des actions tertiaires sans aplat. Utiliser les champs et boutons réutilisables de `src/components/ui.tsx`, les lignes de réglages, les indicateurs vectoriels de maîtrise, les interrupteurs natifs et les tuiles statistiques. Les nombres dominants sont tabulaires.
 - Le texte nomme une action, exprime un état ou explique une exception. Les méthodes, diagnostics, prochaines révisions détaillées et réglages avancés s’ouvrent à la demande. Les suggestions gardent leur explication pédagogique.
 

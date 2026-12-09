@@ -1,2 +1,2 @@
 import { Redirect } from 'expo-router';
-export default function LegacyTraining() { return <Redirect href="/entrainement" />; }
+export default function DailyRedirect() { return <Redirect href="/quotidien" />; }

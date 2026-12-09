@@ -219,7 +219,7 @@ const s = StyleSheet.create({
   button: { minHeight: touchSize, borderRadius: 12, paddingVertical: 11, paddingHorizontal: 10,
     flexDirection: 'row', gap: spacing.small, justifyContent: 'center', alignItems: 'center' },
   iconButton: { width: touchSize, height: touchSize, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  chip: { paddingVertical: 9, paddingHorizontal: 11, minHeight: touchSize, alignItems: 'center',
+  chip: { paddingVertical: 9, paddingHorizontal: 11, minHeight: touchSize, minWidth: touchSize, alignItems: 'center',
     flexDirection: 'row', gap: spacing.xs, justifyContent: 'center', borderRadius: 12, borderWidth: 1, maxWidth: '100%' },
   input: { borderWidth: 1, borderRadius: 12, padding: 12, fontSize: 16, minHeight: touchSize, textAlignVertical: 'top' },
   listItem: { minHeight: touchSize, flexDirection: 'row', gap: spacing.small, alignItems: 'center', paddingVertical: spacing.xs },

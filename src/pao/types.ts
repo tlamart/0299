@@ -1,3 +1,4 @@
+import type { DailyProgress } from './daily.ts';
 import type { TrainingOptions } from './training.ts';
 import type { Card } from 'ts-fsrs';
 
@@ -9,7 +10,7 @@ export const ratings = [1, 2, 3, 4] as const;
 export type Rating = typeof ratings[number];
 export const modes = ['direct', 'inverse', 'chrono', 'recognition', 'encode', 'decode', 'sequence'] as const;
 export type Mode = typeof modes[number];
-export type Association = Record<Field, string> & { note: string; introduced?: string };
+export type Association = Record<Field, string> & { note: string; introduced?: string; completedAt?: string | null };
 export type Direction = 'forward' | 'reverse';
 export type Cue = { number: string; field: Field; direction: Direction };
 export type ScheduledCard = Omit<Card, 'due' | 'last_review'> & { due: string; last_review?: string };
@@ -37,6 +38,7 @@ export type PaoData = {
   reviews: Review[];
   attempts: Attempt[];
   preferences: Preferences;
+  daily?: DailyProgress;
 };
 export function emptyData(): PaoData {
   return { entries: {}, cards: {}, reviews: [], attempts: [], preferences: { ...defaultPreferences } };

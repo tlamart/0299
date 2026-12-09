@@ -1,9 +1,11 @@
 import { router } from 'expo-router';
 import { Text, View, useWindowDimensions } from 'react-native';
-import { Check, LayoutGrid, Play, Settings, SlidersHorizontal, Zap } from '../../components/icons';
+import { CalendarClock, Check, LayoutGrid, Play, Settings, SlidersHorizontal, Zap } from '../../components/icons';
 import { Button, Copy, IconButton, ListItem, Notice, ProgressRing, Row, Screen, StatTile, usePalette } from '../../components/ui';
 import { durationLabel, orderLabels, scopeLabels } from '../../components/training-preferences';
 import { usePao } from '../../db/pao';
+import { dailyPhase } from '../../pao/daily';
+import { localDay } from '../../pao/types';
 import { summaries } from '../../pao/statistics';
 import { exerciseTypes, trainingOptions } from '../../pao/training';
 
@@ -16,6 +18,8 @@ export default function Home() {
   const options = trainingOptions(data.preferences.training);
   const scope = options.scope === 'selection' ? `${options.selection.length} nombres`
     : options.scope === 'decades' ? `${options.decades.length} dizaines` : scopeLabels[options.scope];
+  const phase = dailyPhase(data, localDay(new Date()));
+  const dailyLabel = { review: 'Parcours du jour', create: 'Reprendre le parcours', learn: 'Reprendre le parcours', summary: 'Bilan du jour' }[phase];
   return <Screen top tab>
     <Row style={{ justifyContent: 'space-between', flexWrap: 'nowrap' }}>
       <View style={{ flexShrink: 1 }}>
@@ -26,6 +30,7 @@ export default function Home() {
       </View>
       <IconButton icon={Settings} label="Paramètres" onPress={() => router.push('/parametres')} />
     </Row>
+    <Button label={dailyLabel} icon={CalendarClock} onPress={() => router.push('/quotidien')} />
     <Notice>
       <Row style={{ justifyContent: 'center', gap: 12 }}>
         <View style={{ flex: 1, minWidth: fontScale > 1.5 ? 146 : 110 }}>
@@ -39,7 +44,7 @@ export default function Home() {
         <StatTile icon={Zap} label="Automatisées" value={automatic} />
       </Row>
     </Notice>
-    <Button label="S’entraîner" icon={Play} onPress={() => router.push('/entrainement')} />
+    <Button label="S’entraîner" icon={Play} variant="secondary" onPress={() => router.push('/entrainement')} />
     <ListItem title="Réglages d’entraînement" icon={SlidersHorizontal}
       value={`${durationLabel(options.duration)} · ${orderLabels[options.order]} · ${options.types.length}/${exerciseTypes.length} · ${scope}`}
       onPress={() => router.push('/reglages-entrainement')} />

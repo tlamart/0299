@@ -78,7 +78,7 @@ test('la sauvegarde versionnée restaure les données FSRS et refuse les donnée
   assert.deepEqual(decodeBackup(json), { data: JSON.parse(JSON.stringify(data)), installation: 7 });
   const invalidPreference = { ...data, preferences: { ...data.preferences, newPerDay: 11 } };
   assert.throws(() => decodeBackup(encodeBackup(invalidPreference, 0, now)), /sauvegarde/);
-  assert.throws(() => decodeBackup(json.replace('"version":1', '"version":42')), /sauvegarde/);
+  assert.throws(() => decodeBackup(json.replace('"version":2', '"version":42')), /sauvegarde/);
   assert.throws(() => decodeBackup('{'), /sauvegarde/);
   const card = Object.values(first.cards)[0];
   const invalidCard = { ...data, cards: { ...data.cards, '99:action:forward': card } };

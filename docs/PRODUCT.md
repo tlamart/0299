@@ -23,6 +23,10 @@ L’assistant propose des suggestions filtrables issues d’un JSON français em
 
 Exporter dès ce lot un JSON versionné contenant les associations, préférences et, à mesure de leur arrivée, l’historique, l’état FSRS et les records. L’export doit pouvoir quitter l’espace privé Android. Valider avant une restauration, prévoir une sauvegarde et demander confirmation avant un remplacement.
 
+## Parcours du jour
+
+L’accueil propose de réviser les cartes dues, de compléter des associations en série, de travailler les nouveautés, puis de consulter le bilan. L’objectif facultatif de création va de 0 à 10 associations et vaut 3 par défaut. Une première complétion compte pour la journée, quel que soit l’écran utilisé. La création, l’apprentissage et les révisions disposent de leurs propres étapes. On peut les passer, prolonger l’entraînement ou créer au-delà de l’objectif. Le parcours reprend à l’étape enregistrée, avec ses associations et ses réponses sauvegardées. Une saisie non enregistrée reste un brouillon de l’éditeur.
+
 ## S’entraîner
 
 Une association complète est disponible immédiatement et devient rencontrée à sa première réponse enregistrée. L’accueil ouvre une session en une pression. Les réglages permettent de choisir la durée cible, les exercices, l’ordre, le périmètre et une introduction facultativement limitée par session adaptative. Une séance ciblée ouvre les associations demandées. L’objectif de temps et les échéances ne forcent pas l’arrêt.

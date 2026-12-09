@@ -1,3 +1,4 @@
+import { dailyDay, dailyPhases, type DailyProgress } from './daily.ts';
 import { trainingOptions } from './training.ts';
 import { cueKey, defaultPreferences, fields, modes, ratings,
   type Cue, type PaoData, type Preferences } from './types.ts';
@@ -29,7 +30,7 @@ function cue(value: unknown): value is Cue {
 }
 
 export function encodeBackup(data: PaoData, installation: number, now = new Date()): string {
-  return JSON.stringify({ format: 'pao-0299', version: 1, savedAt: now.toISOString(), installation, data });
+  return JSON.stringify({ format: 'pao-0299', version: 2, savedAt: now.toISOString(), installation, data });
 }
 
 export function decodeBackup(source: string): { data: PaoData; installation: number } {
@@ -37,16 +38,23 @@ export function decodeBackup(source: string): { data: PaoData; installation: num
   if (source.length > backupLimit) return fail();
   let decoded: unknown;
   try { decoded = JSON.parse(source); } catch { return fail(); }
-  if (!record(decoded) || decoded.format !== 'pao-0299' || decoded.version !== 1 ||
+  if (!record(decoded) || decoded.format !== 'pao-0299' || (decoded.version !== 1 && decoded.version !== 2) ||
       !date(decoded.savedAt) || !integer(decoded.installation, 0, Number.MAX_SAFE_INTEGER) || !record(decoded.data)) return fail();
   const data = decoded.data;
   if (!record(data.entries) || !record(data.cards) || !record(data.preferences) ||
       !Array.isArray(data.reviews) || !Array.isArray(data.attempts) ||
       data.reviews.length > 200000 || data.attempts.length > 200000) return fail();
 
+  let daily: DailyProgress | undefined;
+  if (decoded.version === 2 && data.daily !== undefined) {
+    if (!record(data.daily) || typeof data.daily.day !== 'string' || !dailyDay(data.daily.day) ||
+        !oneOf(dailyPhases, data.daily.phase)) return fail();
+    daily = { day: data.daily.day, phase: data.daily.phase };
+  }
   const entries = data.entries;
   if (Object.entries(entries).some(([number, entry]) => !paoNumber(number) || !record(entry) ||
       !fields.every((field) => text(entry[field], 120) && entry[field] === (entry[field] as string).trim()) ||
+      (entry.completedAt !== undefined && entry.completedAt !== null && !date(entry.completedAt)) ||
       !text(entry.note, 1000) || (entry.introduced !== undefined && !date(entry.introduced)))) return fail();
   const activeCues = new Set(Object.keys(entries).flatMap((number) => fields
     .flatMap((field) => (entries[number] as Record<string, string>)[field] ? ['forward', 'reverse'].map((direction) =>
@@ -81,5 +89,6 @@ export function decodeBackup(source: string): { data: PaoData; installation: num
   const verified = data as unknown as Omit<PaoData, 'preferences'> & { preferences: Preferences };
   return { installation: decoded.installation, data: {
     entries: verified.entries, cards: verified.cards, reviews: verified.reviews, attempts: verified.attempts, preferences,
+    ...(daily ? { daily } : {}),
   } };
 }

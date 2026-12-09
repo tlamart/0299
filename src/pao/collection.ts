@@ -10,12 +10,16 @@ export function duplicates(data: PaoData, number: string, entry: Association, fi
     other !== number && normalizeCue(data.entries[other][field]) === value).sort();
 }
 
-export function saveEntry(data: PaoData, number: string, stated: Association): PaoData {
+export function saveEntry(data: PaoData, number: string, stated: Association, now = new Date()): PaoData {
   const old = data.entries[number];
   const entry: Association = {
     person: stated.person.trim(), action: stated.action.trim(), object: stated.object.trim(),
     note: stated.note.trim(), ...(old?.introduced ? { introduced: old.introduced } : {}),
   };
+  if (old?.completedAt !== undefined) entry.completedAt = old.completedAt;
+  // A pre-Daily entry has no trustworthy creation date, even if it is edited twice.
+  else if (complete(old)) entry.completedAt = null;
+  else if (complete(entry)) entry.completedAt = now.toISOString();
   const changed = fields.filter((field) => old && old[field].trim() !== entry[field]);
   const cards = { ...data.cards };
   for (const field of changed) {

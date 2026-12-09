@@ -67,6 +67,14 @@ Préparer les notes en français avec les nouveautés, les corrections et les li
 3. Si 0.1.0 est déjà installé avec la clé dédiée, ouvrir l’APK 1.0.0 directement par-dessus. Sinon, utiliser la prochaine version signée avec la même clé. Pour préparer une mise à jour après 1.0.0, exécuter `node scripts/version.mjs 1.0.1` et suivre la procédure de publication. Cela augmente le versionCode et garde l’identifiant et le fichier SQLite.
 4. Après **Mettre à jour**, vérifier la version affichée, le compteur et les associations en mode avion. Tester l’ouverture des exercices, puis l’export et la restauration JSON. La restauration présente un aperçu, demande confirmation et crée une copie avant remplacement.
 
+### Checklist Daily 1.3.0
+
+- Sur une installation 1.2.0, noter quelques associations, une échéance et le compteur de diagnostic. Installer l’APK signé 1.3.0 par-dessus et vérifier ces valeurs en mode avion.
+- Ouvrir le parcours du jour, noter le nombre de cartes dues et évaluer un rappel si disponible. Quitter et reprendre. Vérifier qu’une seule réponse a été enregistrée.
+- Sauvegarder une association partielle puis la compléter. Vérifier que seule sa première complétion augmente l’objectif. Essayer de créer en série puis de revenir au parcours. Régler ensuite l’objectif à 0 et passer la création.
+- Travailler une nouveauté après la révélation, prolonger ou terminer jusqu’au bilan et vérifier les chiffres après relance. Vérifier qu’un entraînement libre et un entraînement ciblé restent accessibles.
+- Sur une copie de données de test, importer un JSON v1, exporter un JSON v2, puis le restaurer et vérifier l’étape, les créations et le bilan.
+
 ## Si les secrets d’exécution ne sont pas disponibles sur Cloud
 
 Cloud peut assembler et aligner un APK de secours pour le même commit. Le fichier aligné doit rester hors de GitHub Releases jusqu’à sa signature. Vérifier l’empreinte publique de la clé dédiée et la committer avec les sources avant d’assembler un APK destiné à une release. Avec Termux et le JDK sur le téléphone, on peut récupérer les Build Tools officiels et signer dans un terminal privé.

@@ -68,8 +68,12 @@ export type Target = string[] | 'difficult' | 'unmastered';
 export type Question = Challenge & { type: ExerciseType; key: string };
 export type Answer = { question: Question; rating: Rating; ms: number; newNumbers: string[]; record?: boolean };
 
+export function reverseIsUnambiguous(data: PaoData, number: string, field: typeof fields[number]) {
+  return !duplicates(data, number, data.entries[number], field).some((other) => complete(data.entries[other]));
+}
+
 export function nextQuestion(data: PaoData, options: TrainingOptions, history: Answer[],
-  now: Date, target?: Target, random = Math.random): Question | undefined {
+  now: Date, target?: Target, random = Math.random, allowedRecallKeys?: ReadonlySet<string>): Question | undefined {
   const seen = encountered(data);
   const recent = new Map<string, number>();
   for (const review of data.reviews.slice(-250)) if (!review.obsolete) recent.set(cueKey(review), review.rating);
@@ -111,7 +115,7 @@ export function nextQuestion(data: PaoData, options: TrainingOptions, history: A
   for (const type of options.types) {
     if (type === 'encode' || type === 'decode' || type === 'sequence') {
       const pools = fields.map((field) => eligible.filter((number) =>
-        type === 'encode' || !duplicates(data, number, data.entries[number], field).some((other) => ready.includes(other))));
+        type === 'encode' || reverseIsUnambiguous(data, number, field)));
       if (pools.some((pool) => !pool.length)) continue;
       const length = type === 'sequence' ? options.sequenceLength : 1;
       const sampled = new Set<string>();
@@ -156,10 +160,12 @@ export function nextQuestion(data: PaoData, options: TrainingOptions, history: A
         continue;
       }
       const direction: 'forward' | 'reverse' = type.startsWith('forward') ? 'forward' : 'reverse';
-      if (type !== `${direction}-${field}` || (direction === 'reverse' &&
-        duplicates(data, number, data.entries[number], field).some((other) => ready.includes(other)))) continue;
+      if (type !== `${direction}-${field}`) continue;
       const cue = { number, field, direction } as const;
-      questions.push({ type, key: cueKey(cue), mode: direction === 'forward' ? 'direct' : 'inverse',
+      const key = cueKey(cue);
+      if ((allowedRecallKeys && !allowedRecallKeys.has(key)) ||
+          (direction === 'reverse' && !reverseIsUnambiguous(data, number, field))) continue;
+      questions.push({ type, key, mode: direction === 'forward' ? 'direct' : 'inverse',
         level: 1, prompt: direction === 'forward' ? number : value,
         answer: direction === 'forward' ? value : number, cues: [cue] });
     }
